@@ -94,14 +94,27 @@ main>.boxed:last-of-type{padding-bottom:clamp(28px,4vw,48px)}
 .off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 @media(max-width:860px){.off{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.off{grid-template-columns:1fr}}
-.off div{border:1px solid var(--bd);border-radius:8px;padding:22px;background:var(--card);transition:border-color .2s,transform .2s}
-.off div:hover{border-color:var(--or);transform:translateY(-3px)}
+.off>div{position:relative;perspective:1100px;cursor:pointer;transition:transform .2s;outline:0}
+.off>div:hover{transform:translateY(-3px)}
+.off .in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,.05,.25,1)}
+.off>div.on .in{transform:rotateY(-180deg)}
+.off .fr,.off .bk{grid-area:1/1;border:1px solid var(--bd);border-radius:8px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:border-color .2s}
+.off .fr{padding:22px 22px 18px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start}
+.off>div:hover .fr,.off>div:focus-visible .fr{border-color:var(--or)}
+.off>div:focus-visible .in{outline:3px solid var(--or);outline-offset:2px;border-radius:8px}
+.off .bk{position:relative;overflow:hidden;transform:rotateY(180deg);background:var(--card);min-height:190px}
+.off .bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.off .bk .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,12,45,.85));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.off .bk .cap b{font-size:16px;line-height:1.2}
+.off .bk .cap a{color:#fff;font-size:14px;font-weight:600;white-space:nowrap;text-decoration-color:var(--or);text-underline-offset:3px}
+.off .flip{margin-top:auto;padding-top:12px;color:var(--or);font-size:14px;font-weight:600}
 .ico{width:58px;height:58px;display:block;margin-bottom:12px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ico .r{stroke:var(--or);stroke-width:2.4}
 .ico path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.5s ease}
 .off.pre .ico path{stroke-dashoffset:1;transition:none}
 .off div:nth-child(2) path{transition-delay:.12s}.off div:nth-child(3) path{transition-delay:.24s}.off div:nth-child(4) path{transition-delay:.36s}.off div:nth-child(5) path{transition-delay:.48s}.off div:nth-child(6) path{transition-delay:.6s}
-.off span{color:var(--mut);font-size:15px}
+.off .fr>span{color:var(--mut);font-size:15px}
+.off .fr>.flip{color:var(--or);font-size:14px}
 /* gratis */
 .free{background:var(--or);color:#fff}
 .free .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
@@ -363,7 +376,12 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   ['Meble do salonu','zabudowy RTV, regały, komody','<path d="M12 6H36V24H12Z M22 24V27H26V24 M4 30H44V42H4Z M17 30V42 M31 30V42"/><path class="r" d="M8 36H13 M22 36H26 M35 36H40"/>']
  ];
  const off=document.getElementById('off');
- off.innerHTML=O.map(o=>`<div><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}</h3><span>${esc(o[1])}</span></div>`).join('');
+ // zdjęcie na odwrocie kafelka: [plik, kategoria w galerii]
+ const OP=[['k1','Kuchnie'],['l4','Łazienki'],['s18','Szafy i garderoby'],['s11','Szafy i garderoby'],['d1','Pokój dziecka'],['p4','Pokoje i salon']];
+ off.innerHTML=O.map((o,i)=>`<div role="button" tabindex="0" aria-pressed="false" aria-label="${esc(o[0])}: pokaż zdjęcie"><div class="in"><div class="fr"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}</h3><span>${esc(o[1])}</span><span class="flip" aria-hidden="true">Zobacz zdjęcie ↻</span></div><div class="bk"><img src="img/${OP[i][0]}.jpg" alt="${esc(o[0])}: przykładowa realizacja" loading="lazy"><div class="cap"><b>${esc(o[0])}</b><a href="#galeria" data-cat="${esc(OP[i][1])}" tabindex="-1">Więcej w galerii</a></div></div></div></div>`).join('');
+ const flipT=t=>{const on=!t.classList.contains('on');t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);const a=t.querySelector('.bk a');a.tabIndex=on?0:-1};
+ off.addEventListener('click',e=>{const a=e.target.closest('.bk a');if(a){e.preventDefault();cat=a.dataset.cat;all=false;renderG();document.getElementById('galeria').scrollIntoView({behavior:'smooth'});return}const t=e.target.closest('.off>div');if(t)flipT(t)});
+ off.addEventListener('keydown',e=>{if(e.target.matches('.off>div')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flipT(e.target)}});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){off.classList.add('pre');const so=new IntersectionObserver(es=>{if(es[0].isIntersecting){requestAnimationFrame(()=>off.classList.remove('pre'));so.disconnect()}},{threshold:.2});so.observe(off)}
  const G=[['k1','Kuchnie','Biała kuchnia z wyspą'],['k2','Kuchnie','Kuchnia z barem w drewnie'],['k3','Kuchnie','Kuchnia z granatową wyspą'],['k4','Kuchnie','Kuchnia granat i drewno'],['k5','Kuchnie','Biała kuchnia w kształcie L'],['k6','Kuchnie','Biała kuchnia z drewnem'],['k7','Kuchnie','Kuchnia z wyspą i hokerami'],['k8','Kuchnie','Kuchnia w kształcie U'],['k9','Kuchnie','Jasna kuchnia ze złotymi uchwytami'],['k10','Kuchnie','Kuchnia z dębowymi frontami i dużym oknem'],['k11','Kuchnie','Narożnik z wysuwanym koszem i zabudowa lodówki'],['k12','Kuchnie','Kremowy połysk z barem w orzechu'],['k13','Kuchnie','Bar w orzechu przy zabudowie'],['k14','Kuchnie','Beżowe fronty ramkowe i złote uchwyty'],['k15','Kuchnie','Niebieska kuchnia z kafelkami we wzory'],['k16','Kuchnie','Niebieska kuchnia w kształcie U'],['k17','Kuchnie','Grafitowe fronty i drewno przy oknie'],['k18','Kuchnie','Biały połysk i blat w dębie'],['k19','Kuchnie','Kuchnia w kształcie U z barem i belką'],['k20','Kuchnie','Jasna kuchnia z barem'],['k21','Kuchnie','Płyta gazowa i dębowe fronty'],['k22','Kuchnie','Zabudowa lodówki w kremowym połysku'],['k23','Kuchnie','Kremowe szafki i blat w orzechu'],['k24','Kuchnie','Niebieska zabudowa z piekarnikiem'],['k25','Kuchnie','Słupek z lodówką w niebieskiej kuchni'],['k26','Kuchnie','Szara kuchnia z wyspą i lampami'],['k27','Kuchnie','Bar w drewnie przy białej kuchni'],
   ['l1','Łazienki','Szafka łazienkowa z lustrem i półkami'],['l2','Łazienki','Blat z misami i szufladami'],['l3','Łazienki','Zabudowa pralki w łazience'],['l4','Łazienki','Granatowa szafka z umywalką nablatową i słupek'],['l5','Łazienki','Szafka z dwiema umywalkami i szufladami'],['l6','Łazienki','Biała szafka z czarną umywalką i złotą baterią'],['l7','Łazienki','Biała szafka ramkowa z blatem w dębie'],['l8','Łazienki','Wysuwany kosz na pranie pod umywalką'],['l9','Łazienki','Szafka z frontami ramkowymi i blatem w dębie'],['l10','Łazienki','Mała granatowa szafka w WC'],['l11','Łazienki','Słupek obok pralki i suszarki'],['l12','Łazienki','Zabudowa pralki z szafką i blatem'],['l13','Łazienki','Szafka nad stelażem WC'],['l14','Łazienki','Szuflady pod skosem w łazience'],['l15','Łazienki','Szafka z szufladami pod umywalkę'],['l16','Łazienki','Szuflady pod blatem w łazience'],['l17','Łazienki','Biała szafka z umywalką na tle zielonych płytek'],['s6','Łazienki','Zabudowa łazienki z wysuwanymi koszami na pranie'],
