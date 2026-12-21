@@ -382,7 +382,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
  ];
  const off=document.getElementById('off');
  // zdjęcie na odwrocie kafelka: [plik, kategoria w galerii]
- const OP=[['v4','Kuchnie',1],['v3','Łazienki',1],['v5','Szafy i garderoby',1],['s20','Szafy i garderoby'],['d1','Pokój dziecka'],['p4','Pokoje i salon']];
+ const OP=[['v4','Kuchnie',1],['v3','Łazienki',1],['s8','Szafy i garderoby'],['s20','Szafy i garderoby'],['d1','Pokój dziecka'],['p4','Pokoje i salon']];
  off.innerHTML=O.map((o,i)=>`<div role="button" tabindex="0" aria-pressed="false" aria-label="${esc(o[0])}: pokaż zdjęcie"><div class="in"><div class="fr"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}<span class="ar" aria-hidden="true">→</span></h3><span>${esc(o[1])}</span></div><div class="bk">${OP[i][2]?`<img class="bl" src="img/${OP[i][0]}.jpg" alt="" aria-hidden="true"><video class="ct" src="img/${OP[i][0]}.mp4" poster="img/${OP[i][0]}.jpg" muted loop playsinline preload="none" aria-label="${esc(o[0])}: film z realizacji"></video>`:`${OP[i][0]==='p4'?'<img class="bl" src="img/p4.jpg" alt="" aria-hidden="true">':''}<img${OP[i][0]==='p4'?' class="ct"':''} src="img/${OP[i][0]}.jpg" alt="${esc(o[0])}: przykładowa realizacja" loading="lazy">`}</div></div></div>`).join('');
  const flipT=t=>{const on=!t.classList.contains('on');t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);const v=t.querySelector('video');if(v){if(on){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}};
  const OT=[...off.children];let oi=0,ovis=false;const held=new WeakMap();
