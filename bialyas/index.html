@@ -84,8 +84,6 @@ a{color:inherit}
 .pts li{background:#fff;border-radius:8px;padding:16px 18px 16px 52px;position:relative}
 .pts li:before{content:"";position:absolute;left:18px;top:21px;width:18px;height:18px;border-radius:3px;background:var(--or);clip-path:polygon(50% 0,100% 55%,62% 55%,72% 100%,28% 100%,38% 55%,0 55%)}
 .pts b{display:block}
-.short .story,.short .pts .mut{display:none}
-.short .pts{gap:8px}.short .pts li{padding:12px 16px 12px 48px}.short .pts li:before{top:15px}
 .boxed{padding:clamp(10px,1.6vw,18px) 0}
 main>.boxed:nth-of-type(2){padding-top:clamp(28px,4vw,48px)}
 main>.boxed:last-of-type{padding-bottom:clamp(28px,4vw,48px)}
@@ -284,14 +282,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
  </div>
 </section>
 
-<section class="band boxed bx-g short" id="o-nas">
+<section class="band boxed bx-g" id="o-nas">
  <div class="w two">
   <div>
    <h2>Nasza firma</h2>
    <p>Od 2020 roku robimy meble na wymiar w Goczałkowicach-Zdroju. Sami mierzymy, projektujemy, wykonujemy i montujemy, więc wszystko jest w jednych rękach. Pomiar i wycena są gratis.</p>
-   <div class="story" id="story"><p>Jak powstała firma? Z pasji do tworzenia mebli. Pierwsze szlify zdobyte w lokalnej firmie stolarskiej zaowocowały kuchnią na wymiar dla siebie.</p>
+   <p>Jak powstała firma? Z pasji do tworzenia mebli. Pierwsze szlify zdobyte w lokalnej firmie stolarskiej zaowocowały kuchnią na wymiar dla siebie.</p>
    <p>Okazało się, że to fajna praca, a efekt był rewelacyjny. Rodzina i znajomi wzdychali: „Och!” i „Ach!”. Wtedy pojawiła się myśl, żeby zająć się tym na poważnie.</p>
-   <p>Z początku pojawiały się obawy, jak przed wejściem do zimnej wody. Ale zamoczyliśmy palec, potem drugi, potem całą rękę, aż w końcu wpadliśmy po uszy. Teraz praca to nasza pasja. Chcemy realizować marzenia klientów o nowych kuchniach, szafach, łazienkach i pokojach. Nasi klienci to największy kapitał, jaki udało nam się zgromadzić.</p></div>
+   <p>Z początku pojawiały się obawy, jak przed wejściem do zimnej wody. Ale zamoczyliśmy palec, potem drugi, potem całą rękę, aż w końcu wpadliśmy po uszy. Teraz praca to nasza pasja. Chcemy realizować marzenia klientów o nowych kuchniach, szafach, łazienkach i pokojach. Nasi klienci to największy kapitał, jaki udało nam się zgromadzić.</p>
   </div>
   <div>
    <h3>Nasza siła</h3>
@@ -301,7 +299,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
     <li><b>Dzielimy się doświadczeniem</b><span class="mut">Chętnie doradzamy przy wyborze materiałów, kolorów i rozwiązań.</span></li>
     <li><b>Coś więcej</b><span class="mut">Zawsze staramy się zrobić coś więcej, niż od nas oczekiwano.</span></li>
    </ul>
-   <div class="btns" style="justify-content:flex-start;margin-top:20px"><a class="btn" href="tel:+48664158218">Zadzwoń do nas</a><button class="btn o" type="button" id="rm" aria-expanded="false" aria-controls="story">Czytaj więcej</button></div>
+   <div class="btns" style="justify-content:flex-start;margin-top:20px"><a class="btn" href="tel:+48664158218">Zadzwoń do nas</a></div>
   </div>
  </div>
 </section>
@@ -309,7 +307,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 <section class="band boxed bx-w" id="oferta">
  <div class="w">
   <h2>Oferta</h2>
-  <p class="lead mut">Meble robione na wymiar, od projektu po montaż. Także tam, gdzie gotowe meble nie pasują: pod skosem, pod schodami, we wnęce.</p>
+  <p class="lead mut">Meble robione na wymiar, od projektu po montaż.</p>
   <div class="off" id="off"></div>
  </div>
 </section>
@@ -376,11 +374,11 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 {
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const O=[
-  ['Kuchnie na wymiar','wyspy, bary, zabudowy pod sufit','<path d="M6 6H42V16H6Z M18 6V16 M30 6V16 M6 28V42H42V28 M18 28V42 M30 28V42"/><path class="r" d="M4 26H44 M34 26V20Q34 18 37 18 M11 32H13 M23 32H25 M35 32H37"/>'],
-  ['Meble łazienkowe','szafki pod umywalkę, zabudowa pralki, kosze na pranie','<path d="M15 4H33V17H15Z M8 26H40V40H8Z M24 26V40"/><path class="r" d="M8 26Q24 31 40 26 M24 23V20H28 M19 32V35 M29 32V35"/>'],
-  ['Garderoby i szafy','przesuwne z lustrem, pod skos, pod schody','<path d="M8 4H40V42H8Z M24 4V42 M8 36H40 M12 42V45 M36 42V45"/><path class="r" d="M20 18V24 M28 18V24"/>'],
-  ['Meble dla dzieci','szafy pod skos, biurka, ławy pod oknem','<path d="M6 18H24V42H6Z M6 30H24 M28 24H44 M30 24V42 M42 24V42"/><path class="r" d="M10 10L15 4L20 10 M13 24H17 M13 36H17"/>'],
-  ['Meble do salonu','wiszące zabudowy RTV, regały, komody','<path d="M12 6H36V24H12Z M22 24V27H26V24 M4 30H44V42H4Z M17 30V42 M31 30V42"/><path class="r" d="M8 36H13 M22 36H26 M35 36H40"/>']
+  ['Kuchnie na wymiar','fronty, blaty, zabudowy pod sufit','<path d="M6 6H42V16H6Z M18 6V16 M30 6V16 M6 28V42H42V28 M18 28V42 M30 28V42"/><path class="r" d="M4 26H44 M34 26V20Q34 18 37 18 M11 32H13 M23 32H25 M35 32H37"/>'],
+  ['Meble łazienkowe','szafki pod umywalkę, słupki, lustra','<path d="M15 4H33V17H15Z M8 26H40V40H8Z M24 26V40"/><path class="r" d="M8 26Q24 31 40 26 M24 23V20H28 M19 32V35 M29 32V35"/>'],
+  ['Garderoby i szafy','wolnostojące i do zabudowy','<path d="M8 4H40V42H8Z M24 4V42 M8 36H40 M12 42V45 M36 42V45"/><path class="r" d="M20 18V24 M28 18V24"/>'],
+  ['Meble dla dzieci','łóżka, biurka, regały','<path d="M6 18H24V42H6Z M6 30H24 M28 24H44 M30 24V42 M42 24V42"/><path class="r" d="M10 10L15 4L20 10 M13 24H17 M13 36H17"/>'],
+  ['Meble do salonu','zabudowy RTV, regały, komody','<path d="M12 6H36V24H12Z M22 24V27H26V24 M4 30H44V42H4Z M17 30V42 M31 30V42"/><path class="r" d="M8 36H13 M22 36H26 M35 36H40"/>']
  ];
  const off=document.getElementById('off');
  // zdjęcie na odwrocie kafelka: [plik, kategoria w galerii]
@@ -414,8 +412,6 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
  document.getElementById('lbn').addEventListener('click',()=>show(cur+1));
  lb.addEventListener('click',e=>{if(e.target===lb)closeL()});
  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeL();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
- const rm=document.getElementById('rm'),on=document.getElementById('o-nas');
- rm.addEventListener('click',()=>{const o=on.classList.toggle('short');rm.textContent=o?'Czytaj więcej':'Zwiń';rm.setAttribute('aria-expanded',!o);if(o)on.scrollIntoView({behavior:'smooth'})});
  const proc=document.getElementById('proc');
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){proc.classList.add('pre');const po=new IntersectionObserver(es=>{if(es[0].isIntersecting){requestAnimationFrame(()=>proc.classList.remove('pre'));po.disconnect()}},{threshold:.2});po.observe(proc)}
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
