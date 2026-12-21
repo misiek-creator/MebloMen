@@ -91,6 +91,8 @@ main>.boxed:last-of-type{padding-bottom:clamp(28px,4vw,48px)}
 .bx-g>.w{background:var(--card)}
 .bx-w>.w{background:#fff;border:1px solid #d6d2c9}
 .bx-g .f,.bx-g .pts li{background:#fff}
+.bx-w .pts li{background:var(--card)}
+.bx-g .off .fr{background:#fff}
 /* oferta */
 .off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 @media(max-width:860px){.off{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -256,7 +258,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
    <image class="studio" href="logo/nst.png" x="215" y="4" width="395" height="45"/>
    <g><path class="ln" pathLength="1" d="M652 186V12H798V186" style="--d:.9s;animation-delay:1.1s"/><path class="sh" pathLength="1" d="M652 186V12H798V186"/><path class="ln" pathLength="1" d="M670 118H783" style="--d:.4s;animation-delay:1.8s"/><circle class="knob" cx="772.5" cy="36.5" r="6.8" style="animation-delay:2.15s"/></g>
    <g class="cab2"><path class="ln" pathLength="1" d="M977 50V12H835V82H977V152H835V135" style="--d:1.1s;animation-delay:1.35s"/><path class="sh s2" pathLength="1" d="M977 50V12H835V82H977V152H835V135"/><path class="ln" pathLength="1" d="M861 157L846 186" style="--d:.25s;animation-delay:2.4s"/><path class="ln" pathLength="1" d="M955 157L970 186" style="--d:.25s;animation-delay:2.4s"/><circle class="knob" cx="909" cy="48.5" r="6.8" style="animation-delay:2.55s"/><circle class="knob" cx="908.5" cy="115" r="6.8" style="animation-delay:2.7s"/></g></svg><button class="dr-x" id="drx" aria-label="Zamknij menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="mis"><a class="mi" href="#start">Strona główna</a><a class="mi" href="#o-nas">O nas</a><a class="mi" href="#oferta">Oferta</a><a class="mi" href="#jak">Jak pracujemy</a><a class="mi" href="#galeria">Galeria</a><a class="mi" href="#kontakt">Kontakt</a></div>
+  <div class="mis"><a class="mi" href="#start">Strona główna</a><a class="mi" href="#oferta">Oferta</a><a class="mi" href="#galeria">Galeria</a><a class="mi" href="#jak">Jak pracujemy</a><a class="mi" href="#o-nas">O nas</a><a class="mi" href="#kontakt">Kontakt</a></div>
   <a class="btn" href="tel:+48664158218">Zadzwoń: 664 158 218</a>
   <small>meble@bialyas.pl</small>
  </nav>
@@ -282,7 +284,43 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
  </div>
 </section>
 
-<section class="band boxed bx-g" id="o-nas">
+
+<section class="band boxed bx-g" id="oferta">
+ <div class="w">
+  <h2>Oferta</h2>
+  <p class="lead mut">Meble robione na wymiar, od projektu po montaż.</p>
+  <div class="off" id="off"></div>
+ </div>
+</section>
+
+
+<section class="band boxed bx-w" id="galeria">
+ <div class="w">
+  <h2>Galeria</h2>
+  <p class="mut">Trochę naszych realizacji. Kliknij zdjęcie, żeby je powiększyć.</p>
+  <div class="flt" id="flt" role="group" aria-label="Filtr galerii"></div>
+  <div class="gal" id="gal"></div>
+  <div class="more"><button class="btn" type="button" id="more" aria-controls="gal">Zobacz więcej</button></div>
+ </div>
+</section>
+
+
+<section class="band boxed bx-g" id="jak">
+ <div class="w">
+  <h2>Jak pracujemy</h2>
+  <p class="mut" style="font-size:15px;margin:0">Od pierwszego telefonu do montażu. Pomiar i wycena nic nie kosztują.</p>
+  <ol class="proc" id="proc">
+   <li><div class="bub"><svg viewBox="0 0 48 48"><g class="a-ring"><path d="M14 6h8l3 9-5 3a24 24 0 0 0 10 10l3-5 9 3v8a4 4 0 0 1-4 4A34 34 0 0 1 10 10a4 4 0 0 1 4-4z"/></g><path class="r a-wave" d="M32 6a10 10 0 0 1 10 10"/><path class="r a-wave" d="M32 12a4 4 0 0 1 4 4"/></svg></div><b>Telefon</b><span>Mówisz, czego potrzebujesz.</span></li>
+   <li><div class="bub"><svg viewBox="0 0 48 48"><g class="a-tape"><rect class="r" x="20" y="29" width="24" height="6" fill="#fff"/><path class="r" d="M25 29v2 M29 29v3 M33 29v2 M37 29v3 M41 29v2 M44 26v12"/></g><rect x="3" y="17" width="19" height="19" rx="4" fill="#fff"/><circle cx="12.5" cy="26.5" r="4"/><path d="M8 40h10"/></svg></div><b>Pomiar</b><span>Przyjeżdżamy i mierzymy.</span><span class="tag">gratis</span></li>
+   <li><div class="bub"><svg viewBox="0 0 48 48"><path d="M10 4h22l8 8v32H10z M32 4v8h8"/><path class="wl l1" pathLength="1" d="M15 19h18"/><path class="wl l2" pathLength="1" d="M15 26h18"/><path class="wl l3" pathLength="1" d="M15 33h11"/><path class="r chk" d="M29 37l3 3 6-7"/><g class="a-pen"><path class="r" d="M0 0l2-6 11-11 4 4-11 11z" fill="#fff"/></g></svg></div><b>Projekt i wycena</b><span>Dobieramy materiały i kolory.</span><span class="tag">gratis</span></li>
+   <li><div class="bub"><svg viewBox="0 0 48 48"><path d="M2 42h44"/><g class="a-board"><rect x="-30" y="33" width="108" height="6"/><path d="M-20 36h8 M0 36h8 M20 36h8 M40 36h8 M60 36h8"/></g><g class="a-blade"><polygon class="r" points="34.0,24.0 31.3,26.0 32.7,29.0 29.4,29.4 29.0,32.7 26.0,31.3 24.0,34.0 22.0,31.3 19.0,32.7 18.6,29.4 15.3,29.0 16.7,26.0 14.0,24.0 16.7,22.0 15.3,19.0 18.6,18.6 19.0,15.3 22.0,16.7 24.0,14.0 26.0,16.7 29.0,15.3 29.4,18.6 32.7,19.0 31.3,22.0" fill="#fff"/><circle cx="24" cy="24" r="2.5"/></g><path d="M24 24V6 M18 6h12"/><circle class="dust d1" cx="33" cy="32" r="1.2"/><circle class="dust d2" cx="34" cy="31" r="1"/><circle class="dust d3" cx="32" cy="33" r="1"/></svg></div><b>Produkcja</b><span>Meble powstają w naszej pracowni.</span></li>
+   <li><div class="bub"><svg viewBox="0 0 48 48"><path d="M1 44h46"/><g class="a-war"><rect x="20" y="10" width="18" height="34" fill="#fff"/><path d="M29 10v34"/><path class="r" d="M26 25v4 M32 25v4"/></g><g class="a-man"><circle cx="11" cy="14" r="3.2"/><path d="M11 17.5V31 M11 31l-4 13 M11 31l4 13"/><path class="push" d="M11 22h9"/><g class="ham"><path d="M11 22l6-6"/><path class="r hh" d="M14.5 13.5l5 5"/></g></g><path class="r bang" d="M21 14l3-3 M22 18h4 M21 22l3 3"/></svg></div><b>Montaż</b><span>Montujemy wszystko na miejscu.</span></li>
+  </ol>
+ </div>
+</section>
+
+
+<section class="band boxed bx-w" id="o-nas">
  <div class="w two">
   <div>
    <h2>O nas</h2>
@@ -301,39 +339,6 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
    </ul>
    <div class="btns" style="justify-content:flex-start;margin-top:20px"><a class="btn" href="tel:+48664158218">Zadzwoń do nas</a></div>
   </div>
- </div>
-</section>
-
-<section class="band boxed bx-w" id="oferta">
- <div class="w">
-  <h2>Oferta</h2>
-  <p class="lead mut">Meble robione na wymiar, od projektu po montaż.</p>
-  <div class="off" id="off"></div>
- </div>
-</section>
-
-<section class="band boxed bx-g" id="jak">
- <div class="w">
-  <h2>Jak pracujemy</h2>
-  <p class="mut" style="font-size:15px;margin:0">Od pierwszego telefonu do montażu. Pomiar i wycena nic nie kosztują.</p>
-  <ol class="proc" id="proc">
-   <li><div class="bub"><svg viewBox="0 0 48 48"><g class="a-ring"><path d="M14 6h8l3 9-5 3a24 24 0 0 0 10 10l3-5 9 3v8a4 4 0 0 1-4 4A34 34 0 0 1 10 10a4 4 0 0 1 4-4z"/></g><path class="r a-wave" d="M32 6a10 10 0 0 1 10 10"/><path class="r a-wave" d="M32 12a4 4 0 0 1 4 4"/></svg></div><b>Telefon</b><span>Mówisz, czego potrzebujesz.</span></li>
-   <li><div class="bub"><svg viewBox="0 0 48 48"><g class="a-tape"><rect class="r" x="20" y="29" width="24" height="6" fill="#fff"/><path class="r" d="M25 29v2 M29 29v3 M33 29v2 M37 29v3 M41 29v2 M44 26v12"/></g><rect x="3" y="17" width="19" height="19" rx="4" fill="#fff"/><circle cx="12.5" cy="26.5" r="4"/><path d="M8 40h10"/></svg></div><b>Pomiar</b><span>Przyjeżdżamy i mierzymy.</span><span class="tag">gratis</span></li>
-   <li><div class="bub"><svg viewBox="0 0 48 48"><path d="M10 4h22l8 8v32H10z M32 4v8h8"/><path class="wl l1" pathLength="1" d="M15 19h18"/><path class="wl l2" pathLength="1" d="M15 26h18"/><path class="wl l3" pathLength="1" d="M15 33h11"/><path class="r chk" d="M29 37l3 3 6-7"/><g class="a-pen"><path class="r" d="M0 0l2-6 11-11 4 4-11 11z" fill="#fff"/></g></svg></div><b>Projekt i wycena</b><span>Dobieramy materiały i kolory.</span><span class="tag">gratis</span></li>
-   <li><div class="bub"><svg viewBox="0 0 48 48"><path d="M2 42h44"/><g class="a-board"><rect x="-30" y="33" width="108" height="6"/><path d="M-20 36h8 M0 36h8 M20 36h8 M40 36h8 M60 36h8"/></g><g class="a-blade"><polygon class="r" points="34.0,24.0 31.3,26.0 32.7,29.0 29.4,29.4 29.0,32.7 26.0,31.3 24.0,34.0 22.0,31.3 19.0,32.7 18.6,29.4 15.3,29.0 16.7,26.0 14.0,24.0 16.7,22.0 15.3,19.0 18.6,18.6 19.0,15.3 22.0,16.7 24.0,14.0 26.0,16.7 29.0,15.3 29.4,18.6 32.7,19.0 31.3,22.0" fill="#fff"/><circle cx="24" cy="24" r="2.5"/></g><path d="M24 24V6 M18 6h12"/><circle class="dust d1" cx="33" cy="32" r="1.2"/><circle class="dust d2" cx="34" cy="31" r="1"/><circle class="dust d3" cx="32" cy="33" r="1"/></svg></div><b>Produkcja</b><span>Meble powstają w naszej pracowni.</span></li>
-   <li><div class="bub"><svg viewBox="0 0 48 48"><path d="M1 44h46"/><g class="a-war"><rect x="20" y="10" width="18" height="34" fill="#fff"/><path d="M29 10v34"/><path class="r" d="M26 25v4 M32 25v4"/></g><g class="a-man"><circle cx="11" cy="14" r="3.2"/><path d="M11 17.5V31 M11 31l-4 13 M11 31l4 13"/><path class="push" d="M11 22h9"/><g class="ham"><path d="M11 22l6-6"/><path class="r hh" d="M14.5 13.5l5 5"/></g></g><path class="r bang" d="M21 14l3-3 M22 18h4 M21 22l3 3"/></svg></div><b>Montaż</b><span>Montujemy wszystko na miejscu.</span></li>
-  </ol>
- </div>
-</section>
-
-
-<section class="band boxed bx-w" id="galeria">
- <div class="w">
-  <h2>Galeria</h2>
-  <p class="mut">Trochę naszych realizacji. Kliknij zdjęcie, żeby je powiększyć.</p>
-  <div class="flt" id="flt" role="group" aria-label="Filtr galerii"></div>
-  <div class="gal" id="gal"></div>
-  <div class="more"><button class="btn" type="button" id="more" aria-controls="gal">Zobacz więcej</button></div>
  </div>
 </section>
 
@@ -364,6 +369,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   </form>
  </div>
 </section>
+
 </main>
 <a class="call" href="tel:+48664158218" aria-label="Zadzwoń 664 158 218"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Zadzwoń</a>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Zdjęcie realizacji"><button class="x" id="lbx" aria-label="Zamknij">✕</button><button class="pv" id="lbp" aria-label="Poprzednie">‹</button><img id="lbi" alt=""><video id="lbv" controls muted playsinline loop preload="none" hidden></video><p id="lbt"></p><button class="nx" id="lbn" aria-label="Następne">›</button></div>
