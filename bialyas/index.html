@@ -116,6 +116,11 @@ main>.boxed:last-of-type{padding-bottom:clamp(28px,4vw,48px)}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
 @media(max-width:900px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.more{text-align:center;margin-top:24px}.more[hidden]{display:none}
+.cat{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,12,45,.82));color:#fff;font-weight:600;font-size:16px;line-height:1.25;pointer-events:none}
+.gal.few{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.gal.few{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.gal.few{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.few .it:first-child{grid-column:1/-1;aspect-ratio:16/10}}
 .it{margin:0;position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--card)}
 .it img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .it:hover img{transform:scale(1.05)}
@@ -309,6 +314,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   <p class="mut">Trochę naszych realizacji. Kliknij zdjęcie, żeby je powiększyć.</p>
   <div class="flt" id="flt" role="group" aria-label="Filtr galerii"></div>
   <div class="gal" id="gal"></div>
+  <div class="more"><button class="btn" type="button" id="more" aria-controls="gal">Zobacz więcej</button></div>
  </div>
 </section>
 
@@ -364,10 +370,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   ['s20','Szafy i garderoby','Zabudowa przedpokoju z siedziskiem i szafą przesuwną'],['s21','Szafy i garderoby','Przedpokój z siedziskiem: wnętrze szafy'],['s22','Szafy i garderoby','Panel z wieszakami do kompletu'],['s8','Szafy i garderoby','Zabudowa przedpokoju z wnęką, lustrem i podświetleniem'],['v1','Szafy i garderoby','Zabudowa przedpokoju z podświetleniem (film)',1],['s18','Szafy i garderoby','Czarna szafa przesuwna z lustrami i złotymi profilami'],['s19','Szafy i garderoby','Wnętrze czarnej szafy: półki i szuflady'],['s16','Szafy i garderoby','Szafa przesuwna z lustrami w złotych profilach'],['s25','Szafy i garderoby','Szafa przesuwna w drewnie z lustrami'],['s15','Szafy i garderoby','Szuflada pod schodami'],['s14','Szafy i garderoby','Szuflada pod schodami po zamknięciu'],['s3','Szafy i garderoby','Zabudowa pod schodami'],['s10','Szafy i garderoby','Biała szafa na całą ścianę, bez uchwytów'],['s11','Szafy i garderoby','Biała szafa: drążki, półki, szuflady'],['s24','Szafy i garderoby','Szafa narożna w drewnie'],['s23','Szafy i garderoby','Szafa narożna: wnętrze z szufladami'],['s9','Szafy i garderoby','Gładka zabudowa przedpokoju z wieszakami'],['s12','Szafy i garderoby','Biała szafa z czarnymi uchwytami'],['s13','Szafy i garderoby','Wnętrze białej szafy'],['s17','Szafy i garderoby','Szafa z szufladami i nadstawką'],['s7','Szafy i garderoby','Szafa we wnęce zamykana na klucz'],['s1','Szafy i garderoby','Garderoba'],['s2','Szafy i garderoby','Wnętrze szafy'],['s5','Szafy i garderoby','Szafa przesuwna w drewnie'],
   ['d1','Pokój dziecka','Szafa pod skos z lustrem i biurkiem'],['d2','Pokój dziecka','Pokój dziecka z zabudową'],['d3','Pokój dziecka','Ława pod oknem i szafa pod skosem'],['d4','Pokój dziecka','Szafki pod oknem i blat biurka'],['d5','Pokój dziecka','Pojemne szafki pod oknem'],['d6','Pokój dziecka','Biurko z szufladą przy oknie'],['d7','Pokój dziecka','Wnętrze szafy: drążki, półki, szuflady'],['d8','Pokój dziecka','Szafa z nadstawkami pod sufit'],['d9','Pokój dziecka','Szuflady wewnątrz szafy'],['d10','Pokój dziecka','Szafa pod skos z lustrem'],['d11','Pokój dziecka','Szafa z lustrem i biurko'],['d12','Pokój dziecka','Ława pod oknem'],['d13','Pokój dziecka','Pokój dziecka z szafą i ławą'],['d14','Pokój dziecka','Ława pod oknem z szafkami'],['d15','Pokój dziecka','Wnętrze szafy z drążkami'],['d16','Pokój dziecka','Szafa i biurko przy oknie'],['d17','Pokój dziecka','Biurko i szafa z lustrem'],['d18','Pokój dziecka','Ława pod oknem z szufladami'],
   ['p1','Pokoje i salon','Szafka RTV'],['p4','Pokoje i salon','Wisząca zabudowa RTV w kolorze betonu'],['p2','Pokoje i salon','Pokój z biurkiem i regałem'],['p3','Pokoje i salon','Przedpokój z lustrem i ławką']];
- const C=['Wszystkie',...new Set(G.map(g=>g[1]))];let cat='Wszystkie',vis=G;
+ const C=['Wszystkie',...new Set(G.map(g=>g[1]))];let cat='Wszystkie',vis=G,all=false;
+ // okładki: po jednym zdjęciu z każdego rodzaju w widoku „Wszystkie”
+ const COV=C.slice(1).map(c=>G.find(g=>g[1]===c));
+ const more=document.getElementById('more');
  const flt=document.getElementById('flt'),gal=document.getElementById('gal');
- const renderG=()=>{vis=G.filter(g=>cat==='Wszystkie'||g[1]===cat);gal.innerHTML=vis.map((g,i)=>`<figure class="it"><img src="img/${g[0]}.jpg" alt="${esc(g[2])}" loading="lazy">${g[3]?'<span class="pl" aria-hidden="true"></span>':''}<button type="button" data-i="${i}" aria-label="${g[3]?'Odtwórz':'Powiększ'}: ${esc(g[2])}"></button></figure>`).join('');flt.innerHTML=C.map(c=>`<button type="button" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')};
- flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;renderG()});
+ const renderG=()=>{const w=cat==='Wszystkie',few=w&&!all;vis=few?COV:G.filter(g=>w||g[1]===cat);gal.classList.toggle('few',few);more.parentNode.hidden=!w;more.textContent=all?'Pokaż mniej':'Zobacz więcej';more.setAttribute('aria-expanded',all);gal.innerHTML=vis.map((g,i)=>`<figure class="it"><img src="img/${g[0]}.jpg" alt="${esc(g[2])}" loading="lazy">${g[3]?'<span class="pl" aria-hidden="true"></span>':''}${few?`<span class="cat" aria-hidden="true">${esc(g[1])}</span>`:''}<button type="button" data-i="${i}" aria-label="${g[3]?'Odtwórz':'Powiększ'}: ${esc(g[2])}"></button></figure>`).join('');flt.innerHTML=C.map(c=>`<button type="button" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')};
+ flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;all=false;renderG()});
+ more.addEventListener('click',()=>{all=!all;renderG();if(!all)document.getElementById('galeria').scrollIntoView()});
  renderG();
  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt'),lbv=document.getElementById('lbv');let cur=0,last=null;
  const show=i=>{cur=(i+vis.length)%vis.length;const g=vis[cur],v=!!g[3];lbv.pause();lbv.hidden=!v;lbi.hidden=v;if(v){lbv.poster='img/'+g[0]+'.jpg';lbv.src='img/'+g[0]+'.mp4';lbv.play().catch(()=>{})}else{lbi.src='img/'+g[0]+'.jpg';lbi.alt=g[2]}lbt.textContent=vis[cur][2]};
