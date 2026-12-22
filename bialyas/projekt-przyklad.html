@@ -504,18 +504,8 @@ function build(P, ver){
   add('</g>');
   }
 
-  /* --- tabelka rysunku --- */
-  const TB=2480, X0=-670, X1=2670;                      // góra tabelki, lewy i prawy brzeg
-  add(`<rect class="thin" x="${X0}" y="${TB}" width="${X1-X0}" height="470"/>`);
-  L(X0,TB+150,X1,TB+150,'thin');
-  add(`<text class="tb" x="${X0+40}" y="${TB+110}">KUCHNIA SAJAK</text>`);
-  add(`<text class="t" x="${X0+40}" y="${TB+230}">Wersja ${ver}</text>`);
-  add(`<text class="ts" x="${X0+40}" y="${TB+300}">Wymiary w mm. Korpusy 560 · front 20 · uchwyt 20 · blat 600.</text>`);
-  add(`<text class="ts" x="${X0+40}" y="${TB+370}">h = 2545–2565 · blat bordeaux · szafki dolne 720 · narożniki blatu wyspy od strony salonu R150</text>`);
-  add(`<text class="t" x="${X1-40}" y="${TB+110}" text-anchor="end">MebloMen</text>`);
-
   const VL=Math.min(-700,wx0-560), VW=3400+(-700-VL);
-  return `<svg viewBox="${VL} -750 ${VW} 3800" xmlns="http://www.w3.org/2000/svg"><rect x="${VL}" y="-750" width="${VW}" height="3800" fill="#fff"/>${s}</svg>`;
+  return `<svg viewBox="${VL} -750 ${VW} 3230" xmlns="http://www.w3.org/2000/svg"><rect x="${VL}" y="-750" width="${VW}" height="3230" fill="#fff"/>${s}</svg>`;
 }
 
 /* --- rozkrój blatu: elementy z rzutu, płyty Swiss Krono D3806 OW 4100 × 1200 i 4100 × 600, grubość 38 --- */
