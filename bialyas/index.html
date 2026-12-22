@@ -315,6 +315,15 @@ footer.ft a,footer.ft button{display:inline-block;min-height:44px;line-height:44
 .rg-c h3{font-size:18px;margin:20px 0 6px}
 .rg-c p{margin:6px 0;color:#5a5f6b}
 .rg-c mark{background:#fde3cf;color:#7a3500;padding:0 4px;border-radius:4px}
+
+/* intro i baner w obwolutce, jak pozostałe sekcje */
+.hs{width:min(1140px,calc(100% - 2*max(4vw,12px)));margin:clamp(10px,1.6vw,18px) auto 0;border-radius:22px;overflow:hidden;isolation:isolate}
+.hs .hero{min-height:min(86svh,820px)}
+.hs .smb{min-height:0}
+.hs .logo{width:min(760px,100%)}
+@media(max-width:760px),(max-aspect-ratio:1/1){.hs .hero{min-height:0}}
+/* przycisk menu w obrębie ramki intro */
+.top{top:calc(clamp(10px,1.6vw,18px) + 12px);right:calc((100% - min(1140px,calc(100% - 2*max(4vw,12px))))/2 + 12px)}
 </style>
 </head>
 <body>
