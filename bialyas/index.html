@@ -269,7 +269,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 .mb{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 .smb-pill{display:inline-block;background:#f4761f;color:#fff;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 14px;animation:smbp 2.4s ease-in-out infinite}
 @keyframes smbp{0%,100%{box-shadow:0 0 0 0 rgba(244,118,31,.55)}60%{box-shadow:0 0 0 12px rgba(244,118,31,0)}}
-.smb h2{font-size:clamp(52px,8vw,92px);margin:16px 0 0;color:#fff}
+.smb h2{font-size:clamp(52px,8vw,92px);margin:0;color:#fff}
 .smb-sub{margin:4px 0 18px;font-size:clamp(20px,2.6vw,26px);font-weight:600;color:#f4761f}
 .smb-txt{margin:0 0 16px;font-size:18px;color:#d9deec;max-width:520px}
 .smb-l{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:8px;font-weight:600}
@@ -294,8 +294,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 .hs-dots button:focus-visible{outline:3px solid #f4761f;outline-offset:-6px;border-radius:50%}
 .smb:not(.on) *{animation:none!important}
 @media(max-width:860px){.smb{min-height:0}}
-@media(min-width:600px) and (max-width:860px){.smb-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:80px 28px 64px}.smb h2{font-size:56px}.smb-l{display:none}.smb-txt{font-size:16px}}
-@media(max-width:599px){.smb-in{grid-template-columns:1fr;gap:4px;padding:76px 20px 64px}.smb-a{max-width:280px;margin:0 auto;order:-1}.smb h2{font-size:46px;margin-top:8px}.smb-sub{font-size:19px;margin:2px 0 10px}.smb-txt{font-size:15px;line-height:1.5;margin-bottom:16px}.smb-l{display:none}.smb .btn{min-height:44px}}
+@media(min-width:600px) and (max-width:860px){.smb-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:64px 28px 56px}.smb h2{font-size:56px}.smb-l{display:none}.smb-txt{font-size:16px}}
+@media(max-width:599px){.smb-in{grid-template-columns:1fr;gap:0;padding:70px 20px 58px}.smb-a{max-width:220px;margin:0 auto;order:-1}.smb h2{font-size:44px;margin-top:4px}.smb-sub{font-size:19px;margin:2px 0 10px}.smb-txt{font-size:15px;line-height:1.5;margin-bottom:16px}.smb-l{display:none}.smb .btn{min-height:44px}}
 
 .off .bk img.pan{object-fit:cover;object-position:0% 50%}
 .off>div.on .bk img.pan{animation:pan 7s ease-in-out .6s infinite alternate}
@@ -361,7 +361,6 @@ footer.ft a,footer.ft button{display:inline-block;min-height:44px;line-height:44
 <section class="smb" id="skosmax" aria-hidden="true" aria-label="SkosMax – kalkulator szaf pod skos">
  <div class="smb-in">
   <div class="smb-t">
-   <span class="smb-pill">Wkrótce</span>
    <h2>SkosMax</h2>
    <p class="smb-sub">kalkulator szaf pod skos</p>
    <p class="smb-txt">Nasz program policzy szafę pod skos za Ciebie: moduły, ścięcia pod kątem, fronty, listę formatek i rozkrój na arkusze. Już wkrótce będzie można z niego skorzystać.</p>
