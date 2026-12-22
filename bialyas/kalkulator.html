@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+<script>/* dostęp tylko po zalogowaniu na skosmax.html */(function(){var H='8561cea97b4af7d25213a84a1b280d0933884b3eb3bce8fbf510770dcd6cf048',ok=false;try{if(location.hash==='#k='+H){sessionStorage.setItem('skosmax-k',H);ok=true}else ok=sessionStorage.getItem('skosmax-k')===H}catch(e){ok=location.hash==='#k='+H}if(!ok){location.replace('skosmax.html#logowanie');document.documentElement.style.display='none'}else if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkosMax – kalkulator szaf pod skos | Studio Mebli BiałyAS</title>
@@ -134,7 +135,8 @@ button,input,select,.colb,.pbadge,#nudge{font-family:Archivo,system-ui,sans-seri
 </style>
 </head>
 <body>
-<nav class="babar" aria-label="Studio Mebli BiałyAS"><a href="index.html">← Studio Mebli BiałyAS</a><a class="tel" href="tel:+48664158218">Zadzwoń: 664 158 218</a></nav>
+<nav class="babar" aria-label="Studio Mebli BiałyAS"><a href="index.html">← Studio Mebli BiałyAS</a><span style="display:flex;gap:10px;flex-wrap:wrap"><a href="skosmax.html" id="baOut">Wyloguj</a><a class="tel" href="tel:+48664158218">Zadzwoń: 664 158 218</a></span></nav>
+<script>document.getElementById('baOut').addEventListener('click',function(){try{sessionStorage.removeItem('skosmax-k')}catch(e){}});</script>
 <div id="premDlg" hidden role="dialog" aria-modal="true" aria-labelledby="premT"><div class="pbox">
   <h2 id="premT">⭐ Wersja Premium</h2>
   <p>W wersji darmowej masz dostęp do wymiarów, korpusów i rysunku projektu. Premium odblokowuje wszystko:</p>
