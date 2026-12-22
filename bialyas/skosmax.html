@@ -43,6 +43,8 @@ section{padding:clamp(48px,7vw,88px) 0}
 .shot video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#fff}
 .shot figcaption{padding:12px 16px 14px}
 .shot b{display:block;font-size:17px}.shot span{font-size:15px;color:var(--mut)}
+.one{margin-top:24px;border-radius:14px;overflow:hidden;background:#00154e;box-shadow:0 14px 40px rgba(0,21,78,.14)}
+.one video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#00154e}
 /* funkcje */
 .fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:26px}
 .fx div{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:22px}
@@ -92,13 +94,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 <section class="box g" id="film">
  <div class="w"><div class="in">
   <h2>Co potrafi SkosMax</h2>
-  <p class="mut" style="margin:0">Kilka krótkich ujęć z programu, nagranych na prawdziwym projekcie.</p>
-  <div class="shots">
-   <figure class="shot"><video data-src="img/sm1.mp4" poster="img/sm1.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>Wymiary</b><span>Szerokość, wysokość i ścianka kolankowa. Rysunek zmienia się od razu.</span></figcaption></figure>
-   <figure class="shot"><video data-src="img/sm2.mp4" poster="img/sm2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>Moduły</b><span>Moduły skośne i proste, każdy z szerokością do ustawienia.</span></figcaption></figure>
-   <figure class="shot"><video data-src="img/sm3.mp4" poster="img/sm3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>Lista formatek</b><span>Wymiary, kąty cięcia i oklejanie każdej formatki. Kopiujesz do Excela.</span></figcaption></figure>
-   <figure class="shot"><video data-src="img/sm4.mp4" poster="img/sm4.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>Rozkrój na arkusze</b><span>Formatki ułożone na płytach, z wykorzystaniem arkusza.</span></figcaption></figure>
-   <figure class="shot"><video data-src="img/sm5.mp4" poster="img/sm5.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>Montaż krok po kroku</b><span>Animacja składania szafy na Twoich wymiarach.</span></figcaption></figure>
+  <p class="mut" style="margin:0">Wymiary, moduły, lista formatek, rozkrój i montaż w niecałe pół minuty. Nagrane na prawdziwym projekcie.</p>
+  <div class="one"><video id="one" src="img/skosmax.mp4" poster="img/skosmax.jpg" muted loop playsinline controls preload="metadata" aria-label="SkosMax w działaniu: wymiary, moduły, lista formatek, rozkrój na arkusze i montaż krok po kroku"></video></div>
   </div>
  </div></div>
 </section>
@@ -151,10 +148,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 
 <script>
 {
- // shoty: odtwarzaj tylko te, które są na ekranie
- const vs=[...document.querySelectorAll('.shot video')];
- const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}},{threshold:.35});
- vs.forEach(v=>io.observe(v));
+ // film: odtwarza się, gdy jest na ekranie
+ const one=document.getElementById('one');
+ new IntersectionObserver(es=>{if(es[0].isIntersecting)one.play().catch(()=>{});else one.pause()},{threshold:.4}).observe(one);
  // logowanie (na razie tylko konto administratora)
  const H='8561cea97b4af7d25213a84a1b280d0933884b3eb3bce8fbf510770dcd6cf048';
  const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
