@@ -64,6 +64,7 @@ section{padding:clamp(48px,7vw,88px) 0}
 .buy a{font-weight:600;text-decoration-color:var(--or)}
 /* logowanie */
 .lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:821px){.lg>form{order:-1}}
 @media(max-width:820px){.lg{grid-template-columns:1fr}}
 form{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
@@ -120,7 +121,6 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
    <div><h3>Darmowy</h3><p class="price">0 zł</p><ul><li>Wymiary, moduły i rysunek projektu</li><li>Moduły proste i skośne</li></ul></div>
    <div class="top"><span class="badge">Pełna wersja</span><h3>Premium</h3><p class="price">Już wkrótce</p><ul><li>Cokół, blendy, fronty i plecy HDF</li><li>Lista formatek, rozkrój i wycena</li><li>Montaż krok po kroku</li><li>Bez limitu projektów</li></ul></div>
   </div>
-  <p class="buy"><b>Jak kupić?</b> Sprzedaż online ruszy wkrótce. Do tego czasu dostęp przyznajemy ręcznie: zadzwoń <a href="tel:+48664158218">664 158 218</a> albo napisz <a href="mailto:meble@bialyas.pl?subject=SkosMax%20%E2%80%93%20dost%C4%99p">meble@bialyas.pl</a>.</p>
  </div></div>
 </section>
 
@@ -140,7 +140,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 </section>
 </main>
 
-<footer><div class="w"><span>SkosMax · kalkulator szaf pod skos · by MebloMen</span><span>Studio Mebli BiałyAS · tel. 664 158 218 · meble@bialyas.pl</span></div></footer>
+<footer><div class="w"><span>SkosMax · kalkulator szaf pod skos · by MebloMen</span></div></footer>
 
 <script>
 {
