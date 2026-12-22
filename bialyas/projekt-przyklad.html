@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przykładowy projekt kuchni – Studio Mebli BiałyAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Układ: biały arkusz z rysunkiem na szarym tle, pod nim legenda, założenia i lista punktów do potwierdzenia. */
+:root{
+  --bg:#e9edf0;
+  --panel:#ffffff;
+  --ink:#1b2430;
+  --muted:#586474;
+  --line:#c8d0d8;
+  --accent:#1f5f9e;
+  --flag:#c62828;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12171c; --panel:#1b222a; --ink:#e7ebf0; --muted:#a2adba; --line:#33404d; --accent:#7db4ea; --flag:#ff8a80;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12171c; --panel:#1b222a; --ink:#e7ebf0; --muted:#a2adba; --line:#33404d; --accent:#7db4ea; --flag:#ff8a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:10px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.tabs{display:flex;gap:8px}
+.note{margin:0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--panel);border-radius:4px;font-size:.92rem;max-width:70ch}
+.note:empty{display:none}
+.tab{font:inherit;font-size:.9rem;padding:6px 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{margin:0;font-size:1.35rem;font-weight:600;text-wrap:balance}
+.sub{margin:0;color:var(--muted);font-size:.9rem}
+.bar{display:flex;align-items:center;gap:10px;font-size:.9rem}
+.bar input{width:18px;height:18px;accent-color:var(--flag)}
+.bar input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* arkusz rysunku zawsze biały, jak papier */
+.sheet{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.sheet svg{display:block;width:100%;height:auto}
+.wall{fill:none;stroke:#1b2430;stroke-width:20;stroke-linejoin:miter}
+.cab{fill:#eef1f4;stroke:#1b2430;stroke-width:8;stroke-linejoin:round}
+.cdash{fill:none;stroke:#1b2430;stroke-width:5;stroke-dasharray:26 16}
+.bl{fill:url(#hatch);stroke:#1b2430;stroke-width:5}
+.front{fill:#3b4756}
+.col{fill:#cfd8e0;stroke:#1b2430;stroke-width:8}
+.thin{fill:none;stroke:#1b2430;stroke-width:5}
+.dash{fill:none;stroke:#586474;stroke-width:5;stroke-dasharray:30 20}
+.win{fill:#fff;stroke:#1b2430;stroke-width:5}
+.dim{stroke:#1f5f9e;stroke-width:5}
+.red .dim,.red .ext{stroke:#c62828}
+.red .dimt{fill:#c62828}
+.ext{stroke:#1f5f9e;stroke-width:3}
+.dimt{fill:#1f5f9e;font:500 58px 'IBM Plex Mono',ui-monospace,monospace}
+.t{fill:#1b2430;font:500 50px 'IBM Plex Sans',system-ui,sans-serif}
+.ts{fill:#586474;font:400 42px 'IBM Plex Sans',system-ui,sans-serif}
+.tsr{fill:#c62828;font:600 40px 'IBM Plex Sans',system-ui,sans-serif}
+.tb{fill:#1b2430;font:600 64px 'IBM Plex Sans',system-ui,sans-serif}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:14;stroke-linejoin:round}
+.water{fill:none;stroke:#1f5f9e;stroke-width:8}
+.waterf{fill:#1f5f9e}
+.fl circle{fill:#fff;stroke:#c62828;stroke-width:7}
+.fl text{fill:#c62828;font:600 54px 'IBM Plex Sans',system-ui,sans-serif}
+
+section.open{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+section.open h2{margin:0 0 4px;font-size:1.05rem;font-weight:600}
+section.open p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+#cut{margin-bottom:12px}
+ul.p{margin:0;padding-left:20px;font-size:.92rem}
+ul.p li{margin:4px 0}
+ol.q{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:q}
+ol.q li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.95rem}
+ol.q li::before{counter-increment:q;content:counter(q);width:26px;height:26px;border-radius:50%;border:2px solid var(--flag);color:var(--flag);font-weight:600;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+ol.q b,ul.p b{font-weight:600}
+ul.p{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{width:34px;height:20px;flex:none}
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0;font-size:.92rem}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0;font-family:var(--font-mono);font-size:.88rem}
+@media (max-width:520px){ .spec{grid-template-columns:1fr} .spec dd{margin-bottom:6px} }
+
+table.w{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 14px}
+table.w th,table.w td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.w th{font-weight:600;background:#f3f5f7}
+table.w td.n,table.w th.n{text-align:right;white-space:nowrap}
+table.w tr.tot td{font-weight:600;background:#f3f5f7}
+section.open h3{margin:16px 0 4px;font-size:.98rem;font-weight:600}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap">
+<style>.babar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:10px max(4vw,14px);background:#00154e;color:#fff;font:600 15px Archivo,system-ui,sans-serif}
+.babar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}.babar a:hover{color:#f4761f}
+.babar .tel{background:#f4761f;border-radius:4px;padding:0 14px}.babar .tel:hover{color:#fff}
+.bainfo{max-width:1100px;margin:14px auto 0;padding:0 max(4vw,14px);font:15px/1.5 Archivo,system-ui,sans-serif;color:#5a5f6b}.bainfo b{color:#00154e}</style>
+</head>
+<body>
+<nav class="babar" aria-label="Studio Mebli BiałyAS"><a href="index.html#jak">← Studio Mebli BiałyAS</a><a class="tel" href="tel:+48664158218">Zadzwoń: 664 158 218</a></nav>
+<p class="bainfo"><b>Przykład wstępnego projektu</b>, jaki przygotowujemy na życzenie klienta (50 zł): rzut kuchni z wymiarami, układ szafek i rozkrój blatu.</p>
+<main>
+  <header>
+    <h1>Przykładowy projekt kuchni</h1>
+    <div class="ctl">
+      <label class="bar"><input type="checkbox" id="toggle"> Otwórz zmywarkę</label>
+      <div class="tabs" role="group" aria-label="Wersja rysunku">
+        <button type="button" class="tab" id="tab1" aria-pressed="true">Wersja 1</button>
+        <button type="button" class="tab" id="tab2" aria-pressed="false">Wersja 2</button>
+      </div>
+    </div>
+    <p class="note" id="note"></p>
+  </header>
+
+  <div class="sheet" id="plan" role="img" aria-label="Rzut kuchni Kuchnia z zabudową: blaty o głębokości 600 w kształcie litery C, prawy ciąg z lodówką w zabudowie, płytą indukcyjną, ciąg pod ścianą z wodą ze zlewem i szafką narożną, wyspa ze zmywarką"></div>
+
+  <section class="open">
+    <h2>Legenda</h2>
+    <div class="legend">
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="32" height="18" fill="#dfe5ea" stroke="#1b2430" stroke-width="1.5"/></svg>blat 600</span>
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="32" height="18" fill="none" stroke="#1b2430" stroke-width="1.5" stroke-dasharray="4 3"/></svg>korpus 560 pod blatem</span>
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="7" width="32" height="6" fill="#3b4756"/></svg>front 20</span>
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><defs><pattern id="lh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#586474" stroke-width="1.2"/></pattern></defs><rect x="1" y="1" width="32" height="18" fill="url(#lh)" stroke="#1b2430" stroke-width="1.5"/></svg>blenda lub narożnik zamknięty</span>
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="32" height="18" fill="#cfd8e0" stroke="#1b2430" stroke-width="2"/></svg>słupek do sufitu</span>
+    </div>
+  </section>
+
+  <section class="open">
+    <h2>Rozkrój blatu</h2>
+    <p id="cutinfo"></p>
+    <div class="sheet" id="cut"></div>
+    <ul class="p" id="cutlist"></ul>
+  </section>
+
+</main>
+
+<script>
+/* Dane rysunku w mm. Układ jak na szkicu: oś X w prawo, oś Y w dół,
+   ściana z wodą na Y = 0, jej początek (róg ze ścianą na północ) w punkcie 0,0. */
+const PLAN_V1 = {
+  width: 2215,                                   // długość ściany z wodą
+  depth: 600,                                    // głębokość wszystkich blatów (litera C)
+  carcass: 560, front: 20,                       // korpus 560 + front 20 + uchwyt 20 = blat 600
+  northWall: { length: 640 },                    // ściana w górę z początku ściany z wodą, długość do ustalenia
+  island: { x: -200, len: 1350, overhang: 200, radius: 150, extra: 320 }, // extra: blat wysunięty 20 w stronę salonu (płyta 18 za zmywarką) // wyspa: 200 za ścianą na północ, 200 za ścianą z wodą
+  niche: { x: 1615, w: 600, h: 385 },            // prostokąt nad linią ściany
+  window: { y: 2160, x0: 60, cornerToWindow: 1097 }, // 2160 = długość prawej ściany, 1097 = od rogu przy lodówce do okna
+  water: { from: 0, offset: 800 },               // 800 liczone od ściany na północ
+
+  /* Zabudowa: długości elementów w mm wzdłuż każdego ciągu, suma musi dać długość ciągu. */
+  rightRun: [                                    // od ściany z wodą (Y = 0) w stronę okna
+    { t: 'corner', len: 560 },                   // koniec szafki narożnej z ciągu pod ścianą
+    { t: 'blenda', len: 50 },
+    { t: 'cab',    len: 614, label: 'płyta indukcyjna 614', hob: true },
+    { t: 'cab',    len: 300, label: 'szafka szuflady 300', drawers: true },
+    { t: 'blenda', len: 18, tall: true },
+    { t: 'fridge', len: 600 },
+    { t: 'blenda', len: 18, tall: true } ],
+  bar: [                                         // pod ścianą z wodą, od frontu wyspy (X rośnie)
+    { t: 'blenda', len: 50 },                        // blenda przy narożniku zamkniętym wyspy (tylko na froncie)
+    { t: 'cab',    len: 597.5, label: '' },          // front szafki lewej
+    { t: 'blind',  len: 597.5 },                     // front szafki narożnej ślepej (taki sam)
+    { t: 'blenda', len: 50 },                        // blenda przy płycie indukcyjnej
+    { t: 'dead',   len: 560 } ],                     // ślepa część szafki w rogu
+  left:  { kind: 'nerka', len: 1000 },             // szafka lewa: narożna ślepa 1000 z nerką, wchodzi w narożnik zamknięty wyspy
+  right: { kind: 'sink' },                          // szafka narożna przy płycie: zlew (komora po lewej, ociekacz po prawej)
+  dishwasher: { model: 'Bosch SMV24AX02E', depthOpen: 1150, depth: 550, door: 580 },  // front nieruchomy na drzwiach (zwykły zawias, nie Vario); 1150 przy 90° od tyłu urządzenia; urządzenie cofnięte 10 od lica frontów → wysięg od lica 1150 − 570 = 580
+  islandRun: [                                   // wyspa, od ściany z wodą (Y rośnie)
+    { t: 'dead',   len: 560 },
+    { t: 'blenda', len: 50 },
+    { t: 'cab',    len: 600, label: 'zmywarka 600' },
+    { t: 'blenda', len: 18 },                    // od strony wejścia do kuchni
+    { t: 'free',   len: 122 } ]                  // nawis blatu za ostatnią blendą, bez korpusu
+};
+
+PLAN_V1.panels = true;                                   // obudowa płytą 18 od salonu
+const PLAN_V2 = JSON.parse(JSON.stringify(PLAN_V1));   // wersja 2: kopia wersji 1, zmywarka przy ścianie z wodą, nerka na wyspie
+PLAN_V2.mode = 'dwwall';
+PLAN_V2.left = null;
+PLAN_V2.bar = [ {t:'blenda',len:50}, {t:'cab',len:600,label:'płyta indukcyjna 600',hob:true}, {t:'cab',len:595,label:'szuflady 595'}, {t:'blenda',len:50,blf:true}, {t:'dead',len:560} ];   // sum 1855
+PLAN_V2.rightRun = [ {t:'corner',len:560}, {t:'blenda',len:50}, {t:'cab',len:464,label:'zlew',sinkc:true}, {t:'cab',len:450,label:'zmywarka 450',dw:true},
+                     {t:'blenda',len:18,tall:true}, {t:'fridge',len:600}, {t:'blenda',len:18,tall:true} ];   // sum 2160
+PLAN_V1.mode = 'dwbar';
+PLAN_V1.left = null;
+PLAN_V1.bar = [ {t:'blenda',len:18}, {t:'cab',len:600,label:'zmywarka 600',dw:true}, {t:'blind',len:627}, {t:'blenda',len:50}, {t:'dead',len:560} ];   // sum 1855
+PLAN_V1.islandRun = [ {t:'dead',len:560}, {t:'blenda',len:50}, {t:'nfront',len:597.5}, {t:'blenda',len:18}, {t:'free',len:124.5} ];   // sum 1350
+PLAN_V2.dishwasher = { model:'zmywarka 45 cm', depthOpen:1150, depth:550, door:580 };
+PLAN_V2.islandRun = [ {t:'dead',len:560}, {t:'blenda',len:50}, {t:'nfront',len:597.5}, {t:'blenda',len:18}, {t:'free',len:124.5} ];   // sum 1350
+                                   // obudowa płytą 18 od salonu: tył zmywarki i pustego narożnika, boki                              // blat wyspy wysunięty na salon: 220 → 520 za ścianą, korpusy i fronty bez zmian
+
+function build(P, ver){
+  let s = '';
+  const add = x => { s += x; };
+  const L = (x1,y1,x2,y2,c) => add(`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
+  const T = (x,y,t,c,rot) => add(`<text class="${c||'t'}" x="${x}" y="${y}" text-anchor="middle"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`);
+  const R = (x,y,w,h,c) => add(`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`);
+
+  // wymiar równoległy do odcinka p1-p2, linia wymiarowa przesunięta o off (dodatni = w górę / w prawo)
+  function dim(p1,p2,off,label){
+    const dx=p2[0]-p1[0], dy=p2[1]-p1[1], len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len;
+    const nx=uy, ny=-ux, sg=off>=0?1:-1;
+    const a=[p1[0]+nx*off,p1[1]+ny*off], b=[p2[0]+nx*off,p2[1]+ny*off];
+    [[p1,a],[p2,b]].forEach(([p,q])=>{
+      L(p[0]+nx*sg*25,p[1]+ny*sg*25,q[0]+nx*sg*40,q[1]+ny*sg*40,'ext');
+    });
+    L(a[0]-ux*30,a[1]-uy*30,b[0]+ux*30,b[1]+uy*30,'dim');
+    let ang=Math.atan2(dy,dx)*180/Math.PI; if(ang>89||ang<-91) ang-=180;
+    [a,b].forEach(p=>add(`<line class="dim" x1="${p[0]-28}" y1="${p[1]+28}" x2="${p[0]+28}" y2="${p[1]-28}" transform="rotate(${ang} ${p[0]} ${p[1]})"/>`));
+    const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+    add(`<text class="dimt halo" x="${mx}" y="${my-18}" text-anchor="middle" transform="rotate(${ang} ${mx} ${my})">${label}</text>`);
+  }
+
+  const WW=P.mode==='dwwall';
+  const W=P.width, D=P.depth, I=P.island, cs=P.carcass, ft=P.front;
+  const xr=W, wy=P.window.y;
+  const rx0=xr-D;                                       // lewa krawędź blatu prawego ciągu
+  const ix0=I.x, ix1=I.x+D, iTop=-I.overhang, iBot=I.len, r=I.radius, wx0=ix0-(I.extra||0);   // wx0: krawędź blatu wyspy od salonu
+  const waterX=P.water.from+P.water.offset;
+  const aisle=rx0-ix1;
+  const wx1=xr-P.window.cornerToWindow;
+  const fpR=xr-cs, fpI=ix0+cs;                          // płaszczyzny frontów: prawy ciąg (X) i wyspa (X); ciąg pod ścianą ma Y = cs
+
+  // kontrola sum: każdy ciąg musi mieć dokładnie swoją długość
+  const sum = a => a.reduce((t,g)=>t+g.len,0);
+  if (sum(P.rightRun)!==wy)      throw new Error('Prawy ciąg: '+sum(P.rightRun)+' zamiast '+wy);
+  if (sum(P.bar)!==xr-fpI)       throw new Error('Ciąg pod ścianą: '+sum(P.bar)+' zamiast '+(xr-fpI));
+  if (sum(P.islandRun)!==iBot)   throw new Error('Wyspa: '+sum(P.islandRun)+' zamiast '+iBot);
+  const tallLen = P.rightRun.filter(g=>g.t==='fridge'||g.tall).reduce((t,g)=>t+g.len,0);
+  const yT = wy-tallLen;                                // koniec blatu prawego ciągu (początek słupka)
+
+  add('<defs><pattern id="hatch" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="40" stroke="#586474" stroke-width="5"/></pattern></defs>');
+
+  /* --- blaty: jedna bryła w kształcie litery C (wyspa + blat pod ścianą z wodą + prawy ciąg) --- */
+  add(`<rect class="dash" x="${P.niche.x}" y="${-P.niche.h}" width="${P.niche.w}" height="${P.niche.h}"/>`);
+  add(`<path class="cab" d="M${wx0},${iBot-r} L${wx0},${iTop+r} Q${wx0},${iTop} ${wx0+r},${iTop} L0,${iTop} L0,0 L${xr},0 L${xr},${yT} L${rx0},${yT} L${rx0},${D} L${ix1},${D} L${ix1},${iBot} L${wx0+r},${iBot} Q${wx0},${iBot} ${wx0},${iBot-r} Z"/>`);
+
+  /* --- szafki pod blatem --- */
+  // prawy ciąg: fronty od strony zachodniej
+  if(WW){ const sl=P.rightRun.find(e=>e.sinkc), bl=P.rightRun.slice(0,P.rightRun.indexOf(sl)+1).reduce((t,e)=>t+e.len,0);
+    add(`<rect x="${fpR}" y="0" width="${cs}" height="${bl}" style="fill:#eef1f4;stroke:#1b2430;stroke-width:7"/>`); }
+  let y=0;
+  P.rightRun.forEach(g=>{
+    const y1=y+g.len, cy=(y+y1)/2;
+    if(g.t==='cab'){
+      R(fpR,y,cs,g.len,'cdash'); R(fpR-ft,y+3,ft,g.len-6,'front');
+      if(g.hob){   // płyta indukcyjna z góry: 4 pola grzewcze
+        const hx0=fpR+25, hx1=xr-35, hL=580, hy0=cy-hL/2;
+        add(`<rect x="${hx0}" y="${hy0}" width="${hx1-hx0}" height="${hL}" rx="14" style="fill:#2b3440;stroke:#1b2430;stroke-width:5"/>`);
+        const cxA=hx0+(hx1-hx0)*0.27, cxB=hx0+(hx1-hx0)*0.73;
+        [[cxA,hy0+115,85],[cxB,hy0+115,70],[cxA,hy0+hL-115,70],[cxB,hy0+hL-115,85]].forEach(([x,yy,rr])=>
+          add(`<circle cx="${x}" cy="${yy}" r="${rr}" style="fill:none;stroke:#e6ebf0;stroke-width:6"/>`));
+        add(`<text x="${(hx0+hx1)/2}" y="${cy-8}" text-anchor="middle" style="fill:#fff;font:500 44px 'IBM Plex Sans',sans-serif">płyta indukcyjna</text>`);
+        add(`<text x="${(hx0+hx1)/2}" y="${cy+48}" text-anchor="middle" style="fill:#fff;font:500 44px 'IBM Plex Sans',sans-serif">${g.len}</text>`);
+      } else if(g.drawers){ T(xr-cs/2-12,cy,'szafka','t',-90); T(xr-cs/2+50,cy,'szuflady '+g.len,'ts',-90); }
+      else T(xr-cs/2+19,cy,g.label,'t',-90);
+    } else if(g.t==='blenda' && !g.tall){
+      R(fpR,y,cs,g.len,'bl'); R(fpR-ft,y+3,ft,g.len-6,'front');
+    } else if(g.t==='blenda'){
+      R(fpR-ft,y,cs+ft,g.len,'bl');
+    } else if(g.t==='fridge'){
+      R(fpR-ft,y,cs+ft,g.len,'col');
+      T(xr-cs/2-45+19,cy,'lodówka 600','t',-90);
+      T(xr-cs/2+45+15,cy,'w zabudowie, do sufitu','ts',-90);
+    }
+    y=y1;
+  });
+  // ciąg pod ścianą z wodą: fronty od strony południowej
+  let x=fpI, deadCx=0;
+  P.bar.forEach((g,i)=>{
+    const x1=x+g.len, cx=(x+x1)/2;
+    const inBlind = i>0 && P.bar.slice(0,i).some(e=>e.t==='blind');   // blenda i część ślepa należą do szafki narożnej
+    if(g.t==='blenda' && (inBlind||g.blf)){ R(x,cs,g.len,ft,'bl'); }                // blenda tylko na froncie, bez linii w głąb szafki
+    else if(g.t==='blenda' && P.left && i===0){ R(x,cs,g.len,ft,'bl'); }
+    else if(g.t==='blenda'){ R(x,0,g.len,cs,'bl'); R(x+3,cs,g.len-6,ft,'front'); }
+    else if(g.t==='cab'){ if(!(P.left && i===1)) R(x,0,g.len,cs,'cdash'); R(x+3,cs,g.len-6,ft,'front');
+      if(g.hob){ const hx0=x+10, hx1=x1-10, hy0=30, hy1=530, hw=hx1-hx0;
+        add(`<rect x="${hx0}" y="${hy0}" width="${hw}" height="${hy1-hy0}" rx="14" style="fill:#2b3440;stroke:#1b2430;stroke-width:5"/>`);
+        [[hx0+hw*0.25,hy0+105,70],[hx0+hw*0.75,hy0+105,60],[hx0+hw*0.25,hy1-105,60],[hx0+hw*0.75,hy1-105,70]].forEach(([cx2,cy2,rr])=>add(`<circle cx="${cx2}" cy="${cy2}" r="${rr}" style="fill:none;stroke:#e6ebf0;stroke-width:6"/>`));
+        add(`<text x="${(hx0+hx1)/2}" y="272" text-anchor="middle" style="fill:#fff;font:500 44px 'IBM Plex Sans',sans-serif">płyta indukcyjna</text>`);
+        add(`<text x="${(hx0+hx1)/2}" y="326" text-anchor="middle" style="fill:#fff;font:500 44px 'IBM Plex Sans',sans-serif">${g.len}</text>`);
+      } else if(g.label) T(cx,300,g.label,'t'); }
+    else if(g.t==='blind'){ const span=P.bar.slice(i).reduce((t,e)=>t+e.len,0); R(x,0,span,cs,'cdash'); R(x+3,cs,g.len-6,ft,'front'); }
+    else if(g.t==='dead'){ deadCx=cx; }
+    x=x1;
+  });
+  // wyspa: fronty od strony wschodniej
+  let yi=0;
+  P.islandRun.forEach(g=>{
+    const y1=yi+g.len, cy=(yi+y1)/2;
+    if(g.t==='dead'){ R(ix0,yi,cs,g.len,'bl'); if(!P.mode) T(ix0+cs/2+19,cy,'narożnik zamknięty','t halo',-90); }
+    else if(g.t==='blenda'){ R(ix0,yi,cs,g.len,'bl'); R(fpI,yi+3,ft,g.len-6,'front'); }
+    else if(g.t==='cab'){ R(ix0,yi,cs,g.len,'cdash'); R(fpI,yi+3,ft,g.len-6,'front'); T(ix0+cs/2+19,cy,g.label,'t',-90); }
+    else if(g.t==='nfront'){ R(fpI,yi+3,ft,g.len-6,'front'); }
+    else if(g.t==='free'){ T(ix0+cs/2+15,cy,'nawis','ts',-90); }
+    yi=y1;
+  });
+
+  if(P.left || P.mode){
+    const kidney=(cx,top,bot,w)=>{ const H=bot-top, x0=cx-w/2, x1=cx+w/2, yM=top+H*0.5, dY=top+H*0.7;
+      return `M${x0},${yM} C${x0},${top-H*0.1} ${x1},${top-H*0.1} ${x1},${yM} C${x1},${bot+H*0.18} ${cx+w*0.3},${bot-H*0.02} ${cx+w*0.12},${dY+H*0.02} C${cx+w*0.05},${dY-H*0.02} ${cx-w*0.05},${dY-H*0.02} ${cx-w*0.12},${dY+H*0.02} C${cx-w*0.3},${bot-H*0.02} ${x0},${bot+H*0.18} ${x0},${yM} Z`; };
+    const sy0=70, sy1=530;
+    const drainer=(d0,d1)=>{ add(`<rect x="${d0}" y="${sy0}" width="${d1-d0}" height="${sy1-sy0}" rx="12" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      for(let i=1;i<=6;i++){ const gy=sy0+i*(sy1-sy0)/7; add(`<line x1="${d0+22}" y1="${gy}" x2="${d1-22}" y2="${gy}" style="stroke:#8a96a3;stroke-width:4"/>`); }
+      T((d0+d1)/2+16,(sy0+sy1)/2,'ociekacz','ts',-90); };
+    const bowl=(f0,fl)=>{ const bw=440, b0=f0+(fl-bw)/2;
+      add(`<rect x="${b0}" y="${sy0}" width="${bw}" height="${sy1-sy0}" rx="40" style="fill:#e3edf6;stroke:#1b2430;stroke-width:5"/>`);
+      add(`<circle cx="${b0+bw/2}" cy="${(sy0+sy1)/2+60}" r="26" style="fill:#fff;stroke:#1b2430;stroke-width:4"/>`);
+      T(b0+bw/2,(sy0+sy1)/2-60,'komora','t'); return [b0,b0+bw]; };
+    // nerka narożna (jak Rejs Corner Optima): półka tylna wzdłuż ściany + półka na drzwiach, cień po otwarciu (wysuw o 85°)
+    // kształty w mm, oś X od otwieranego końca szafki w głąb (ujemne), oś Y od ściany
+    const NR=[[-943,377],[-926,265],[-851,140],[-739,70],[-614,61],[-488,98],[-405,78],[-321,50],[-195,61],[-98,112],[-50,195],[-56,293],[-112,307],[-195,265],[-307,237],[-432,237],[-530,279],[-586,363],[-614,424],[-725,441],[-865,435],[-926,413]], NC=[[-567,511],[-590,469],[-575,423],[-525,350],[-461,287],[-395,250],[-337,264],[-283,297],[-246,294],[-190,283],[-138,303],[-70,360],[-32,426],[-20,495],[-42,535],[-79,538],[-145,506],[-223,487],[-311,482],[-406,484],[-480,503],[-531,518]], NO=[[-572,391],[-544,321],[-474,293],[-335,279],[-195,293],[-84,335],[-42,419],[-28,516],[14,558],[84,614],[112,698],[112,837],[70,949],[0,1032],[-70,1046],[-112,1004],[-139,893],[-195,781],[-279,670],[-377,558],[-474,488],[-544,441]];
+    const spath=pts=>{ const n=pts.length; let d=`M${pts[0][0]},${pts[0][1]}`;
+      for(let i=0;i<n;i++){ const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+        d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(0)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(0)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(0)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(0)} ${p2[0]},${p2[1]}`; }
+      return d+'Z'; };
+    const nerka=(ox,dir)=>{ const m=pts=>pts.map(([u,v])=>[ox+dir*u,v]);
+      add(`<path d="${spath(m(NO))}" style="fill:rgba(31,95,158,.12);stroke:#1f5f9e;stroke-width:6;stroke-dasharray:24 14"/>`);
+      add(`<path d="${spath(m(NR))}" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      add(`<path d="${spath(m(NC))}" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      T(ox+dir*(-650),250,'nerka','t');
+      T(ox+dir*40,900,'nerka po otwarciu','ts'); };
+
+    // szafka lewa: wchodzi w narożnik zamknięty wyspy, wyraźny korpus
+    if(P.left){
+    const L0=P.left.len, fz0=fpI+P.bar[0].len, fl=P.bar[1].len, sx1=fz0+fl, sx0=sx1-L0;
+    add(`<rect x="${sx0}" y="0" width="${L0}" height="${cs}" style="fill:#eef1f4;stroke:#1b2430;stroke-width:7"/>`);
+    R(fz0+3,cs,fl-6,ft,'front'); R(fpI,cs,P.bar[0].len,ft,'bl');
+    dim([sx0,0],[sx1,0],190,String(L0));
+    if(P.left.kind==='sink'){
+      T((sx0+sx1)/2,52,'szafka zlew '+L0,'ts');
+      drainer(sx0+14,fpI-12); bowl(fz0,fl);
+    } else {
+      T((sx0+sx1)/2,52,'szafka narożna ślepa '+L0,'ts');
+      nerka(sx1,1);
+    }
+
+    // szafka prawa: narożna ślepa przy płycie
+    const rf0=sx1, rfl=P.bar[2].len, rf1=rf0+rfl;
+    const rightLen=P.bar.slice(2).reduce((t,e)=>t+e.len,0);
+    if(P.right.kind==='nerka'){
+      T(rf0+rfl/2,52,'szafka narożna ślepa','ts');
+      nerka(rf0,-1);
+    } else {
+      T(rf0+rightLen/2,52,'szafka ze zlewem '+String(rightLen).replace('.',','),'ts');
+      const [,b1]=bowl(rf0,rfl); drainer(b1+20,b1+420);
+    }
+    }
+    if(P.mode==='dwbar'){
+      const bi=P.bar.findIndex(e=>e.t==='blind'), rf0=fpI+sum(P.bar.slice(0,bi)), rfl=P.bar[bi].len, rtl=rfl+P.bar[bi+1].len+P.bar[bi+2].len;
+      T(rf0+rtl/2,52,'szafka ze zlewem '+rtl,'ts');
+      const [,b1]=bowl(rf0,rfl); drainer(b1+20,b1+420);
+    }
+    if(P.mode){
+      if(WW){
+      // zlew w narożnej szafce na prawym ciągu (obrót: wzdłuż ciągu = Y, głębokość od ściany = w lewo od xr)
+      const sl=P.rightRun.find(e=>e.sinkc), si=P.rightRun.indexOf(sl), f0=sum(P.rightRun.slice(0,si)), fl=sl.len;
+      add(`<g transform="matrix(0,1,-1,0,${xr},0)">`);
+      const [b0,b1]=bowl(f0,fl); drainer(b0-420,b0-20);
+      add('</g>');
+      T(xr-30,(f0+fl)/2,'szafka ze zlewem '+(f0+fl),'ts',-90);
+      }
+      const oy=sum(P.islandRun.slice(0,3)), L0=1000, oy0=oy-L0;
+      add(`<rect x="${ix0}" y="${oy0}" width="${cs}" height="${L0}" style="fill:#eef1f4;stroke:#1b2430;stroke-width:7"/>`);
+      const mI=pts=>pts.map(([u,v])=>[ix0+v,oy+u]);
+      add(`<path d="${spath(mI(NO))}" style="fill:rgba(31,95,158,.12);stroke:#1f5f9e;stroke-width:6;stroke-dasharray:24 14"/>`);
+      add(`<path d="${spath(mI(NR))}" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      add(`<path d="${spath(mI(NC))}" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      T(ix0+250,oy-650,'nerka','t');
+      T(ix0+30,(oy0+oy)/2,'szafka narożna ślepa '+L0,'ts',-90);
+      T(ix0+520,oy+150,'nerka po otwarciu','ts');
+      if(P.mode) T(ix0+cs/2+19,oy0/2,'narożnik','ts',-90);
+      dim([wx0,oy0],[wx0,oy],-390,String(L0));
+    }
+  }
+
+  /* --- obudowa wyspy płytą 18 od strony salonu (tył, bok przy ścianie, bok zmywarki od wejścia) --- */
+  if(P.panels){
+    const pt=18;
+    let yEnd=0, lastB=0; for(const g of P.islandRun){ yEnd+=g.len; if(g.t==='blenda' && yEnd>cs+100){ lastB=g.len; break; } }   // koniec boku od wejścia
+    const yb0=yEnd-lastB;
+    R(ix0-pt,-pt,pt,yEnd+pt,'front');                   // tył: za narożnikiem zamkniętym i zmywarką
+    R(ix0-pt,-pt,-(ix0-pt),pt,'front');                 // bok przy ścianie z wodą (od salonu do ściany)
+    R(ix0,yb0,cs,yEnd-yb0,'front');                     // bok zmywarki od strony wejścia
+    T(ix0-pt-40,(yEnd)/2,'obudowa płytą 18 od salonu','ts',-90);
+  }
+
+  /* --- szafki górne: od lewej ściany z wodą wzdłuż ściany, skręt o 90° w prawy ciąg, do boku słupka lodówki --- */
+  { const UD=300;
+    add(`<path d="M0,0 L${xr},0 L${xr},${yT} L${xr-UD},${yT} L${xr-UD},${UD} L0,${UD} Z" style="fill:none;stroke:#7a4e00;stroke-width:8;stroke-dasharray:50 26"/>`);
+    T(1000,-45,'szafki górne, głębokość '+UD,'ts'); }
+  /* --- łączenia blatu --- */
+  if(WW){
+    add(`<path d="M${ix1},0 L${ix1},${D} M${rx0},0 L${rx0},${D}" style="stroke:#c62828;stroke-width:9;stroke-dasharray:40 22;fill:none"/>`);
+    T(ix1+25,D+150,'łączenie 1','tsr',-90); T(rx0-28,430,'łączenie 2','tsr',-90);
+  } else {
+  add(`<path d="M${ix1},0 L${ix1},${D} M${rx0},${D} L${xr},${D}" style="stroke:#c62828;stroke-width:9;stroke-dasharray:40 22;fill:none"/>`);
+  T(ix1+25,D+150,'łączenie 1','tsr',-90); T(rx0+300,D+46,'łączenie 2','tsr');
+  }
+
+  /* --- ściany: ściana na północ łączy się ze ścianą z wodą w punkcie 0,0 --- */
+  add(`<path class="wall" d="M0,${-P.northWall.length} L0,0 L${xr},0 L${xr},${wy} L${ix0-200},${wy}"/>`);
+  add(`<line class="wall" x1="${xr}" y1="${-P.niche.h}" x2="${xr}" y2="0" style="stroke-dasharray:50 30;stroke-width:8"/>`);
+  T(-70,-P.northWall.length+130,'ściana, dł. ?','ts',-90);
+
+
+  // okno
+  const wyW=P.window.y;
+  add(`<rect class="win" x="${P.window.x0}" y="${wyW-18}" width="${wx1-P.window.x0}" height="36"/>`);
+  L(P.window.x0,wyW,wx1,wyW,'thin');
+  T((P.window.x0+wx1)/2,wyW+95,'okno','t');
+
+  // woda
+  add(`<path class="water" d="M${waterX},220 L${waterX},40"/>`);
+  add(`<path class="waterf" d="M${waterX},10 L${waterX-26},60 L${waterX+26},60 Z"/>`);
+  T(waterX+((P.left&&P.left.kind==='sink')||P.mode?-95:110),150,'woda','t');
+
+  /* --- wymiary ogólne --- */
+  dim([0,0],[W,0],520,String(W));                                  // ściana z wodą
+  dim([0,0],[waterX,0],300,String(P.water.offset));                // woda od ściany na północ
+  // nowe podejście wody: na osi komory zlewu
+  if(P.left || P.mode){
+    const b1=fpI+P.bar[0].len; let bowlX;
+    if(WW){ bowlX=xr-cs/2; } else if(P.mode){ const bi=P.bar.findIndex(e=>e.t==='blind'); bowlX=fpI+sum(P.bar.slice(0,bi))+P.bar[bi].len/2; }
+    else bowlX = P.left.kind==='sink' ? b1+P.bar[1].len/2 : b1+P.bar[1].len+P.bar[2].len/2;
+    const nx=Math.round(bowlX);
+    if(Math.abs(nx-waterX)>20){
+      add(`<path d="M${nx},220 L${nx},40" style="stroke:#c62828;stroke-width:9;fill:none"/>`);
+      add(`<path d="M${nx},10 L${nx-26},60 L${nx+26},60 Z" style="fill:#c62828"/>`);
+      T(nx-130,150,'woda – nowe','tsr');
+      add('<g class="red">'); dim([0,0],[nx,0],410,String(nx)); add('</g>');
+    }
+  }
+  dim([wx0,iTop],[0,iTop],100,String(-wx0));                              // wyspa za ścianą na północ (w lewo)
+  dim([wx0,iTop],[wx0,0],-110,'200');                              // wyspa za ścianą z wodą (w górę)
+  dim([wx0,0],[wx0,iBot],-260,String(I.len));                      // długość wyspy
+  dim([xr,0],[xr,wy],310,String(wy));                              // prawa ściana
+  dim([wx1,wyW],[xr,wyW],-200,String(P.window.cornerToWindow));    // róg przy lodówce do okna
+  dim([ix1,iBot+20],[rx0,iBot+20],-130,String(aisle));             // przejście między wyspą a prawym ciągiem
+  dim([rx0,592],[xr,592],0,String(D));                             // głębokość blatu, prawy ciąg
+  dim([wx0,1305],[ix1,1305],0,String(ix1-wx0));                          // głębokość blatu, wyspa
+  if(!P.right) dim([1180,0],[1180,D],0,String(D));                              // głębokość blatu pod ścianą z wodą
+
+  /* --- wymiary zabudowy --- */
+  let ya=0;  P.rightRun.forEach(g=>{ dim([xr,ya],[xr,ya+g.len],130,String(g.len)); ya+=g.len; });
+  let yb=0;  P.islandRun.forEach(g=>{ dim([wx0,yb],[wx0,yb+g.len],-110,String(g.len)); yb+=g.len; });
+  let xb=fpI; P.bar.filter(g=>g.t!=='dead').forEach(g=>{ dim([xb,D],[xb+g.len,D],-160,String(g.len)); xb+=g.len; });
+
+  /* --- szczegół: korpus, front i uchwyt w głębokości blatu --- */
+  const sx=-640, sy=1760;
+  T(sx+300,sy-40,'Szczegół: głębokość blatu','ts');
+  R(sx,sy,cs,120,'cab');
+  R(sx+cs+3,sy,ft-3,120,'front');
+  add(`<rect class="cdash" x="${sx+cs+ft}" y="${sy}" width="${ft}" height="120"/>`);
+  T(sx+cs/2,sy+78,'korpus 560','t');
+  dim([sx,sy+120],[sx+D,sy+120],-110,String(D));
+  T(sx+300,sy+290,'front 20 · uchwyt 20','ts');
+
+  /* --- otwarta zmywarka: front opuszczony poziomo, widoczny po włączeniu przycisku --- */
+  add('<g id="dw">');
+  if(P.mode==='dwbar'){
+    const di=P.bar.findIndex(e=>e.dw), dx0=fpI+sum(P.bar.slice(0,di)), dl=P.bar[di].len, dx1=dx0+dl, y0=cs+ft, y1=y0+P.dishwasher.door, clr=wy-y1;
+    add(`<rect x="${dx0}" y="${y0}" width="${dl}" height="${P.dishwasher.door}" style="fill:rgba(31,95,158,.16);stroke:#1f5f9e;stroke-width:6"/>`);
+    add(`<path d="M${(dx0+dx1)/2},${y0+60} L${(dx0+dx1)/2},${y1-60}" style="stroke:#1f5f9e;stroke-width:5;stroke-dasharray:30 20;fill:none"/>`);
+    T((dx0+dx1)/2-60,(y0+y1)/2,'front zmywarki','t',-90);
+    T((dx0+dx1)/2+10,(y0+y1)/2,'otwarty 90°, front stały','ts',-90);
+    dim([dx1,y0],[dx1,y1],150,String(P.dishwasher.door));
+    dim([dx1,y1],[dx1,wy],150,String(clr));
+    T(dx1+330,y1+(clr)/2,'wolne przejście do ściany z oknem','ts',-90);
+    add('</g>');
+  } else if(WW){
+    const di=P.rightRun.findIndex(e=>e.dw), dy0=sum(P.rightRun.slice(0,di)), dl=P.rightRun[di].len, dy1=dy0+dl, x1=fpR-ft, x0=x1-P.dishwasher.door, clr=x0-ix1;
+    add(`<rect x="${x0}" y="${dy0}" width="${P.dishwasher.door}" height="${dl}" style="fill:rgba(31,95,158,.16);stroke:#1f5f9e;stroke-width:6"/>`);
+    add(`<path d="M${x1-60},${(dy0+dy1)/2} L${x0+60},${(dy0+dy1)/2}" style="stroke:#1f5f9e;stroke-width:5;stroke-dasharray:30 20;fill:none"/>`);
+    T((x0+x1)/2,(dy0+dy1)/2-30,'front zmywarki','t');
+    T((x0+x1)/2,(dy0+dy1)/2+60,'otwarty 90°, front stały','ts');
+    dim([x0,dy1],[x1,dy1],-130,String(P.dishwasher.door));
+    dim([ix1,1200],[x0,1200],0,String(clr));
+    T((ix1+x0)/2,1110,'wolne przejście','ts');
+    add('</g>');
+  } else {
+  const dwY0=P.islandRun.slice(0,2).reduce((t,g)=>t+g.len,0), dwLen=P.islandRun[2].len, dwY1=dwY0+dwLen;
+  const doorX0=fpI+ft, doorX1=doorX0+P.dishwasher.door, oppX=fpR-ft, clear=oppX-doorX1;
+  add(`<rect x="${doorX0}" y="${dwY0}" width="${P.dishwasher.door}" height="${dwLen}" style="fill:rgba(31,95,158,.16);stroke:#1f5f9e;stroke-width:6"/>`);
+  add(`<path d="M${doorX0+P.dishwasher.door*0.18},${dwY0+dwLen*0.5} L${doorX1-60},${dwY0+dwLen*0.5}" style="stroke:#1f5f9e;stroke-width:5;stroke-dasharray:30 20;fill:none"/>`);
+  T((doorX0+doorX1)/2,dwY0+dwLen*0.5-40,'front zmywarki','t');
+  T((doorX0+doorX1)/2,dwY0+dwLen*0.5+90,'otwarty 90°, front stały','ts');
+  T((doorX0+doorX1)/2,dwY0+dwLen*0.5+150,P.dishwasher.model,'ts');
+  dim([doorX0,dwY1],[doorX1,dwY1],-200,String(P.dishwasher.door));
+  dim([doorX1,dwY1],[oppX,dwY1],-200,String(clear));
+  T((doorX1+oppX)/2,dwY0+dwLen*0.5+330,'wolne przejście','ts');
+  add('</g>');
+  }
+
+  /* --- tabelka rysunku --- */
+  const TB=2480, X0=-670, X1=2670;                      // góra tabelki, lewy i prawy brzeg
+  add(`<rect class="thin" x="${X0}" y="${TB}" width="${X1-X0}" height="470"/>`);
+  L(X0,TB+150,X1,TB+150,'thin');
+  add(`<text class="tb" x="${X0+40}" y="${TB+110}">KUCHNIA SAJAK</text>`);
+  add(`<text class="t" x="${X0+40}" y="${TB+230}">Wersja ${ver}</text>`);
+  add(`<text class="ts" x="${X0+40}" y="${TB+300}">Wymiary w mm. Korpusy 560 · front 20 · uchwyt 20 · blat 600.</text>`);
+  add(`<text class="ts" x="${X0+40}" y="${TB+370}">h = 2545–2565 · blat bordeaux · szafki dolne 720 · narożniki blatu wyspy od strony salonu R150</text>`);
+  add(`<text class="t" x="${X1-40}" y="${TB+110}" text-anchor="end">MebloMen</text>`);
+
+  const VL=Math.min(-700,wx0-560), VW=3400+(-700-VL);
+  return `<svg viewBox="${VL} -750 ${VW} 3800" xmlns="http://www.w3.org/2000/svg"><rect x="${VL}" y="-750" width="${VW}" height="3800" fill="#fff"/>${s}</svg>`;
+}
+
+/* --- rozkrój blatu: elementy z rzutu, płyty Swiss Krono D3806 OW 4100 × 1200 i 4100 × 600, grubość 38 --- */
+function cutPlan(P){
+  const WW=P.mode==='dwwall';
+  const D=P.depth, I=P.island, cs=P.carcass, W=P.width;
+  const wx0=I.x-(I.extra||0), ix1=I.x+D, xr=W;
+  const tall=P.rightRun.filter(g=>g.t==='fridge'||g.tall).reduce((t,g)=>t+g.len,0), yT=P.window.y-tall;
+  const pcs=[
+    { id:'A', name:'wyspa (z narożnikiem nad szafką narożną)', L:I.len+I.overhang, W:ix1-wx0, note:'2 narożniki R150 od salonu' },
+    { id:'B', name:WW?'pod ścianą z wodą (nad płytą indukcyjną i szufladami)':(P.mode==='dwbar'?'pod ścianą z wodą (nad zmywarką i szafką ze zlewem)':'pod ścianą z wodą (nad szafką z nerką i szafką ze zlewem)'), L:WW?(xr-D)-ix1:xr-ix1, W:D, note:'' },
+    { id:'C', name:WW?'narożnik i prawy ciąg, nad szafką ze zlewem i zmywarką (do słupka z lodówką)':'przy płycie indukcyjnej (do słupka z lodówką)', L:WW?yT:yT-D, W:D, note:'' } ];
+  const kerf=4, boardL=4100;
+  const wide = pcs[0].W>600;              // wyspa głębsza niż 600 → potrzebny blat 1200
+  // płyta 1: A i B wzdłuż długości (usłojenie wzdłuż elementów)
+  const b1={ w: wide?1200:600, items:[ {p:pcs[0],x:0,y:0}, {p:pcs[1],x:pcs[0].L+kerf,y:0} ] };
+  // płyta 2: C z blatu 600, wystarczy odcinek ok. 1 m
+  const cNeed=Math.ceil((pcs[2].L+40)/100)*100;
+  const b2={ w:600, L:cNeed, items:[ {p:pcs[2],x:0,y:0} ] };
+  const used1=pcs[0].L+kerf+pcs[1].L;
+  return {pcs,b1,b2,used1,boardL,kerf,wide};
+}
+function cutSVG(c){
+  const sc=1, gap=500, H=c.b1.w+gap+c.b2.w+300;
+  let s='';
+  const board=(y,w,L,lab)=>{ s+=`<rect x="0" y="${y}" width="${L}" height="${w}" style="fill:#f4f1ec;stroke:#1b2430;stroke-width:6"/>`;
+    s+=`<text x="0" y="${y-40}" style="font:500 95px 'IBM Plex Sans',sans-serif;fill:#1b2430">${lab}</text>`; };
+  const piece=(it,y0,col)=>{ const p=it.p, x=it.x, y=y0+it.y;
+    s+=`<rect x="${x}" y="${y}" width="${p.L}" height="${p.W}" style="fill:${col};stroke:#1b2430;stroke-width:6"/>`;
+    s+=`<text x="${x+p.L/2}" y="${y+p.W/2-20}" text-anchor="middle" style="font:600 170px 'IBM Plex Sans',sans-serif;fill:#1b2430">${p.id}</text>`;
+    s+=`<text x="${x+p.L/2}" y="${y+p.W/2+120}" text-anchor="middle" style="font:400 95px 'IBM Plex Sans',sans-serif;fill:#1b2430">${p.L} × ${p.W}</text>`; };
+  board(140,c.b1.w,c.boardL,`Blat 1: ${c.boardL} × ${c.b1.w} × 38 (cały)`);
+  c.b1.items.forEach(it=>piece(it,140,'#dbe6f0'));
+  const y2=140+c.b1.w+gap;
+  board(y2,c.b2.w,c.b2.L,`Blat 2: ${c.b2.L} × ${c.b2.w} × 38 (odcinek z blatu 600)`);
+  c.b2.items.forEach(it=>piece(it,y2,'#dbe6f0'));
+  return `<svg viewBox="-60 -20 ${c.boardL+120} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+function renderCut(P){
+  const WW=P.mode==='dwwall';
+  const c=cutPlan(P);
+  document.getElementById('cut').innerHTML=cutSVG(c);
+  const rest1=c.boardL-c.used1;
+  document.getElementById('cutinfo').textContent=`Blat Swiss Krono D3806 OW Buk Bordeaux, grubość 38, długość ${c.boardL}, szerokości 600 i 1200. Elementy liczone z rzutu, bez zapasu na docinanie, rzaz piły ${c.kerf} mm.`;
+  const li=[];
+  c.pcs.forEach(p=>li.push(`<li><b>${p.id}</b> – ${p.name}: ${p.L} × ${p.W}${p.note?' ('+p.note+')':''}</li>`));
+  li.push(WW ? `<li><b>Zmywarka:</b> 45 cm, w pełni zintegrowana, front stały na drzwiach, stoi przy lodówce. Model do wyboru; wysięg przy otwartych drzwiach ${P.dishwasher.door} jak dla 60 cm, do sprawdzenia po wyborze modelu.</li>` : `<li><b>Zmywarka:</b> ${P.dishwasher.model}, 60 cm, w pełni zintegrowana, zwykły zawias (front meblowy przykręcony na stałe do drzwi). Wnęka 820 (cokół 100 + szafka 720), producent dopuszcza 815–875. Głębokość przy drzwiach otwartych 90°: ${P.dishwasher.depthOpen}, czyli front wystaje ${P.dishwasher.door} od lica frontów.</li>`);
+  li.push(WW ? `<li><b>Łączenie 1</b> idzie po krawędzi wyspy od strony kuchni, wzdłuż boku płyty indukcyjnej przy ścianie z wodą (koniec B dochodzi do boku A). Nerka stoi w narożniku wyspy, pod blatem A.</li>` : `<li><b>Łączenie 1</b> idzie po krawędzi wyspy od strony kuchni, wzdłuż boku zmywarki przy ścianie z wodą (koniec B dochodzi do boku A). Nerka stoi w narożniku wyspy, pod blatem A.</li>`);
+  li.push(WW ? `<li><b>Łączenie 2</b> idzie wzdłuż szafki ze zlewem, obok szuflad 595 (koniec B dochodzi do boku C).</li>` : `<li><b>Łączenie 2</b> idzie wzdłuż szafki ze zlewem, przy płycie indukcyjnej (koniec C dochodzi do frontowej krawędzi B).</li>`);
+  document.getElementById('cutlist').innerHTML=li.join('');
+}
+
+if (typeof document !== 'undefined') {
+  const plans = {1: PLAN_V1, 2: PLAN_V2};
+  const notes = {1: '<b>Uwaga:</b><br>Blat wychodzi bardziej na salon, aby można było swobodnie przy nim siedzieć. <br><span style="color:#c62828"><b>Nowe podejście wody wypada 1292 mm od lewej ściany.</b> To środek komory zlewu, licząc od lewej ściany.</span>', 2: '<b>Uwaga:</b><br>Blat wychodzi bardziej na salon, aby można było swobodnie przy nim siedzieć. <br><span style="color:#c62828"><b>Nowe podejście wody wypada 1935 mm od lewej ściany.</b> To środek komory zlewu, licząc od lewej ściany.</span>'};
+  const tg = document.getElementById('toggle');
+  const tabs = {1: document.getElementById('tab1'), 2: document.getElementById('tab2')};
+  let cur = 1;
+  const apply = () => { const g = document.getElementById('dw'); if (g) g.style.display = tg.checked ? '' : 'none'; };
+  const show = v => {
+    cur = v;
+    document.getElementById('plan').innerHTML = build(plans[v], v);
+    Object.keys(tabs).forEach(k => tabs[k].setAttribute('aria-pressed', String(+k === v)));
+    apply();
+    renderCut(plans[v]);
+    document.getElementById('note').innerHTML = notes[v] || '';
+  };
+  tg.addEventListener('change', apply);
+  tabs[1].addEventListener('click', () => show(1));
+  tabs[2].addEventListener('click', () => show(2));
+  show(1);
+}
+</script>
+</body>
+</html>
