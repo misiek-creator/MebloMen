@@ -261,6 +261,39 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 .vz2{opacity:0;animation:vz2 5s infinite}@keyframes vz2{0%,38%{opacity:0;transform:translateY(4px)}50%,92%{opacity:1;transform:none}100%{opacity:0}}
 .vz3{transform-origin:38px 10px;opacity:0;animation:vz3 5s infinite}@keyframes vz3{0%,55%{opacity:0;transform:scale(.2) rotate(0)}64%{opacity:1;transform:scale(1.2) rotate(45deg)}72%,90%{opacity:1;transform:scale(1) rotate(90deg)}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.pl1,.pl2,.pl3,.vz1{stroke-dashoffset:0}.vz2,.vz3{opacity:1}}
+
+/* baner SkosMax */
+.smb{background:#00154e;color:#fff;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.smb-in{max-width:1140px;margin:0 auto;padding:clamp(56px,8vw,96px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center;width:100%}
+
+.mb{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.smb-pill{display:inline-block;background:#f4761f;color:#fff;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 14px;animation:smbp 2.4s ease-in-out infinite}
+@keyframes smbp{0%,100%{box-shadow:0 0 0 0 rgba(244,118,31,.55)}60%{box-shadow:0 0 0 12px rgba(244,118,31,0)}}
+.smb h2{font-size:clamp(52px,8vw,92px);margin:16px 0 0;color:#fff}
+.smb-sub{margin:4px 0 18px;font-size:clamp(20px,2.6vw,26px);font-weight:600;color:#f4761f}
+.smb-txt{margin:0 0 16px;font-size:18px;color:#d9deec;max-width:520px}
+.smb-l{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:8px;font-weight:600}
+.smb-l li{padding-left:28px;position:relative}.smb-l li:before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:3px;background:#f4761f}
+.smb-a{width:100%;height:auto;display:block}
+.sa{stroke-dasharray:1;stroke-dashoffset:1;animation:sad 9s ease-in-out infinite}
+.s1{stroke-dasharray:10 8;stroke-dashoffset:0;opacity:0;animation:sao 9s infinite}
+.s2{animation-delay:.3s}.s3{animation-delay:1.3s}.s4{animation-delay:1.6s}.s5{animation-delay:1.9s}
+@keyframes sad{0%{stroke-dashoffset:1}18%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
+@keyframes sao{0%{opacity:0}8%,88%{opacity:1}96%,100%{opacity:0}}
+.sf,.sd{opacity:0;animation:saf 9s ease-out infinite}
+.f1{animation-delay:2.4s}.f2{animation-delay:2.7s}.f3{animation-delay:3s}.d1{animation-delay:3.5s}.d2{animation-delay:3.8s}.d3{animation-delay:4.3s}.d4{animation-delay:5s}
+@keyframes saf{0%{opacity:0;transform:translateY(8px)}6%,58%{opacity:1;transform:none}66%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sa{stroke-dashoffset:0;animation:none}.s1,.sf,.sd{opacity:1;animation:none}.smb-pill{animation:none}}
+.hs{display:grid;position:relative}
+.hs>section{grid-area:1/1;transition:opacity .9s ease,visibility .9s}
+.hs>section:not(.on){opacity:0;visibility:hidden}
+.hs-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;z-index:5}
+.hs-dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.hs-dots button:after{content:"";width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 2px #00154e;transition:transform .2s,background .2s}
+.hs-dots button[aria-pressed=true]:after{background:#f4761f;transform:scale(1.25)}
+.hs-dots button:focus-visible{outline:3px solid #f4761f;outline-offset:-6px;border-radius:50%}
+.smb:not(.on) *{animation:none!important}
+@media(max-width:860px){.smb{min-height:0}.smb-a{max-width:340px}.smb-in{grid-template-columns:1fr;gap:10px;padding-top:84px;padding-bottom:60px}.smb h2{font-size:52px;margin-top:10px}.smb-sub{margin-bottom:10px}.smb-txt{font-size:16px;margin-bottom:18px}.smb-l{display:none}.smb-a{max-width:400px;margin:0 auto;order:-1}}
 </style>
 </head>
 <body>
@@ -285,7 +318,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 </div>
 
 <main>
-<section class="hero" id="start">
+<div class="hs" id="hs">
+<section class="hero on" id="start">
  <div class="w">
   <svg class="logo" viewBox="-4 -4 991 199" role="img" aria-label="Studio Mebli BiałyAS">
    <image class="ltr" href="logo/nB.png" x="0" y="0" width="173" height="180" style="animation-delay:0s"/>
@@ -303,6 +337,45 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   
  </div>
 </section>
+<section class="smb" id="skosmax" aria-hidden="true" aria-label="SkosMax – kalkulator szaf pod skos">
+ <div class="smb-in">
+  <div class="smb-t">
+   <span class="smb-pill">Wkrótce</span>
+   <h2>SkosMax</h2>
+   <p class="smb-sub">kalkulator szaf pod skos</p>
+   <p class="smb-txt">Nasz program policzy szafę pod skos za Ciebie: moduły, ścięcia pod kątem, fronty, listę formatek i rozkrój na arkusze. Już wkrótce będzie można z niego skorzystać.</p>
+   <ul class="smb-l"><li>Wymiary i kąty co do milimetra</li><li>Lista formatek i rozkrój płyt</li><li>Montaż krok po kroku</li></ul>
+   <a class="btn" href="skosmax.html">Zobacz, co potrafi</a>
+  </div>
+  <svg class="smb-a" viewBox="0 0 520 400" role="img" aria-label="Animacja: rysunek szafy pod skosem z wymiarami i kątem">
+   <g class="smb-grid" stroke="#ffffff" stroke-opacity=".06">
+    <path d="M0 40H520M0 80H520M0 120H520M0 160H520M0 200H520M0 240H520M0 280H520M0 320H520M0 360H520M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M440 0V400M480 0V400"/>
+   </g>
+   <path class="sa s1" pathLength="1" d="M40 40 L480 230" stroke="#f4761f" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+   <path class="sa s2" pathLength="1" d="M70 60 V340 H460 V222 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+   <path class="sa s3" pathLength="1" d="M200 116 V340" fill="none" stroke="#fff" stroke-width="4"/>
+   <path class="sa s4" pathLength="1" d="M330 172 V340" fill="none" stroke="#fff" stroke-width="4"/>
+   <path class="sa s5" pathLength="1" d="M70 316 H460" fill="none" stroke="#fff" stroke-width="3"/>
+   <g class="sf f1"><rect x="76" y="66" width="118" height="244" fill="#f4761f" fill-opacity=".16"/><rect x="186" y="190" width="6" height="40" rx="3" fill="#f4761f"/></g>
+   <g class="sf f2"><rect x="206" y="128" width="118" height="182" fill="#f4761f" fill-opacity=".16"/><rect x="316" y="210" width="6" height="40" rx="3" fill="#f4761f"/></g>
+   <g class="sf f3"><rect x="336" y="184" width="118" height="126" fill="#f4761f" fill-opacity=".16"/><rect x="446" y="230" width="6" height="40" rx="3" fill="#f4761f"/></g>
+   <g class="sd d1" fill="#fff" font-family="Archivo,sans-serif" font-weight="600" font-size="17" text-anchor="middle">
+    <path d="M70 368H460M70 360V376M460 360V376" stroke="#fff" stroke-width="2"/><text x="265" y="392">2600</text>
+   </g>
+   <g class="sd d2" fill="#fff" font-family="Archivo,sans-serif" font-weight="600" font-size="17" text-anchor="middle">
+    <path d="M44 60V340M36 60H52M36 340H52" stroke="#fff" stroke-width="2"/><text x="30" y="205" transform="rotate(-90 30 205)">2450</text>
+   </g>
+   <g class="sd d3"><path d="M410 201 A56 56 0 0 1 404 230" fill="none" stroke="#f4761f" stroke-width="3"/><text x="372" y="214" fill="#f4761f" font-family="Archivo,sans-serif" font-weight="800" font-size="22">33°</text></g>
+   <g class="sd d4" font-family="Archivo,sans-serif" font-size="14" font-weight="600">
+    <rect x="98" y="88" width="150" height="62" rx="8" fill="#fff"/>
+    <text x="112" y="112" fill="#00154e">Bok skośny 1</text><text x="112" y="136" fill="#f4761f">2181 × 600 · 33°</text>
+   </g>
+  </svg>
+ </div>
+</section>
+ <div class="hs-dots" role="group" aria-label="Przełącz baner"><button type="button" aria-label="Pokaż intro" aria-pressed="true"></button><button type="button" aria-label="Pokaż baner SkosMax" aria-pressed="false"></button></div>
+</div>
+
 
 
 <section class="band boxed bx-g" id="oferta">
@@ -449,6 +522,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
  const hl=document.querySelector('.hero .logo'),dl=document.querySelector('.dr-h svg');
  if(!reduce){setTimeout(()=>goLive(hl),3400);goLive(dl);
   hl.addEventListener('click',()=>{hl.classList.remove('live');const c=hl.cloneNode(true);hl.replaceWith(c);setTimeout(()=>goLive(c),3400);c.addEventListener('click',()=>location.reload())});}
+
+ // intro i baner SkosMax zmieniają się co kilka sekund
+ {const hs=document.getElementById('hs'),sl=[...hs.querySelectorAll(':scope>section')],db=[...hs.querySelectorAll('.hs-dots button')];let cur=0,tm=null;
+  const go=i=>{cur=i;sl.forEach((x,k)=>{x.classList.toggle('on',k===i);x.setAttribute('aria-hidden',k!==i)});db.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+  const next=()=>{go((cur+1)%sl.length);sched()};
+  const sched=()=>{clearTimeout(tm);if(!reduce)tm=setTimeout(next,cur===0?9000:10000)};
+  db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);sched()}));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else sched()});
+  sched();}
  const dw=document.getElementById('drawer'),mb=document.getElementById('mb');
  const setD=o=>{dw.classList.toggle('open',o);dw.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?document.getElementById('drx'):mb).focus()};
  mb.addEventListener('click',()=>setD(true));
