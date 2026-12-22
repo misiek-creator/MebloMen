@@ -293,7 +293,28 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 .hs-dots button[aria-pressed=true]:after{background:#f4761f;transform:scale(1.25)}
 .hs-dots button:focus-visible{outline:3px solid #f4761f;outline-offset:-6px;border-radius:50%}
 .smb:not(.on) *{animation:none!important}
-@media(max-width:860px){.smb{min-height:0}.smb-a{max-width:340px}.smb-in{grid-template-columns:1fr;gap:10px;padding-top:84px;padding-bottom:60px}.smb h2{font-size:52px;margin-top:10px}.smb-sub{margin-bottom:10px}.smb-txt{font-size:16px;margin-bottom:18px}.smb-l{display:none}.smb-a{max-width:400px;margin:0 auto;order:-1}}
+@media(max-width:860px){.smb{min-height:0}}
+@media(min-width:600px) and (max-width:860px){.smb-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:80px 28px 64px}.smb h2{font-size:56px}.smb-l{display:none}.smb-txt{font-size:16px}}
+@media(max-width:599px){.smb-in{grid-template-columns:1fr;gap:4px;padding:76px 20px 64px}.smb-a{max-width:280px;margin:0 auto;order:-1}.smb h2{font-size:46px;margin-top:8px}.smb-sub{font-size:19px;margin:2px 0 10px}.smb-txt{font-size:15px;line-height:1.5;margin-bottom:16px}.smb-l{display:none}.smb .btn{min-height:44px}}
+
+.off .bk img.pan{object-fit:cover;object-position:0% 50%}
+.off>div.on .bk img.pan{animation:pan 7s ease-in-out .6s infinite alternate}
+@keyframes pan{from{object-position:0% 50%}to{object-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.off>div.on .bk img.pan{animation:none}}
+/* stopka jak w Kasidomek */
+footer.ft{background:#00154e;color:#d9deec;padding:30px 0;font-size:14px;text-align:center;border:0}
+footer.ft .w{display:block}
+footer.ft a,footer.ft button{display:inline-block;min-height:44px;line-height:44px;padding:0 4px;color:#fff;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer}
+.rg[hidden]{display:none}
+.rg{position:fixed;inset:0;z-index:95;background:rgba(0,10,35,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.rg-b{background:#fff;color:#00154e;border-radius:20px;max-width:720px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.rg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 10px;border-bottom:1px solid #e6e3dd}
+.rg-top h2{margin:0;font-size:26px}
+.rg-x{border:1px solid #d6d2c9;background:transparent;color:inherit;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer}
+.rg-c{overflow:auto;padding:6px 22px 22px;font-size:16px;line-height:1.6}
+.rg-c h3{font-size:18px;margin:20px 0 6px}
+.rg-c p{margin:6px 0;color:#5a5f6b}
+.rg-c mark{background:#fde3cf;color:#7a3500;padding:0 4px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -469,7 +490,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 <a class="call" href="tel:+48664158218" aria-label="Zadzwoń 664 158 218"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Zadzwoń</a>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Zdjęcie realizacji"><button class="x" id="lbx" aria-label="Zamknij">✕</button><button class="pv" id="lbp" aria-label="Poprzednie">‹</button><img id="lbi" alt=""><video id="lbv" controls muted playsinline loop preload="none" hidden></video><p id="lbt"></p><button class="nx" id="lbn" aria-label="Następne">›</button></div>
 
-<footer><div class="w"><span>Studio Mebli BiałyAS · meble na wymiar · Goczałkowice-Zdrój</span><span>tel. 664 158 218 · meble@bialyas.pl</span></div></footer>
+<footer class="ft">All rights reserved 2026 bialyas.pl<br><a href="#prywatnosc" id="pp-open">Polityka prywatności</a> · <a href="#kontakt">Kontakt</a></footer>
+<div class="rg" id="pp" role="dialog" aria-modal="true" aria-labelledby="pp-h" hidden><div class="rg-b"><div class="rg-top"><h2 id="pp-h">Polityka prywatności</h2><button class="rg-x" id="pp-x" type="button" aria-label="Zamknij politykę prywatności">×</button></div><div class="rg-c" tabindex="0">
+<h3>Kto odpowiada za dane</h3><p>Administratorem danych osobowych jest <mark>[imię i nazwisko lub nazwa firmy, NIP: do uzupełnienia]</mark>, Studio Mebli BiałyAS, ul. Źródlana 18 F, 43-230 Goczałkowice-Zdrój. Kontakt w sprawach danych: meble@bialyas.pl, tel. 664 158 218.</p>
+<h3>Jakie dane zbieramy i po co</h3><p>W formularzu kontaktowym zbieramy imię, numer telefonu lub adres e-mail oraz treść wiadomości. Dane służą wyłącznie do odpowiedzi na zapytanie, umówienia pomiaru i przygotowania wyceny. Podstawą jest Państwa zgoda oraz działania przed zawarciem umowy.</p><p>Podanie danych jest dobrowolne, ale bez nich nie możemy odpowiedzieć na zapytanie.</p>
+<h3>Jak długo przechowujemy dane</h3><p>Przez czas potrzebny do obsługi zapytania i ewentualnego zamówienia, a następnie tak długo, jak wymagają tego przepisy podatkowe i rachunkowe. Później dane usuwamy.</p>
+<h3>Komu przekazujemy dane</h3><p>Danych nie sprzedajemy. Dostęp do nich mogą mieć wyłącznie dostawcy, bez których strona i poczta nie działają, czyli firma hostingowa i dostawca poczty e-mail.</p>
+<h3>Państwa prawa</h3><p>Mają Państwo prawo wglądu w swoje dane, ich poprawienia, usunięcia, ograniczenia przetwarzania, przenoszenia oraz cofnięcia zgody w dowolnym momencie. Mogą Państwo również złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+<h3>Pliki cookies</h3><p>Strona nie używa reklam ani śledzenia. Korzysta z czcionek Google Fonts, a kalkulator SkosMax zapisuje projekty wyłącznie w pamięci Państwa urządzenia.</p>
+</div></div></div>
 
 <script>
 {
@@ -485,7 +514,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
  const off=document.getElementById('off');
  // zdjęcie na odwrocie kafelka: [plik, kategoria w galerii]
  const OP=[['v4','Kuchnie',1],['v1','Szafy i garderoby',1],['v3','Łazienki',1],['p4','Pokoje i salon'],['d1','Pokój dziecka'],['v5','Szafy i garderoby',1]];
- off.innerHTML=O.map((o,i)=>`<div${OP[i][2]||OP[i][0]==='p4'?' class="vid"':''} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(o[0])}: pokaż zdjęcie"><div class="in"><div class="fr"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}<span class="ar" aria-hidden="true">→</span></h3><span>${esc(o[1])}</span></div><div class="bk">${OP[i][2]?`<img class="bl" src="img/${OP[i][0]}.jpg" alt="" aria-hidden="true"><video class="ct" src="img/${OP[i][0]}.mp4" poster="img/${OP[i][0]}.jpg" muted playsinline preload="none" aria-label="${esc(o[0])}: film z realizacji"></video>`:`${OP[i][0]==='p4'?'<img class="bl" src="img/p4.jpg" alt="" aria-hidden="true">':''}<img${OP[i][0]==='p4'?' class="ct"':''} src="img/${OP[i][0]}.jpg" alt="${esc(o[0])}: przykładowa realizacja" loading="lazy">`}</div></div></div>`).join('');
+ off.innerHTML=O.map((o,i)=>`<div${OP[i][2]||OP[i][0]==='p4'||OP[i][0]==='d1'?' class="vid"':''} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(o[0])}: pokaż zdjęcie"><div class="in"><div class="fr"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}<span class="ar" aria-hidden="true">→</span></h3><span>${esc(o[1])}</span></div><div class="bk">${OP[i][2]?`<img class="bl" src="img/${OP[i][0]}.jpg" alt="" aria-hidden="true"><video class="ct" src="img/${OP[i][0]}.mp4" poster="img/${OP[i][0]}.jpg" muted playsinline preload="none" aria-label="${esc(o[0])}: film z realizacji"></video>`:`${OP[i][0]==='p4'?'<img class="bl" src="img/p4.jpg" alt="" aria-hidden="true">':''}<img${OP[i][0]==='p4'?' class="ct"':OP[i][0]==='d1'?' class="pan"':''} src="img/${OP[i][0]}.jpg" alt="${esc(o[0])}: przykładowa realizacja" loading="lazy">`}</div></div></div>`).join('');
  off.querySelectorAll('video').forEach(v=>v.addEventListener('ended',()=>{const t=v.closest('.off>div');if(t.classList.contains('on'))flipT(t)}));
  const flipT=t=>{const on=!t.classList.contains('on');t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);const v=t.querySelector('video');if(v){if(on){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}};
  const OT=[...off.children];let oi=0,ovis=false;const held=new WeakMap();
@@ -531,6 +560,13 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);sched()}));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else sched()});
   sched();}
+
+ // polityka prywatności w okienku
+ {const pp=document.getElementById('pp');let lastF=null;
+  const op=e=>{if(e)e.preventDefault();lastF=document.activeElement;pp.hidden=false;document.body.style.overflow='hidden';const c=pp.querySelector('.rg-c');c.scrollTop=0;c.focus()};
+  const cl=()=>{pp.hidden=true;document.body.style.overflow='';lastF&&lastF.focus()};
+  document.getElementById('pp-open').addEventListener('click',op);document.getElementById('pp-x').addEventListener('click',cl);
+  pp.addEventListener('click',e=>{if(e.target===pp)cl()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden)cl()});}
  const dw=document.getElementById('drawer'),mb=document.getElementById('mb');
  const setD=o=>{dw.classList.toggle('open',o);dw.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?document.getElementById('drx'):mb).focus()};
  mb.addEventListener('click',()=>setD(true));
