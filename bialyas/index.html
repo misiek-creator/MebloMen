@@ -324,6 +324,10 @@ footer.ft a,footer.ft button{display:inline-block;min-height:44px;line-height:44
 @media(max-width:760px),(max-aspect-ratio:1/1){.hs .hero{min-height:0}}
 /* przycisk menu w obrębie ramki intro */
 .top{top:calc(clamp(10px,1.6vw,18px) + 12px);right:calc((100% - min(1140px,calc(100% - 2*max(4vw,12px))))/2 + 12px)}
+
+/* siódmy kafelek oferty na środku */
+@media(min-width:861px){.off>div:last-child:nth-child(3n+1){grid-column:2}}
+@media(min-width:481px) and (max-width:860px){.off>div:last-child:nth-child(2n+1){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}}
 </style>
 </head>
 <body>
@@ -517,11 +521,12 @@ footer.ft a,footer.ft button{display:inline-block;min-height:44px;line-height:44
   ['Meble łazienkowe','szafki pod umywalkę, słupki, lustra, zabudowy pralki i suszarki','<path d="M15 4H33V17H15Z M8 26H40V40H8Z M24 26V40"/><path class="r" d="M8 26Q24 31 40 26 M24 23V20H28 M19 32V35 M29 32V35"/>'],
   ['Pokój dzienny','szafki RTV, komody','<path d="M12 6H36V24H12Z M22 24V27H26V24 M4 30H44V42H4Z M17 30V42 M31 30V42"/><path class="r" d="M8 36H13 M22 36H26 M35 36H40"/>'],
   ['Pokój dziecięcy','szafy, biurka, regały','<path d="M6 18H24V42H6Z M6 30H24 M28 24H44 M30 24V42 M42 24V42"/><path class="r" d="M10 10L15 4L20 10 M13 24H17 M13 36H17"/>'],
-  ['Meble do sypialni','zabudowy wokół łóżka, szafki nocne','<path d="M6 22H42V40H6Z M6 31H42 M10 40V44 M38 40V44"/><path class="r" d="M21 26H27 M21 35H27 M30 6H40L42 14H28Z M35 14V22"/>']
+  ['Meble do sypialni','zabudowy wokół łóżka, szafki nocne','<path d="M6 22H42V40H6Z M6 31H42 M10 40V44 M38 40V44"/><path class="r" d="M21 26H27 M21 35H27 M30 6H40L42 14H28Z M35 14V22"/>'],
+  ['Zabudowy pod skos','szafy pod skos i pod schody, na wymiar','<path d="M6 42V12L42 30V42Z M18 18V42 M30 24V42"/><path class="r" d="M14 30V35 M22 30V35 M34 33V37 M4 10L44 30"/>']
  ];
  const off=document.getElementById('off');
  // zdjęcie na odwrocie kafelka: [plik, kategoria w galerii]
- const OP=[['v4','Kuchnie',1],['v1','Szafy i garderoby',1],['v3','Łazienki',1],['p4','Pokoje i salon'],['d1','Pokój dziecka'],['v5','Szafy i garderoby',1]];
+ const OP=[['v4','Kuchnie',1],['v1','Szafy i garderoby',1],['v3','Łazienki',1],['p4','Pokoje i salon'],['d1','Pokój dziecka'],['v5','Szafy i garderoby',1],['v6','Szafy i garderoby',1]];
  off.innerHTML=O.map((o,i)=>`<div${OP[i][2]||OP[i][0]==='p4'||OP[i][0]==='d1'?' class="vid"':''} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(o[0])}: pokaż zdjęcie"><div class="in"><div class="fr"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}<span class="ar" aria-hidden="true">→</span></h3><span>${esc(o[1])}</span></div><div class="bk">${OP[i][2]?`<img class="bl" src="img/${OP[i][0]}.jpg" alt="" aria-hidden="true"><video class="ct" src="img/${OP[i][0]}.mp4" poster="img/${OP[i][0]}.jpg" muted playsinline preload="none" aria-label="${esc(o[0])}: film z realizacji"></video>`:`${OP[i][0]==='p4'?'<img class="bl" src="img/p4.jpg" alt="" aria-hidden="true">':''}<img${OP[i][0]==='p4'?' class="ct"':OP[i][0]==='d1'?' class="pan"':''} src="img/${OP[i][0]}.jpg" alt="${esc(o[0])}: przykładowa realizacja" loading="lazy">`}</div></div></div>`).join('');
  off.querySelectorAll('video').forEach(v=>v.addEventListener('ended',()=>{const t=v.closest('.off>div');if(t.classList.contains('on'))flipT(t)}));
  const flipT=t=>{const on=!t.classList.contains('on');t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);const v=t.querySelector('video');if(v){if(on){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}};
