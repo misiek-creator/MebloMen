@@ -27,10 +27,11 @@ section{padding:clamp(48px,7vw,88px) 0}
 .g>.w>div.in{background:var(--card)}
 /* hero */
 .hero{padding:clamp(36px,6vw,72px) 0}
+.hero .w.one-col{display:block}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:860px){.hero .w{grid-template-columns:1fr}}
 .kick{margin:0 0 12px;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
-.hero h1{font-size:clamp(36px,5.6vw,60px)}
+.hero h1{font-size:clamp(52px,8vw,92px);margin:0}
 .hero h1 small{display:block;font-size:.45em;font-stretch:100%;font-weight:600;color:var(--mut);margin-top:8px;letter-spacing:.02em}
 .hero p.l{font-size:19px;color:#2f3647;margin:0 0 26px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -79,29 +80,19 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 
 <main>
 <section class="hero">
- <div class="w">
+ <div class="w one-col">
   <div>
    <p class="kick">Kalkulator szaf pod skos</p>
-   <h1>SkosMax<small>szafa pod skos policzona w kilka minut</small></h1>
-   <p class="l">Wpisujesz wymiary pomieszczenia, a SkosMax liczy moduły, boki ścięte pod kątem, wieńce, fronty, blendy i plecy HDF. Dostajesz listę formatek, rozkrój na arkusze i wycenę materiału.</p>
-   <div class="btns"><a class="btn" href="#logowanie">Zaloguj się</a><a class="btn o" href="#film">Zobacz, co potrafi</a></div>
+   <h1>SkosMax</h1>
    <p class="note">Działa w przeglądarce na komputerze, tablecie i telefonie. Bez instalowania.</p>
   </div>
-  <div class="vid"><video src="img/sm1.mp4" poster="img/sm1.jpg" muted loop playsinline autoplay preload="metadata" aria-label="SkosMax: wpisywanie wymiarów, rysunek szafy zmienia się na bieżąco"></video></div>
  </div>
 </section>
 
-<section class="box g" id="film">
- <div class="w"><div class="in">
-  <h2>Co potrafi SkosMax</h2>
-  <p class="mut" style="margin:0">Wymiary, moduły, lista formatek, rozkrój i montaż w niecałe pół minuty. Nagrane na prawdziwym projekcie.</p>
-  <div class="one"><video id="one" src="img/skosmax.mp4" poster="img/skosmax.jpg" muted loop playsinline controls preload="metadata" aria-label="SkosMax w działaniu: wymiary, moduły, lista formatek, rozkrój na arkusze i montaż krok po kroku"></video></div>
-  </div>
- </div></div>
-</section>
 
-<section class="box" id="funkcje">
- <div class="w"><div class="in" style="border:1px solid #d6d2c9">
+
+<section class="box g" id="funkcje">
+ <div class="w"><div class="in">
   <h2>Wszystko do szafy pod skos</h2>
   <p class="mut" style="margin:0">Zamiast liczyć kąty i ścięcia na kartce, wpisujesz kilka wymiarów i masz gotową dokumentację do produkcji.</p>
   <div class="fx">
@@ -114,14 +105,20 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   </div>
  </div></div>
 </section>
-
+<section class="box" id="film">
+ <div class="w"><div class="in" style="border:1px solid #d6d2c9">
+  <h2>Co potrafi SkosMax</h2>
+  <p class="mut" style="margin:0">Wymiary, moduły, lista formatek, rozkrój i montaż w niecałe pół minuty. Nagrane na prawdziwym projekcie.</p>
+  <div class="one"><video id="one" src="img/skosmax.mp4" poster="img/skosmax.jpg" muted loop playsinline controls preload="metadata" aria-label="SkosMax w działaniu: wymiary, moduły, lista formatek, rozkrój na arkusze i montaż krok po kroku"></video></div>
+  </div>
+ </div></div>
+</section>
 <section class="box g" id="cennik">
  <div class="w"><div class="in">
   <h2>Cennik</h2>
-  <p class="mut" style="margin:0">Pełna wersja odblokowuje wszystkie funkcje i projekty bez limitu.</p>
   <div class="pr">
    <div><h3>Darmowy</h3><p class="price">0 zł</p><ul><li>Wymiary, moduły i rysunek projektu</li><li>Moduły proste i skośne</li></ul></div>
-   <div class="top"><span class="badge">Pełna wersja</span><h3>Premium</h3><p class="price">Cena wkrótce</p><ul><li>Cokół, blendy, fronty i plecy HDF</li><li>Lista formatek, rozkrój i wycena</li><li>Montaż krok po kroku</li><li>Bez limitu projektów</li></ul></div>
+   <div class="top"><span class="badge">Pełna wersja</span><h3>Premium</h3><p class="price">Już wkrótce</p><ul><li>Cokół, blendy, fronty i plecy HDF</li><li>Lista formatek, rozkrój i wycena</li><li>Montaż krok po kroku</li><li>Bez limitu projektów</li></ul></div>
   </div>
   <p class="buy"><b>Jak kupić?</b> Sprzedaż online ruszy wkrótce. Do tego czasu dostęp przyznajemy ręcznie: zadzwoń <a href="tel:+48664158218">664 158 218</a> albo napisz <a href="mailto:meble@bialyas.pl?subject=SkosMax%20%E2%80%93%20dost%C4%99p">meble@bialyas.pl</a>.</p>
  </div></div>
@@ -132,7 +129,6 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   <div>
    <h2>Logowanie</h2>
    <p class="mut">Zaloguj się, żeby otworzyć kalkulator. Projekty zapisują się na urządzeniu, na którym pracujesz.</p>
-   <div class="lock"><span aria-hidden="true">🔒</span><span>Zakładanie nowych kont jest na razie wyłączone. Jeśli chcesz dostęp, skontaktuj się z nami.</span></div>
   </div>
   <form id="lf" novalidate>
    <label>Login<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
