@@ -1,0 +1,33 @@
+STUDIO MEBLI BIAŁYAS – NOWA STRONA (paczka do wgrania na serwer)
+=================================================================
+
+Co jest w paczce
+----------------
+index.html   – cała strona (logo, sekcje, galeria, formularz)
+img/         – zdjęcia (strona główna i galeria)
+logo/        – litery logo do animacji
+send.php     – wysyłanie formularza kontaktowego na meble@bialyas.pl
+
+Jak wgrać
+---------
+1. Zrób kopię zapasową obecnej strony (WordPress) w panelu hostingu.
+2. Wgraj zawartość tego folderu do katalogu strony (zwykle public_html),
+   np. przez Menedżer plików w panelu hostingu albo FTP.
+   Uwaga: plik index.html zastąpi obecną stronę główną WordPressa.
+   Jeśli chcesz najpierw tylko sprawdzić, wgraj wszystko do podfolderu,
+   np. public_html/nowa – strona będzie pod adresem bialyas.pl/nowa
+3. Wejdź na stronę i wyślij próbną wiadomość z formularza.
+
+Formularz
+---------
+- Wiadomości przychodzą na: meble@bialyas.pl
+- Jako nadawca ustawiony jest adres formularz@bialyas.pl
+  (adres w Twojej domenie – dzięki temu maile rzadziej trafiają do spamu).
+  Jeśli wiadomość nie dochodzi, załóż w panelu skrzynkę lub alias
+  formularz@bialyas.pl albo zmień NADAWCA w pliku send.php
+  na istniejący adres, np. meble@bialyas.pl.
+- Gdy klient poda e-mail, możesz odpowiedzieć zwykłym „Odpowiedz”.
+  Gdy poda telefon, w mailu jest dopisek, żeby oddzwonić.
+- Ochrona przed spamem: ukryte pole na boty, blokada zbyt szybkiego
+  wysłania i limit jednej wiadomości na 30 sekund z jednego adresu.
+- Wymagany jest serwer z PHP (każdy zwykły hosting z WordPressem go ma).
