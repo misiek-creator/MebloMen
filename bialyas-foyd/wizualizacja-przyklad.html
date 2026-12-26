@@ -17,6 +17,8 @@ h1{font-stretch:112%;font-weight:800;font-size:clamp(26px,4vw,40px);line-height:
 h1 span{font-weight:400;font-stretch:100%;color:#5a5f6b;font-size:.7em;white-space:nowrap}
 .g{display:grid;gap:14px}
 .g img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 6px 20px rgba(0,21,78,.08)}
+.p{display:grid;gap:14px}
+@media(min-width:700px){.p{display:flex}.p img{flex:var(--r) 1 0;width:0;min-width:0}}
 </style>
 </head>
 <body>
@@ -24,9 +26,15 @@ h1 span{font-weight:400;font-stretch:100%;color:#5a5f6b;font-size:.7em;white-spa
 <main>
  <h1>Przykładowa wizualizacja kuchni 3D <span>(koszt 350 zł)</span></h1>
  <div class="g">
-  <img src="img/w1.jpg" alt="Wizualizacja 3D: biała kuchnia z barem w dębie i oknem z żaluzją" width="1600" height="900">
-  <img src="img/w2.jpg" alt="Wizualizacja 3D: biała kuchnia z piekarnikiem w słupku i czarnym okapem" width="1600" height="900">
-  <img src="img/w3.jpg" alt="Wizualizacja 3D: kuchnia w kształcie U z blatem w dębie" width="1600" height="900" loading="lazy">
+  <img src="img/kuchnia-3d-1.jpg" alt="Wizualizacja 3D: beżowa kuchnia z półwyspem otwarta na salon, blat w kolorze rdzawego brązu, złote uchwyty" width="2000" height="1556" style="--r:1.285">
+  <div class="p">
+   <img src="img/kuchnia-3d-2.jpg" alt="Wizualizacja 3D: beżowa kuchnia z brązowym półwyspem, lamelami i czarnym piekarnikiem w słupku" width="1300" height="1777" style="--r:0.732" loading="lazy">
+   <img src="img/kuchnia-3d-3.jpg" alt="Wizualizacja 3D: beżowa kuchnia w kształcie U z oknem i ciemnym blatem" width="1300" height="2112" style="--r:0.616" loading="lazy">
+  </div>
+  <div class="p">
+   <img src="img/kuchnia-3d-4.jpg" alt="Wizualizacja 3D: ta sama kuchnia na wprost, wariant ze złotym zlewem i baterią" width="1500" height="1356" style="--r:1.106" loading="lazy">
+   <img src="img/kuchnia-3d-5.jpg" alt="Wizualizacja 3D: ta sama kuchnia na wprost, wariant z czarnym zlewem i baterią" width="1500" height="1366" style="--r:1.098" loading="lazy">
+  </div>
  </div>
 </main>
 </body>
