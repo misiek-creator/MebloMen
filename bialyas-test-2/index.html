@@ -526,6 +526,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 .ico .wv{transform-box:view-box;transform-origin:43px 26.5px;animation:wv 4s ease-in-out 2s infinite}@keyframes wv{0%,40%,100%{transform:none}8%,24%{transform:rotate(22deg)}16%,32%{transform:rotate(-14deg)}}@media(prefers-reduced-motion:reduce){.ico .wv{animation:none}}
 .proc .tx{display:flex!important}@media(min-width:821px){.proc .tx{justify-content:center;gap:6px;width:max-content;position:relative;left:50%;transform:translateX(-50%)}.proc .tx>.ex{font-size:12px!important}}
 #jak{overflow-x:clip}#jak .w{position:relative}.pullman{position:absolute;z-index:2;pointer-events:none;width:30px;height:45px;transition:opacity .45s,transform .45s}.pullman svg{width:100%;height:100%;fill:none;stroke:#00154e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.pullman .l1{animation:pml .5s ease-in-out infinite alternate;transform-origin:10px 22px}.pullman .l2{animation:pml .5s ease-in-out infinite alternate-reverse;transform-origin:10px 22px}@keyframes pml{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}.pullman.bye{opacity:0;transform:translateY(-14px)}.pullrope{position:absolute;z-index:1;height:2px;background:#b08a57;border-radius:1px;pointer-events:none;transform-origin:0 50%;transition:opacity .3s}
+.pullman .wvh{transform-box:view-box;transform-origin:12px 13px;animation:pmw .38s ease-in-out 6 alternate}@keyframes pmw{from{transform:rotate(-20deg)}to{transform:rotate(25deg)}}
 </style>
 </head>
 <body>
@@ -814,7 +815,7 @@ if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObse
   const t0=performance.now(),ease=t=>1-Math.pow(1-t,2.2);
   const f=now=>{let t=Math.min(1,(now-t0)/dur);const k=t*7,jerk=k-Math.floor(k);let p=ease(t);p=Math.min(1,p+(t<1?.025*(1-t)*Math.sin(jerk*Math.PI):0));
    const dx=D*(1-p);h.style.transform='translateX('+dx+'px)';m.style.left=(L+dx+tw+4-fw*2/24)+'px';
-   if(t<1)requestAnimationFrame(f);else{h.style.transform='';m.classList.add('bye');setTimeout(()=>m.remove(),600)}};
+   if(t<1)requestAnimationFrame(f);else{h.style.transform='';m.innerHTML='<svg viewBox="0 0 24 36"><path d="M15.2 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M12 9.5V22 M12 22L8 34 M12 22L16 34 M12 13L7 19"/><path class="wvh" d="M12 13L17 6"/></svg>';setTimeout(()=>{m.innerHTML='<svg viewBox="0 0 24 36"><path d="M15.2 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M12 9.5L13 22 M12.5 13L16 19"/><path class="l1" d="M13 22L9 34" style="transform-origin:13px 22px"/><path class="l2" d="M13 22L17 34" style="transform-origin:13px 22px"/></svg>';m.style.transition='left 1.8s linear';requestAnimationFrame(()=>{m.style.left=(w.clientWidth+60)+'px'});setTimeout(()=>m.remove(),1900)},2300)}};
   requestAnimationFrame(f)},{threshold:.35});io.observe(sec)}}
 </script>
 </body>
