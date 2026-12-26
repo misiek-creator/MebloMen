@@ -494,7 +494,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 #galeria .more{display:none!important}
 @media(min-width:700px){#kontakt dl{display:grid;grid-template-columns:auto auto;column-gap:24px;justify-content:start}#kontakt dl>div:nth-child(3){grid-column:1/-1}#kontakt dl dd{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;white-space:nowrap}#kontakt dl dd .cp{margin:0;padding:6px 9px}#kontakt dl dd a{font-size:clamp(16px,1.55vw,20px)}}
 .bsec{font-size:clamp(24px,3.2vw,34px);line-height:1.2}
-.bsec:after{display:none}
+.bsec:after{display:block;margin-top:6px;width:calc(100% - .16em)}
 #kontakt .cp{display:none!important}
 .mg{position:relative}
 .mst{position:absolute;right:16px;top:12px;width:44px;height:44px;border:0;background:none;color:var(--or);cursor:pointer;display:grid;place-items:center;transition:transform .3s}
@@ -768,7 +768,12 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 {const mt=document.querySelector('.mst'),ms=document.getElementById('msub');
  if(mt&&ms){ms.innerHTML=(window.__galCats||[]).map(c=>`<a href="#galeria" data-c="${c.replace(/"/g,'&quot;')}">${c}</a>`).join('');
   mt.addEventListener('click',e=>{e.stopPropagation();const o=ms.hidden;ms.hidden=!o;mt.setAttribute('aria-expanded',o)});
-  ms.addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(!a)return;e.preventDefault();window.__galCat(a.dataset.c);document.getElementById('drbg').click();ms.hidden=true;mt.setAttribute('aria-expanded','false');setTimeout(()=>{const g=document.getElementById('galeria');scrollTo({top:g.getBoundingClientRect().top+scrollY-document.getElementById('bar').offsetHeight+4,behavior:'smooth'})},250)});}}
+  ms.addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(!a)return;e.preventDefault();window.__galCat(a.dataset.c);document.getElementById('drbg').click();ms.hidden=true;mt.setAttribute('aria-expanded','false');setTimeout(()=>window.__goSec('galeria'),250)});}}
+
+{window.__goSec=id=>{const s=document.getElementById(id);if(!s)return false;const bh=document.getElementById('bar').offsetHeight;let y;
+  if(id==='start')y=0;else{const h=s.querySelector('h2');y=(h&&id!=='kontakt')?h.getBoundingClientRect().bottom+scrollY-bh+2:s.getBoundingClientRect().top+scrollY-bh+1}
+  scrollTo({top:Math.max(0,y),behavior:'smooth'});return true};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id)||!document.getElementById(id).matches('main section, #start'))return;e.preventDefault();setTimeout(()=>window.__goSec(id),30);history.replaceState(null,'','#'+id)});}
 </script>
 </body>
 </html>
