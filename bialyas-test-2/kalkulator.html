@@ -209,7 +209,6 @@ button,.btn{border-radius:0!important}
 @media(max-width:440px){.pvbar .pvby{font-size:10px;letter-spacing:.06em}}
 .babar .pvby{margin:0 0 0 -4px;white-space:nowrap}
 @media(max-width:440px){.babar .pvby{font-size:10px;letter-spacing:.06em}}
-.hdr .subl .by{display:none}
 .babar #projBtn{min-height:44px;height:44px;padding:0 16px;font-size:15px;font-weight:600}
 .babar #projBtn svg{display:none}
 @media(max-width:440px){.babar #projBtn{font-size:12px;padding:6px 8px}}
@@ -225,6 +224,33 @@ button,.btn{border-radius:0!important}
 @media(max-width:380px){.pvbar .logo,.babar .logo{width:88px}.pvbar .pvlogo,.babar .pvlogo{font-size:14px!important;letter-spacing:.08em}}
 @media(max-width:700px){#pvRows td.pvt{flex:0 0 100%;border-left:0!important;padding-left:14px!important;color:var(--mute);font-size:14px}}
 @media(max-width:380px){.pvby{margin-left:2px!important}}
+.pvtab thead{display:none!important}
+.pvtab tr{display:flex!important;align-items:center;flex-wrap:nowrap;padding:8px 6px!important;border-bottom:1px solid var(--line)}
+.pvtab tr>td{border:0!important;padding:4px 14px!important;white-space:nowrap}
+.pvtab tr>td+td{border-left:1px solid #d9cfbf!important}
+.pvtab td.pvn{font-weight:600;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#00154e}
+.pvtab td.pvc button{min-height:38px;padding:0 12px}
+.pvtab td.pvt{color:var(--mute);font-size:14px}
+.pvtab td.pvdel{padding-right:6px!important}
+.pvtrash{display:inline-flex;align-items:center;gap:6px;min-height:38px;min-width:38px;justify-content:center;background:none;border:1px solid transparent;color:#00154e;cursor:pointer;padding:0 6px}
+.pvtrash:hover{color:#b08a57}
+.pvtrash.sure{color:#fff;background:#b3261e;border-color:#b3261e;font-size:13px;font-weight:600}
+.pvtab td.pvn input{width:100%;min-width:140px}
+@media(max-width:700px){.pvtab tr{flex-wrap:wrap}.pvtab td.pvn{flex:0 0 100%;border-left:0!important;padding-bottom:6px!important}.pvtab tr>td.pvc:nth-child(2){border-left:0!important}.pvtab tr>td{padding:4px 10px!important}.pvtab td.pvc button{min-height:36px;padding:0 10px;font-size:14px}.pvtab td.pvt{font-size:13px}}
+.pvtab td.pvdel{width:120px;flex:none;text-align:right}
+.pvtab td.pvt{width:120px;flex:none;color:#00154e!important;opacity:.75}
+.pvtab td.pvc button{background:transparent;color:#00154e;border:1px solid #b08a57;font-weight:600}
+.pvtab td.pvc button:not(.ghost){background:#00154e;color:#fff;border-color:#00154e}
+.pvtab td.pvc button:hover{color:#b08a57}
+.pvtab td.pvc button:not(.ghost):hover{background:#b08a57;border-color:#b08a57;color:#fff}
+.pvtab tr.cur td:first-child{box-shadow:inset 3px 0 0 #b08a57}
+@media(max-width:700px){.pvtab tr>td{padding:4px 7px!important}.pvtab td.pvc button{min-height:34px;padding:0 8px;font-size:13px}.pvtab td.pvt{width:auto;font-size:12px}.pvtab td.pvdel{width:auto;margin-left:auto;padding-right:2px!important}.pvtab td.pvn{padding-left:8px!important}}
+.hdr h1,.hdr .sub2,.hdr .by,#projCur,.hdr .ghost,h2,legend{color:#00154e!important}
+.hdr .sub2,.hdr .by{opacity:.8}
+.langs button{color:#00154e;border-color:#d9cfbf}
+.langs button[aria-pressed=true]{background:#00154e;color:#fff;border-color:#00154e}
+@media(max-width:400px){.pvtab tr>td{padding:4px 5px!important}.pvtab td.pvc button{padding:0 7px;font-size:12px;min-height:32px}.pvtab td.pvt{font-size:11px}.pvtrash{min-width:30px;padding:0 2px}}
+@media(max-width:700px){#pvRows td.pvt{flex:0 0 auto!important;border-left:1px solid #d9cfbf!important;padding-left:7px!important}#pvRows td.pvdel{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -237,7 +263,7 @@ button,.btn{border-radius:0!important}
    <image class="studio" href="logo/nst.png" x="215" y="4" width="395" height="45"/>
    <g><path class="ln" pathLength="1" d="M652 186V12H798V186" style="--d:.9s;animation-delay:1.1s"/><path class="sh" pathLength="1" d="M652 186V12H798V186"/><path class="ln" pathLength="1" d="M670 118H783" style="--d:.4s;animation-delay:1.8s"/><circle class="knob" cx="772.5" cy="36.5" r="6.8" style="animation-delay:2.15s"/></g>
    <g class="cab2"><path class="ln" pathLength="1" d="M977 50V12H835V82H977V152H835V135" style="--d:1.1s;animation-delay:1.35s"/><path class="sh s2" pathLength="1" d="M977 50V12H835V82H977V152H835V135"/><path class="ln" pathLength="1" d="M861 157L846 186" style="--d:.25s;animation-delay:2.4s"/><path class="ln" pathLength="1" d="M955 157L970 186" style="--d:.25s;animation-delay:2.4s"/><circle class="knob" cx="909" cy="48.5" r="6.8" style="animation-delay:2.55s"/><circle class="knob" cx="908.5" cy="115" r="6.8" style="animation-delay:2.7s"/></g>
-  <defs><linearGradient id="gsh3" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="msh3" maskUnits="userSpaceOnUse" x="-4" y="-4" width="991" height="199" style="mask-type:alpha"><image href="logo/nB.png" x="0" y="0" width="173" height="180"/><image href="logo/nI.png" x="210" y="63" width="19" height="117"/><image href="logo/nA.png" x="246" y="64" width="131" height="116"/><image href="logo/nL.png" x="373" y="64" width="130" height="116"/><image href="logo/nY.png" x="504" y="64" width="124" height="116"/><image href="logo/nst.png" x="215" y="4" width="395" height="45"/></mask></defs><g mask="url(#msh3)"><g transform="skewX(-18)"><rect class="shim" x="-120" y="-10" width="110" height="210" fill="url(#gsh3)"/></g></g></svg></a><span class="pvlogo">SkosMax</span><span class="by pvby">by MebloMen</span></span><span class="bab-r"></span></nav>
+  <defs><linearGradient id="gsh3" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="msh3" maskUnits="userSpaceOnUse" x="-4" y="-4" width="991" height="199" style="mask-type:alpha"><image href="logo/nB.png" x="0" y="0" width="173" height="180"/><image href="logo/nI.png" x="210" y="63" width="19" height="117"/><image href="logo/nA.png" x="246" y="64" width="131" height="116"/><image href="logo/nL.png" x="373" y="64" width="130" height="116"/><image href="logo/nY.png" x="504" y="64" width="124" height="116"/><image href="logo/nst.png" x="215" y="4" width="395" height="45"/></mask></defs><g mask="url(#msh3)"><g transform="skewX(-18)"><rect class="shim" x="-120" y="-10" width="110" height="210" fill="url(#gsh3)"/></g></g></svg></a></span><span class="bab-r"></span></nav>
 
 <div id="premDlg" hidden role="dialog" aria-modal="true" aria-labelledby="premT"><div class="pbox">
   <h2 id="premT">⭐ Wersja Premium</h2>
@@ -1284,14 +1310,17 @@ window.SKP=(()=>{const LK='skosmax-projekty',CK='skosmax-biezacy';let mode='',co
   const tb=$('pvRows');tb.textContent='';$('pvEmpty').hidden=!!list.length||!mode;
   rows.forEach(p=>{const tr_=document.createElement('tr');if(cur&&cur.id===p.id)tr_.className='cur';const sm=sum(p.data);
    const c=t=>{const td=document.createElement('td');td.textContent=t;tr_.appendChild(td);return td};
-   const nm=c(p.name||'—');nm.style.fontWeight='600';c(sm.dims).className='pvd';c(sm.mods).className='pvm';c(fmtD(p.updated)).className='pvt';
-   const a0=document.createElement('td');a0.className='pvact';const a=document.createElement('div');a0.appendChild(a);
-   const b=(t,cls,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=tr(t);if(cls)x.className=cls;x.addEventListener('click',fn);a.appendChild(x);return x};
-   b('Otwórz','',()=>openP(p));
-   b('Zmień nazwę','ghost',()=>{editing=true;const i=document.createElement('input');i.value=p.name||'';nm.textContent='';nm.appendChild(i);i.focus();const done=async ok=>{if(!editing)return;editing=false;const v=i.value.trim();if(ok&&v&&v!==p.name){p.name=v;if(cur&&cur.id===p.id){cur.name=v;showCur()}try{await put(p)}catch(e){err(tr('Nie udało się zapisać projektu. Sprawdź połączenie z internetem.'))}}draw()};i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done(true)}if(e.key==='Escape')done(false)});i.addEventListener('blur',()=>done(true))});
-   const d=b('Usuń','ghost',async()=>{if(!d.dataset.sure){d.dataset.sure='1';d.textContent=tr('Na pewno usunąć?');d.classList.add('pvred');setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent=tr('Usuń');d.classList.remove('pvred')}},4000);return}
+   const nm=c(p.name||'—');nm.className='pvn';
+   const cell=cls=>{const td=document.createElement('td');td.className=cls;tr_.appendChild(td);return td};
+   const b=(td,t,cls,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=tr(t);if(cls)x.className=cls;x.addEventListener('click',fn);td.appendChild(x);return x};
+   b(cell('pvc'),'Otwórz','',()=>openP(p));
+   b(cell('pvc'),'Zmień nazwę','ghost',()=>{editing=true;const i=document.createElement('input');i.value=p.name||'';nm.textContent='';nm.appendChild(i);i.focus();const done=async ok=>{if(!editing)return;editing=false;const v=i.value.trim();if(ok&&v&&v!==p.name){p.name=v;if(cur&&cur.id===p.id){cur.name=v;showCur()}try{await put(p)}catch(e){err(tr('Nie udało się zapisać projektu. Sprawdź połączenie z internetem.'))}}draw()};i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done(true)}if(e.key==='Escape')done(false)});i.addEventListener('blur',()=>done(true))});
+   c(fmtD(p.updated)).className='pvt';
+   const dc=cell('pvdel');const d=document.createElement('button');d.type='button';d.className='pvtrash';d.setAttribute('aria-label',tr('Usuń'));d.title=tr('Usuń');
+   const ico='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';d.innerHTML=ico;dc.appendChild(d);
+   d.addEventListener('click',async()=>{if(!d.dataset.sure){d.dataset.sure='1';d.classList.add('sure');d.innerHTML=ico+'<span>'+tr('Usunąć?')+'</span>';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.classList.remove('sure');d.innerHTML=ico}},4000);return}
      try{await del(p.id);if(cur&&cur.id===p.id){cur=null;try{localStorage.removeItem(CK)}catch(e){}showCur();$('pvBack').hidden=true}}catch(e){err(tr('Nie udało się usunąć projektu.'))}});
-   tr_.appendChild(a0);tb.appendChild(tr_)});
+   tb.appendChild(tr_)});
   if(LANG!=='pl')trTree($('projView'))}
  function openP(p){cur={id:p.id,name:p.name,updated:p.updated,data:p.data};try{localStorage.setItem(CK,p.id)}catch(e){}quiet=true;setState(p.data||{});quiet=false;last=JSON.stringify(getState());showCur(tr('zapisano'));close()}
  function open(){$('projView').hidden=false;$('pvBack').hidden=!cur;$('pvForm').hidden=true;draw();document.body.style.overflow='hidden'}
