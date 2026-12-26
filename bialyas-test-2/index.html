@@ -482,12 +482,23 @@ main h2.shn{animation:tsh3 3s ease-in-out .2s infinite}
 #bar,#bar.sc{background:#f2eee7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 main section.band{padding-top:clamp(30px,4.5vw,60px)!important;padding-bottom:clamp(30px,4.5vw,60px)!important}
 main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
+.bar-in{position:relative}
+#bar .bl{transition:opacity .35s,transform .35s}
+#bar.sec .bl{opacity:0!important;transform:translateY(-14px);pointer-events:none}
+.bsec{position:absolute;left:max(4vw,16px);top:50%;transform:translateY(calc(-50% + 14px));opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;font:400 clamp(17px,2vw,22px)/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;max-width:calc(100% - 110px);overflow:hidden;text-overflow:ellipsis}
+.bsec:after{content:"";display:block;height:1px;background:var(--or);margin-top:8px;width:calc(100% - .16em)}
+#bar.sec .bsec{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.bsec.sw{opacity:0!important;transform:translateY(calc(-50% + 14px))!important;transition:none}
+.bsec{background:linear-gradient(110deg,currentColor 0 42%,#e8cf9e 50%,currentColor 58% 100%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#bar.sec .bsec{animation:tsh3 3s ease-in-out .4s infinite}
+#galeria .more{display:none!important}
+@media(min-width:700px){#kontakt dl{display:grid;grid-template-columns:auto auto;column-gap:24px;justify-content:start}#kontakt dl>div:nth-child(3){grid-column:1/-1}#kontakt dl dd{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;white-space:nowrap}#kontakt dl dd .cp{margin:0;padding:6px 9px}#kontakt dl dd a{font-size:clamp(16px,1.55vw,20px)}}
 </style>
 </head>
 <body>
 
 
-<header class="bar sc" id="bar"><div class="bar-in"><a class="bl" href="#start" aria-label="Studio Mebli BiałyAS – strona główna"><svg class="logo" viewBox="-4 -4 991 199" role="img" aria-label="Studio Mebli BiałyAS">
+<header class="bar sc" id="bar"><div class="bar-in"><a class="bsec" id="bsec" href="#start" aria-hidden="true" tabindex="-1"></a><a class="bl" href="#start" aria-label="Studio Mebli BiałyAS – strona główna"><svg class="logo" viewBox="-4 -4 991 199" role="img" aria-label="Studio Mebli BiałyAS">
    <image class="ltr" href="logo/nB.png" x="0" y="0" width="173" height="180" style="animation-delay:0s"/>
    <image class="ltr" href="logo/nI.png" x="210" y="63" width="19" height="117" style="animation-delay:.15s"/>
    <image class="ltr" href="logo/nA.png" x="246" y="64" width="131" height="116" style="animation-delay:.27s"/>
@@ -737,6 +748,11 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 }
 
 {const ho=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shn');ho.unobserve(e.target)}},{threshold:.9});document.querySelectorAll('main h2').forEach(h=>ho.observe(h))}
+
+{const bar=document.getElementById('bar'),bs=document.getElementById('bsec'),hs=[...document.querySelectorAll('main section.band h2')];let cur='',flashT=0,lastY=scrollY;
+ const upd=()=>{const bh=bar.offsetHeight;let n='';for(const h of hs){const r=h.getBoundingClientRect();if(r.bottom<=bh+1)n=h.textContent.trim();const v=r.bottom>bh+1&&r.top<innerHeight;if(v&&!h._v&&scrollY>lastY){flashT=Date.now()+1300;setTimeout(upd,1350)}h._v=v}lastY=scrollY;if(Date.now()<flashT)n='';
+  if(n!==cur){const was=cur;cur=n;if(n){if(was){bs.classList.add('sw');bs.textContent=n;void bs.offsetWidth;bs.classList.remove('sw')}else bs.textContent=n}bar.classList.toggle('sec',!!n)}};
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
 </script>
 </body>
 </html>
