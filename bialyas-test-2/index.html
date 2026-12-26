@@ -534,6 +534,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 #kontakt{overflow-x:clip}.szafka{position:absolute;z-index:2;pointer-events:none}.szafka svg{width:100%;height:100%;overflow:visible;stroke:#00154e;stroke-width:1.4;stroke-linejoin:round}.szafka rect{fill:#fff}.szafka .sh{stroke:#b08a57}.szafka .door{transform-box:view-box;transform-origin:1px 10px;transition:transform .6s ease-out}.szafka.open .door{transform:scaleX(.18)}.tape{position:absolute;z-index:2;height:4px;background:#e8cf9e repeating-linear-gradient(90deg,#b08a57 0 1px,transparent 1px 6px);border:1px solid #b08a57;box-sizing:border-box;pointer-events:none}
 :is(.pullman,.duomen,.fotomen) .l1,:is(.pullman,.duomen,.fotomen) .l2{transform-box:view-box;animation:pml .42s ease-in-out infinite alternate}:is(.pullman,.duomen,.fotomen) .l2{animation-direction:alternate-reverse}.pullman .nod{transform-box:view-box;transform-origin:12px 9px;animation:nod .5s ease-in-out 6 alternate}@keyframes nod{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 .szafka .ico2{fill:none;stroke-width:2.2}.szafka .ico2 .r{stroke:#b08a57}
+.stol svg{fill:#fff}.stol .rn{opacity:0}.stol.ring .tel{transform-box:view-box;transform-origin:15px 18px;animation:rng .12s linear infinite alternate}.stol.ring .rn{animation:rnb .5s steps(2) infinite}@keyframes rng{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}@keyframes rnb{50%{opacity:1}}.stol.up .sl{display:none}
 </style>
 </head>
 <body>
@@ -876,17 +877,25 @@ if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObse
   requestAnimationFrame(f)},{threshold:.3});io.observe(sec)}}
 {const sec=document.getElementById('kontakt');const h=sec&&sec.querySelector('h2');
 if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const w=h.parentElement;w.style.position='relative';
+ const H=()=>h.offsetHeight,fh=()=>Math.min(46,H()+4);
+ const tb=document.createElement('div');tb.className='szafka stol';
+ tb.innerHTML='<svg viewBox="0 0 30 36"><path d="M2 20H28 M5 20V35 M25 20V35" fill="none"/><g class="tel"><rect x="10" y="15" width="10" height="5" rx="1"/><path class="sl" d="M8.5 13.5Q15 10.5 21.5 13.5" fill="none" stroke="#b08a57" stroke-width="2.2"/><path class="rn" d="M6 9L4 7 M24 9L26 7 M15 8V5.5" fill="none" stroke="#b08a57"/></g></svg>';
+ const place=()=>{const f=fh(),tw=f*30/36,rg=document.createRange();rg.selectNodeContents(h);const x=Math.min(h.offsetLeft+rg.getBoundingClientRect().width+14,w.clientWidth-tw-f*24/36-4);
+  tb.style.cssText='width:'+tw+'px;height:'+f+'px;top:'+(h.offsetTop+H()-f)+'px;left:'+x+'px';return [x,tw,f]};
+ w.append(tb);place();
  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
-  const w=h.parentElement;w.style.position='relative';const H=h.offsetHeight,fh=Math.min(46,H+4),fw=fh*24/36;const hd=x=>'<path d="M'+(x+3.2)+' 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M'+x+' 9.5V22"/>';const legW=x=>'<path class="l1" d="M'+x+' 22L'+(x-4)+' 34" style="transform-origin:'+x+'px 22px"/><path class="l2" d="M'+x+' 22L'+(x+4)+' 34" style="transform-origin:'+x+'px 22px"/>';const legS=x=>'<path d="M'+x+' 22L'+(x-4)+' 34 M'+x+' 22L'+(x+4)+' 34"/>';
-  const rg=document.createRange();rg.selectNodeContents(h);const fx=Math.min(h.offsetLeft+rg.getBoundingClientRect().width+18,w.clientWidth-fw),ft=h.offsetTop+H-fh-2;
-  const ph='<rect class="cam" x="13.5" y="3" width="2.6" height="5" rx=".6"/>';
-  const head='<path d="M15.2 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0"/>';
-  const walk='<svg viewBox="0 0 24 36">'+head+'<path d="M12 9.5V22 M12 13L15.5 9 M12 13L9 19"/>'+ph+legW(12)+'</svg>';
-  const talk='<svg viewBox="0 0 24 36"><g class="nod">'+head+ph+'</g><path d="M12 9.5V22 M12 13L15.5 9 M12 13L9 19"/>'+legS(12)+'</svg>';
-  const thumb='<svg viewBox="0 0 24 36">'+head+'<path d="M12 9.5V22 M12 13L9 19 M12 13L18 12 M18 12V9"/>'+legS(12)+'</svg>';
-  const away='<svg viewBox="0 0 24 36">'+hd(12)+'<path d="M12 13L9 19 M12 13L15 19"/>'+legW(12)+'</svg>';
-  const m=document.createElement('div');m.className='pullman';m.style.cssText='width:'+fw+'px;height:'+fh+'px;top:'+ft+'px;left:'+(w.clientWidth+30)+'px';m.innerHTML=walk;w.append(m);
-  requestAnimationFrame(()=>{m.style.transition='left 2.4s linear';m.style.left=fx+'px'});
-  setTimeout(()=>{m.innerHTML=talk;setTimeout(()=>{m.innerHTML=thumb;setTimeout(()=>{m.innerHTML=away;m.style.transition='left 2s linear';m.style.left=(w.clientWidth+60)+'px';setTimeout(()=>m.remove(),2100)},1400)},3000)},2450)},{threshold:.3});io.observe(sec)}}</script>
+  const [tx,tw,f]=place(),fw=f*24/36,ft=h.offsetTop+H()-f;tb.classList.add('ring');
+  const lg=x=>'<path class="l1" d="M'+x+' 22L'+(x-4)+' 34" style="transform-origin:'+x+'px 22px"/><path class="l2" d="M'+x+' 22L'+(x+4)+' 34" style="transform-origin:'+x+'px 22px"/>';
+  const ls='<path d="M12 22L8 34 M12 22L16 34"/>',head='<path d="M15.2 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0"/>';
+  const walk='<svg viewBox="0 0 24 36">'+head+'<path d="M12 9.5V22 M12 13L9 19 M12 13L15 19"/>'+lg(12)+'</svg>';
+  const reach='<svg viewBox="0 0 24 36">'+head+'<path d="M12 9.5V22 M12 13L2 18 M12 13L15 19"/>'+ls+'</svg>';
+  const ph='<path d="M7 3.5Q6 6.5 8 9" fill="none" stroke="#b08a57" stroke-width="2.2"/>';
+  const talk='<svg viewBox="0 0 24 36"><g class="nod">'+head+ph+'</g><path d="M12 9.5V22 M12 13L8 8.5 M12 13L15 19"/>'+ls+'</svg>';
+  const thumb='<svg viewBox="0 0 24 36">'+head+'<path d="M12 9.5V22 M12 13L9 19 M12 13L18 12 M18 12V9"/>'+ls+'</svg>';
+  const m=document.createElement('div');m.className='pullman';m.style.cssText='width:'+fw+'px;height:'+f+'px;top:'+ft+'px;left:'+(w.clientWidth+30)+'px';m.innerHTML=walk;w.append(m);
+  setTimeout(()=>{m.style.transition='left 2.4s linear';m.style.left=(tx+tw+1)+'px'},900);
+  setTimeout(()=>{m.innerHTML=reach;setTimeout(()=>{tb.classList.remove('ring');tb.classList.add('up');m.innerHTML=talk;
+   setTimeout(()=>{m.innerHTML=reach;tb.classList.remove('up');setTimeout(()=>{m.innerHTML=thumb;setTimeout(()=>{m.innerHTML=walk;m.style.transition='left 2s linear';m.style.left=(w.clientWidth+60)+'px';setTimeout(()=>m.remove(),2100)},1300)},400)},3000)},450)},3400)},{threshold:.3});io.observe(sec)}}</script>
 </body>
 </html>
