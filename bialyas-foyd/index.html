@@ -430,6 +430,11 @@ footer.ft{background:#1d1d1b;color:#bdb8ae;letter-spacing:.08em}
 
 h2{width:fit-content}
 h2:after{width:calc(100% - .16em)}
+
+/* logo o ~20% mniejsze */
+.flogo{width:clamp(180px,21vw,290px)!important}
+@media(max-width:760px){.flogo{width:52vw!important}}
+@media(max-height:700px) and (min-width:761px){.flogo{width:clamp(170px,18vw,250px)!important}}
 </style>
 </head>
 <body>
