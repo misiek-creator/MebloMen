@@ -525,6 +525,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 @media(max-width:700px){#o-nas p,#o-nas b,#o-nas .mut{font-size:14px!important}#o-nas h3{font-size:13px!important}}
 .ico .wv{transform-box:view-box;transform-origin:43px 26.5px;animation:wv 4s ease-in-out 2s infinite}@keyframes wv{0%,40%,100%{transform:none}8%,24%{transform:rotate(22deg)}16%,32%{transform:rotate(-14deg)}}@media(prefers-reduced-motion:reduce){.ico .wv{animation:none}}
 .proc .tx{display:flex!important}@media(min-width:821px){.proc .tx{justify-content:center;gap:6px;width:max-content;position:relative;left:50%;transform:translateX(-50%)}.proc .tx>.ex{font-size:12px!important}}
+#jak{overflow-x:clip}#jak .w{position:relative}.pullman{position:absolute;z-index:2;pointer-events:none;width:30px;height:45px;transition:opacity .45s,transform .45s}.pullman svg{width:100%;height:100%;fill:none;stroke:#00154e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.pullman .l1{animation:pml .5s ease-in-out infinite alternate;transform-origin:10px 22px}.pullman .l2{animation:pml .5s ease-in-out infinite alternate-reverse;transform-origin:10px 22px}@keyframes pml{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}.pullman.bye{opacity:0;transform:translateY(-14px)}.pullrope{position:absolute;z-index:1;height:2px;background:#b08a57;border-radius:1px;pointer-events:none;transform-origin:0 50%;transition:opacity .3s}
 </style>
 </head>
 <body>
@@ -801,6 +802,23 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id)||!document.getElementById(id).matches('main section, #start'))return;e.preventDefault();setTimeout(()=>window.__goSec(id),30);history.replaceState(null,'','#'+id)});}
 
 {const tb=document.querySelector('.totop');if(tb){let ht,hv=false;const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-40;const hide=()=>{if(!hv&&!atEnd())tb.classList.remove('on')};const u=()=>{const s=scrollY>innerHeight*.6;tb.classList.toggle('on',s);clearTimeout(ht);if(s)ht=setTimeout(hide,2000)};addEventListener('scroll',u,{passive:true});tb.addEventListener('mouseenter',()=>{hv=true});tb.addEventListener('mouseleave',()=>{hv=false;clearTimeout(ht);ht=setTimeout(hide,1200)});tb.addEventListener('touchend',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});tb.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))}}
+
+{const sec=document.getElementById('jak');const h=sec&&[...sec.querySelectorAll('h2')].find(e=>/Jak pracujemy/.test(e.textContent));
+if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const w=h.parentElement,D0=innerWidth-h.getBoundingClientRect().left+20;h.style.transform='translateX('+D0+'px)';
+ const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+  const D=D0,dur=innerWidth<700?2200:2800,L=h.offsetLeft,T=h.offsetTop,H=h.offsetHeight;
+  const m=document.createElement('div');m.className='pullman';m.innerHTML='<svg viewBox="0 0 24 36"><path d="M18.2 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M14 9.5L10 22 M12.8 13L22 15.5 M12 16L22 15.5"/><path class="l1" d="M10 22L6 34"/><path class="l2" d="M10 22L14 34"/></svg>';
+  const r=document.createElement('div');r.className='pullrope';w.append(r,m);
+  const fh=Math.min(45,H),fw=fh*30/45;m.style.width=fw+'px';m.style.height=fh+'px';m.style.top=(T+H-fh-4)+'px';
+  const x0=L+Math.min(h.offsetWidth*.55,innerWidth*.45),x1=L-fw*.75,t0=performance.now();
+  const ease=t=>1-Math.pow(1-t,2.2);
+  const f=now=>{let t=Math.min(1,(now-t0)/dur);const k=t*7,jerk=(k-Math.floor(k));let p=ease(t);p=Math.min(1,p+(t<1?(.025*(1-t))*Math.sin(jerk*Math.PI):0));
+   const dx=D*(1-p);h.style.transform='translateX('+dx+'px)';const mx=x0+(x1-x0)*p;m.style.left=mx+'px';
+   const hx=mx+fw*22/24,hy=T+H-fh-4+fh*15.5/36,ex=L+dx,ey=T+H*.55,len=Math.max(0,Math.hypot(ex-hx,ey-hy));
+   r.style.left=hx+'px';r.style.top=hy+'px';r.style.width=len+'px';r.style.transform='rotate('+Math.atan2(ey-hy,ex-hx)+'rad)';
+   if(t<1)requestAnimationFrame(f);else{h.style.transform='';r.style.opacity=0;m.classList.add('bye');setTimeout(()=>{m.remove();r.remove()},600)}};
+  requestAnimationFrame(f)},{threshold:.35});io.observe(sec)}}
 </script>
 </body>
 </html>
