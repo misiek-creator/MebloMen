@@ -493,6 +493,8 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 #bar.sec .bsec{animation:tsh3 3s ease-in-out .4s infinite}
 #galeria .more{display:none!important}
 @media(min-width:700px){#kontakt dl{display:grid;grid-template-columns:auto auto;column-gap:24px;justify-content:start}#kontakt dl>div:nth-child(3){grid-column:1/-1}#kontakt dl dd{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;white-space:nowrap}#kontakt dl dd .cp{margin:0;padding:6px 9px}#kontakt dl dd a{font-size:clamp(16px,1.55vw,20px)}}
+.bsec{font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.bsec:after{display:none}
 </style>
 </head>
 <body>
@@ -749,8 +751,8 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 
 {const ho=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shn');ho.unobserve(e.target)}},{threshold:.9});document.querySelectorAll('main h2').forEach(h=>ho.observe(h))}
 
-{const bar=document.getElementById('bar'),bs=document.getElementById('bsec'),hs=[...document.querySelectorAll('main section.band h2')];let cur='',flashT=0,lastY=scrollY;
- const upd=()=>{const bh=bar.offsetHeight;let n='';for(const h of hs){const r=h.getBoundingClientRect();if(r.bottom<=bh+1)n=h.textContent.trim();const v=r.bottom>bh+1&&r.top<innerHeight;if(v&&!h._v&&scrollY>lastY){flashT=Date.now()+1300;setTimeout(upd,1350)}h._v=v}lastY=scrollY;if(Date.now()<flashT)n='';
+{const bar=document.getElementById('bar'),bs=document.getElementById('bsec'),hs=[...document.querySelectorAll('main section.band:not(#kontakt) h2')],kt=document.getElementById('kontakt');let cur='',flashT=0,lastY=scrollY;
+ const upd=()=>{const bh=bar.offsetHeight;let n='';for(const h of hs){const r=h.getBoundingClientRect();if(r.bottom<=bh+1)n=h.textContent.trim();}lastY=scrollY;if((kt&&kt.getBoundingClientRect().top<=bh))n='';
   if(n!==cur){const was=cur;cur=n;if(n){if(was){bs.classList.add('sw');bs.textContent=n;void bs.offsetWidth;bs.classList.remove('sw')}else bs.textContent=n}bar.classList.toggle('sec',!!n)}};
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
 </script>
