@@ -505,6 +505,11 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 .msub a:hover{color:var(--or);opacity:1}
 .bar .bn a{transition:color .2s}
 .bar .bn a:hover,.bar.sc .bn a:hover{color:var(--or)!important}
+.dct{display:flex;flex-direction:column;padding:22px 32px 28px;border-top:1px solid #dde2ee}
+.dct .dcl{font:500 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#00154e;opacity:.7;margin-top:12px}
+.dct .dcl:first-child{margin-top:0}
+.dct a{font:400 17px Jost,sans-serif;color:#00154e;text-decoration:none;margin-top:3px;letter-spacing:.03em}
+.dct a:hover{color:#b08a57}
 </style>
 </head>
 <body>
@@ -532,8 +537,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
    <g><path class="ln" pathLength="1" d="M652 186V12H798V186" style="--d:.9s;animation-delay:1.1s"/><path class="sh" pathLength="1" d="M652 186V12H798V186"/><path class="ln" pathLength="1" d="M670 118H783" style="--d:.4s;animation-delay:1.8s"/><circle class="knob" cx="772.5" cy="36.5" r="6.8" style="animation-delay:2.15s"/></g>
    <g class="cab2"><path class="ln" pathLength="1" d="M977 50V12H835V82H977V152H835V135" style="--d:1.1s;animation-delay:1.35s"/><path class="sh s2" pathLength="1" d="M977 50V12H835V82H977V152H835V135"/><path class="ln" pathLength="1" d="M861 157L846 186" style="--d:.25s;animation-delay:2.4s"/><path class="ln" pathLength="1" d="M955 157L970 186" style="--d:.25s;animation-delay:2.4s"/><circle class="knob" cx="909" cy="48.5" r="6.8" style="animation-delay:2.55s"/><circle class="knob" cx="908.5" cy="115" r="6.8" style="animation-delay:2.7s"/></g><defs><linearGradient id="gsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="msh" maskUnits="userSpaceOnUse" x="-4" y="-4" width="991" height="199" style="mask-type:alpha"><image href="logo/nB.png" x="0" y="0" width="173" height="180"/><image href="logo/nI.png" x="210" y="63" width="19" height="117"/><image href="logo/nA.png" x="246" y="64" width="131" height="116"/><image href="logo/nL.png" x="373" y="64" width="130" height="116"/><image href="logo/nY.png" x="504" y="64" width="124" height="116"/><image href="logo/nst.png" x="215" y="4" width="395" height="45"/></mask></defs><g mask="url(#msh)"><g transform="skewX(-18)"><rect class="shim" x="-120" y="-10" width="110" height="210" fill="url(#gsh)"/></g></g></svg></div>
   <div class="mis"><a class="mi" href="#start">Strona główna</a><a class="mi" href="#oferta">Oferta</a><div class="mg"><a class="mi" href="#galeria">Galeria</a><button class="mst" type="button" aria-expanded="false" aria-controls="msub" aria-label="Pokaż kategorie galerii"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></button><div class="msub" id="msub" hidden></div></div><a class="mi" href="#jak">Jak pracujemy</a><a class="mi" href="#o-nas">O nas</a><a class="mi" href="#kontakt">Kontakt</a><a class="mi" href="kalkulator.html">Kalkulator szaf pod skos</a></div>
-  <a class="btn" href="tel:+48664158218">Zadzwoń: 664 158 218</a>
-  <small>meble@bialyas.pl</small>
+  <div class="dct"><span class="dcl">Telefon</span><a href="tel:+48664158218">+48 664 158 218</a><span class="dcl">E-mail</span><a href="mailto:meble@bialyas.pl">meble@bialyas.pl</a></div>
  </nav>
 </div>
 
@@ -663,7 +667,10 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
  const OP=[['v4','Meble kuchenne',1],['v1','Szafy, garderoby i przedpokoje',1],['v3','Meble łazienkowe',1],['v5','Salon i sypialnia',1],['d1','Pokój dziecięcy'],['v6','Zabudowy pod skos',1]];
  off.innerHTML=O.map((o,i)=>`<div${OP[i][2]||OP[i][0]==='p4'||OP[i][0]==='d1'?' class="vid"':''} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(o[0])}: pokaż zdjęcie"><div class="in"><div class="fr"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}<span class="ar" aria-hidden="true">→</span></h3><span>${esc(o[1])}</span></div><div class="bk">${OP[i][2]?`<img class="bl" src="img/${OP[i][0]}.jpg" alt="" aria-hidden="true"><video class="ct" src="img/${OP[i][0]}.mp4" poster="img/${OP[i][0]}.jpg" muted playsinline preload="none" aria-label="${esc(o[0])}: film z realizacji"></video>`:`${OP[i][0]==='p4'?'<img class="bl" src="img/p4.jpg" alt="" aria-hidden="true">':''}<img${OP[i][0]==='p4'?' class="ct"':OP[i][0]==='d1'?' class="pan"':''} src="img/${OP[i][0]}.jpg" alt="${esc(o[0])}: przykładowa realizacja" loading="lazy">`}</div></div></div>`).join('');
  off.querySelectorAll('video').forEach(v=>v.addEventListener('ended',()=>{const t=v.closest('.off>div');if(t.classList.contains('on'))flipT(t)}));
- const flipT=t=>{const on=!t.classList.contains('on');t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);const v=t.querySelector('video');if(v){if(on){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}};
+ const visA=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))};
+ const flipT=t=>{let anc=null,best=0;off.querySelectorAll(':scope>div.on').forEach(o=>{if(o===t)return;const a=visA(o);if(a>best){best=a;anc=o}});
+  if(anc){const y0=anc.getBoundingClientRect().top,keep=()=>{const d=anc.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy(0,d)};const st=performance.now();(function f(){keep();if(performance.now()-st<900)requestAnimationFrame(f)})()}
+  const on=!t.classList.contains('on');t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);const v=t.querySelector('video');if(v){if(on){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}};
  const OT=[...off.children];let oi=0,ovis=false;const held=new WeakMap();
  off.addEventListener('click',e=>{const t=e.target.closest('.off>div');if(t){flipT(t);held.set(t,Date.now())}});
  off.addEventListener('keydown',e=>{if(e.target.matches('.off>div')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flipT(e.target)}});
@@ -725,7 +732,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
   document.getElementById('pp-open').addEventListener('click',op);document.getElementById('pp-x').addEventListener('click',cl);
   pp.addEventListener('click',e=>{if(e.target===pp)cl()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden)cl()});}
  const dw=document.getElementById('drawer'),mb=document.getElementById('mb');
- const setD=o=>{dw.classList.toggle('open',o);dw.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?document.querySelector('.dr-p'):mb).focus({preventScroll:true})};
+ const setD=o=>{dw.classList.toggle('open',o);if(!o){const ms=document.getElementById('msub'),mt=document.querySelector('.mst');if(ms)ms.hidden=true;if(mt)mt.setAttribute('aria-expanded','false')}dw.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?document.querySelector('.dr-p'):mb).focus({preventScroll:true})};
  mb.addEventListener('click',()=>setD(true));
  document.getElementById('drbg').addEventListener('click',()=>setD(false));
  const mis=[...document.querySelectorAll('.mi')];
