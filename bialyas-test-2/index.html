@@ -461,13 +461,14 @@ h2:after{width:calc(100% - .16em)}
 #bar .logo .sh{stroke:#fff3d6}
 @media(prefers-reduced-motion:reduce){.shim{animation:none;opacity:0}}
 .dr-p{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
-.ft1{background:linear-gradient(110deg,#fff 0 40%,#f7e4bc 50%,#fff 60% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
+.ft1{background:linear-gradient(110deg,#fff 0 38%,#d9b06a 46%,#b8873f 50%,#d9b06a 54%,#fff 62% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
 .fs.on .ft1{animation:tsh 1.9s ease-in-out 1.3s both}
 @keyframes tsh{from{background-position:100% 0}to{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.fs.on .ft1{animation:none}}
 .mi,main h2{background:linear-gradient(110deg,currentColor 0 42%,#e8cf9e 50%,currentColor 58% 100%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.drawer.open .mi{animation:tsh 1.3s ease-in-out both;animation-delay:calc(.55s + var(--i,0)*.12s)}
-main h2.shn{animation:tsh 1.6s ease-in-out .2s both}
+.drawer.open .mi{animation:tsh3 3s ease-in-out infinite;animation-delay:calc(.55s + var(--i,0)*.12s)}
+main h2.shn{animation:tsh3 3s ease-in-out .2s infinite}
+@keyframes tsh3{0%{background-position:100% 0}50%,100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.drawer.open .mi,main h2.shn{animation:none}}
 </style>
 </head>
