@@ -523,6 +523,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 .mbr{display:none}@media(max-width:700px){.mbr{display:inline}}dd .nw{white-space:nowrap}
 .off .fr,.off .bk{border-color:var(--or)!important}
 @media(max-width:700px){#o-nas p,#o-nas b,#o-nas .mut{font-size:14px!important}#o-nas h3{font-size:13px!important}}
+.ico .wv{transform-box:view-box;transform-origin:43px 26.5px;animation:wv 4s ease-in-out 2s infinite}@keyframes wv{0%,40%,100%{transform:none}8%,24%{transform:rotate(22deg)}16%,32%{transform:rotate(-14deg)}}@media(prefers-reduced-motion:reduce){.ico .wv{animation:none}}
 </style>
 </head>
 <body>
@@ -673,7 +674,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
   ['Szafy, garderoby i przedpokoje','wolnostojące, wnękowe i przesuwne','<path d="M8 4H40V42H8Z M24 4V42 M8 36H40 M12 42V45 M36 42V45"/><path class="r" d="M20 18V24 M28 18V24"/>'],
   ['Meble łazienkowe','szafki pod umywalkę, słupki, lustra, zabudowy pralki i suszarki','<path d="M15 4H33V17H15Z M8 26H40V40H8Z M24 26V40"/><path class="r" d="M8 26Q24 31 40 26 M24 23V20H28 M19 32V35 M29 32V35"/>'],
   ['Salon i sypialnia','szafki RTV, komody, zabudowy wokół łóżka, szafki nocne','<path d="M12 6H36V24H12Z M22 24V27H26V24 M4 30H44V42H4Z M17 30V42 M31 30V42"/><path class="r" d="M8 36H13 M22 36H26 M35 36H40"/>'],
-  ['Meble dziecięce','szafy, biurka, regały','<path d="M6 18H24V42H6Z M6 30H24 M28 24H44 M30 24V42 M42 24V42"/><path class="r" d="M10 10L15 4L20 10 M13 24H17 M13 36H17"/><path d="M33.2 12.5a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M30 16V23 M30 18.8L35 22 M30 23L26.5 24L26 31.5 M30 23L28 25L28.5 32"/>'],
+  ['Meble dziecięce','szafy, biurka, regały','<path d="M6 18H24V42H6Z M6 30H24 M27 24H38 M29 24V42 M36 24V42"/><path class="r" d="M10 10L15 4L20 10 M13 24H17 M13 36H17"/><path d="M45.6 21.5a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0 M43 24.1V33 M43 33L40 42 M43 33L46 42 M43 26.5L40 31"/><g class="wv"><path d="M43 26.5L46.5 21.5"/></g>'],
   ['Zabudowy pod skos','szafy skośne i zabudowy pod schodami','<path d="M6 42V12L42 30V42Z M18 18V42 M30 24V42"/><path class="r" d="M14 30V35 M22 30V35 M34 33V37 M4 10L44 30"/>']
  ];
  const off=document.getElementById('off');
