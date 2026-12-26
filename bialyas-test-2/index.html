@@ -461,6 +461,10 @@ h2:after{width:calc(100% - .16em)}
 #bar .logo .sh{stroke:#fff3d6}
 @media(prefers-reduced-motion:reduce){.shim{animation:none;opacity:0}}
 .dr-p{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
+.ft1{background:linear-gradient(110deg,#fff 0 40%,#f7e4bc 50%,#fff 60% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
+.fs.on .ft1{animation:tsh 1.9s ease-in-out 1.3s both}
+@keyframes tsh{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.fs.on .ft1{animation:none}}
 </style>
 </head>
 <body>
@@ -475,7 +479,7 @@ h2:after{width:calc(100% - .16em)}
    <image class="studio" href="logo/nst.png" x="215" y="4" width="395" height="45"/>
    <g><path class="ln" pathLength="1" d="M652 186V12H798V186" style="--d:.9s;animation-delay:1.1s"/><path class="sh" pathLength="1" d="M652 186V12H798V186"/><path class="ln" pathLength="1" d="M670 118H783" style="--d:.4s;animation-delay:1.8s"/><circle class="knob" cx="772.5" cy="36.5" r="6.8" style="animation-delay:2.15s"/></g>
    <g class="cab2"><path class="ln" pathLength="1" d="M977 50V12H835V82H977V152H835V135" style="--d:1.1s;animation-delay:1.35s"/><path class="sh s2" pathLength="1" d="M977 50V12H835V82H977V152H835V135"/><path class="ln" pathLength="1" d="M861 157L846 186" style="--d:.25s;animation-delay:2.4s"/><path class="ln" pathLength="1" d="M955 157L970 186" style="--d:.25s;animation-delay:2.4s"/><circle class="knob" cx="909" cy="48.5" r="6.8" style="animation-delay:2.55s"/><circle class="knob" cx="908.5" cy="115" r="6.8" style="animation-delay:2.7s"/></g>
-  </svg></a><nav class="bn" aria-label="Menu główne"><a href="#oferta">Oferta</a><a href="#galeria">Realizacje</a><a href="#jak">Jak pracujemy</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a><a href="kalkulator.html">Kalkulator</a></nav><a class="btel" href="tel:+48664158218">664 158 218</a><button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></header>
+  <defs><linearGradient id="gsh2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="msh2" maskUnits="userSpaceOnUse" x="-4" y="-4" width="991" height="199" style="mask-type:alpha"><image href="logo/nB.png" x="0" y="0" width="173" height="180"/><image href="logo/nI.png" x="210" y="63" width="19" height="117"/><image href="logo/nA.png" x="246" y="64" width="131" height="116"/><image href="logo/nL.png" x="373" y="64" width="130" height="116"/><image href="logo/nY.png" x="504" y="64" width="124" height="116"/><image href="logo/nst.png" x="215" y="4" width="395" height="45"/></mask></defs><g mask="url(#msh2)"><g transform="skewX(-18)"><rect class="shim" x="-120" y="-10" width="110" height="210" fill="url(#gsh2)"/></g></g></svg></a><nav class="bn" aria-label="Menu główne"><a href="#oferta">Oferta</a><a href="#galeria">Realizacje</a><a href="#jak">Jak pracujemy</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a><a href="kalkulator.html">Kalkulator</a></nav><a class="btel" href="tel:+48664158218">664 158 218</a><button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></header>
 <div class="drawer" id="drawer" aria-hidden="true">
  <div class="dr-bg" id="drbg"></div>
  <nav class="dr-p" aria-label="Menu" tabindex="-1" style="outline:none">
