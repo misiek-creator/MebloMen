@@ -496,6 +496,13 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 .bsec{font-size:clamp(24px,3.2vw,34px);line-height:1.2}
 .bsec:after{display:none}
 #kontakt .cp{display:none!important}
+.mg{position:relative}
+.mst{position:absolute;right:16px;top:12px;width:44px;height:44px;border:0;background:none;color:var(--or);cursor:pointer;display:grid;place-items:center;transition:transform .3s}
+.mst[aria-expanded="true"]{transform:rotate(180deg)}
+.msub{padding:0 32px 14px 46px;border-top:0}
+.msub[hidden]{display:none}
+.msub a{display:block;padding:9px 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;opacity:.85}
+.msub a:hover{color:var(--or);opacity:1}
 </style>
 </head>
 <body>
@@ -522,7 +529,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
    <image class="studio" href="logo/nst.png" x="215" y="4" width="395" height="45"/>
    <g><path class="ln" pathLength="1" d="M652 186V12H798V186" style="--d:.9s;animation-delay:1.1s"/><path class="sh" pathLength="1" d="M652 186V12H798V186"/><path class="ln" pathLength="1" d="M670 118H783" style="--d:.4s;animation-delay:1.8s"/><circle class="knob" cx="772.5" cy="36.5" r="6.8" style="animation-delay:2.15s"/></g>
    <g class="cab2"><path class="ln" pathLength="1" d="M977 50V12H835V82H977V152H835V135" style="--d:1.1s;animation-delay:1.35s"/><path class="sh s2" pathLength="1" d="M977 50V12H835V82H977V152H835V135"/><path class="ln" pathLength="1" d="M861 157L846 186" style="--d:.25s;animation-delay:2.4s"/><path class="ln" pathLength="1" d="M955 157L970 186" style="--d:.25s;animation-delay:2.4s"/><circle class="knob" cx="909" cy="48.5" r="6.8" style="animation-delay:2.55s"/><circle class="knob" cx="908.5" cy="115" r="6.8" style="animation-delay:2.7s"/></g><defs><linearGradient id="gsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="msh" maskUnits="userSpaceOnUse" x="-4" y="-4" width="991" height="199" style="mask-type:alpha"><image href="logo/nB.png" x="0" y="0" width="173" height="180"/><image href="logo/nI.png" x="210" y="63" width="19" height="117"/><image href="logo/nA.png" x="246" y="64" width="131" height="116"/><image href="logo/nL.png" x="373" y="64" width="130" height="116"/><image href="logo/nY.png" x="504" y="64" width="124" height="116"/><image href="logo/nst.png" x="215" y="4" width="395" height="45"/></mask></defs><g mask="url(#msh)"><g transform="skewX(-18)"><rect class="shim" x="-120" y="-10" width="110" height="210" fill="url(#gsh)"/></g></g></svg></div>
-  <div class="mis"><a class="mi" href="#start">Strona główna</a><a class="mi" href="#oferta">Oferta</a><a class="mi" href="#galeria">Galeria</a><a class="mi" href="#jak">Jak pracujemy</a><a class="mi" href="#o-nas">O nas</a><a class="mi" href="#kontakt">Kontakt</a><a class="mi" href="kalkulator.html">Kalkulator szaf pod skos</a></div>
+  <div class="mis"><a class="mi" href="#start">Strona główna</a><a class="mi" href="#oferta">Oferta</a><div class="mg"><a class="mi" href="#galeria">Galeria</a><button class="mst" type="button" aria-expanded="false" aria-controls="msub" aria-label="Pokaż kategorie galerii"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></button><div class="msub" id="msub" hidden></div></div><a class="mi" href="#jak">Jak pracujemy</a><a class="mi" href="#o-nas">O nas</a><a class="mi" href="#kontakt">Kontakt</a><a class="mi" href="kalkulator.html">Kalkulator szaf pod skos</a></div>
   <a class="btn" href="tel:+48664158218">Zadzwoń: 664 158 218</a>
   <small>meble@bialyas.pl</small>
  </nav>
@@ -678,6 +685,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt'),lbv=document.getElementById('lbv');let cur=0,last=null;
  const show=i=>{cur=(i+vis.length)%vis.length;const g=vis[cur],v=!!g[3];lbv.pause();lbv.hidden=!v;lbi.hidden=v;if(v){lbv.poster='img/'+g[0]+'.jpg';lbv.src='img/'+g[0]+'.mp4';lbv.play().catch(()=>{})}else{lbi.src='img/'+g[0]+'.jpg';lbi.alt=g[2]}lbt.textContent=vis[cur][2]};
  const closeL=()=>{lbv.pause();lb.classList.remove('on');document.body.style.overflow='';last&&last.focus()};
+ window.__galCat=c=>{cat=c;all=false;renderG()};window.__galCats=C.slice(1);
  gal.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;if(gal.classList.contains('few')){cat=vis[+b.dataset.i][1];all=false;renderG();const fb=[...flt.children].find(x=>x.getAttribute('aria-pressed')==='true');fb&&fb.scrollIntoView({block:'nearest',inline:'center'});document.getElementById('galeria').scrollIntoView({behavior:'smooth'});return}last=b;show(+b.dataset.i);lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()});
  document.getElementById('lbx').addEventListener('click',closeL);
  document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
@@ -756,6 +764,11 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
  const upd=()=>{const bh=bar.offsetHeight;let n='';for(const h of hs){const r=h.getBoundingClientRect();if(r.bottom<=bh+1)n=h.textContent.trim();}lastY=scrollY;if((kt&&kt.getBoundingClientRect().top<=bh))n='';
   if(n!==cur){const was=cur;cur=n;if(n){if(was){bs.classList.add('sw');bs.textContent=n;void bs.offsetWidth;bs.classList.remove('sw')}else bs.textContent=n}bar.classList.toggle('sec',!!n)}};
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
+
+{const mt=document.querySelector('.mst'),ms=document.getElementById('msub');
+ if(mt&&ms){ms.innerHTML=(window.__galCats||[]).map(c=>`<a href="#galeria" data-c="${c.replace(/"/g,'&quot;')}">${c}</a>`).join('');
+  mt.addEventListener('click',e=>{e.stopPropagation();const o=ms.hidden;ms.hidden=!o;mt.setAttribute('aria-expanded',o)});
+  ms.addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(!a)return;e.preventDefault();window.__galCat(a.dataset.c);document.getElementById('drbg').click();ms.hidden=true;mt.setAttribute('aria-expanded','false');setTimeout(()=>{const g=document.getElementById('galeria');scrollTo({top:g.getBoundingClientRect().top+scrollY-document.getElementById('bar').offsetHeight+4,behavior:'smooth'})},250)});}}
 </script>
 </body>
 </html>
