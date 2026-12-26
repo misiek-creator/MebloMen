@@ -797,7 +797,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
   scrollTo({top:Math.max(0,y),behavior:'smooth'});return true};
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id)||!document.getElementById(id).matches('main section, #start'))return;e.preventDefault();setTimeout(()=>window.__goSec(id),30);history.replaceState(null,'','#'+id)});}
 
-{const tb=document.querySelector('.totop');if(tb){const u=()=>tb.classList.toggle('on',scrollY>innerHeight*.6);addEventListener('scroll',u,{passive:true});u();tb.addEventListener('touchend',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});tb.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))}}
+{const tb=document.querySelector('.totop');if(tb){let ht,hv=false;const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-40;const hide=()=>{if(!hv&&!atEnd())tb.classList.remove('on')};const u=()=>{const s=scrollY>innerHeight*.6;tb.classList.toggle('on',s);clearTimeout(ht);if(s)ht=setTimeout(hide,2000)};addEventListener('scroll',u,{passive:true});tb.addEventListener('mouseenter',()=>{hv=true});tb.addEventListener('mouseleave',()=>{hv=false;clearTimeout(ht);ht=setTimeout(hide,1200)});tb.addEventListener('touchend',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});tb.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))}}
 </script>
 </body>
 </html>
