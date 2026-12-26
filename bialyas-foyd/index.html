@@ -435,12 +435,15 @@ h2:after{width:calc(100% - .16em)}
 .flogo{width:clamp(180px,21vw,290px)!important}
 @media(max-width:760px){.flogo{width:52vw!important}}
 @media(max-height:700px) and (min-width:761px){.flogo{width:clamp(170px,18vw,250px)!important}}
+
+/* jasny pasek z logo od razu, bez logo na zdjęciach */
+.flogo{display:none!important}
 </style>
 </head>
 <body>
 
 
-<header class="bar" id="bar"><div class="bar-in"><a class="bl" href="#start" aria-label="Studio Mebli BiałyAS – strona główna"><svg class="logo static" viewBox="-4 -4 991 199" role="img" aria-label="Studio Mebli BiałyAS">
+<header class="bar sc" id="bar"><div class="bar-in"><a class="bl" href="#start" aria-label="Studio Mebli BiałyAS – strona główna"><svg class="logo static" viewBox="-4 -4 991 199" role="img" aria-label="Studio Mebli BiałyAS">
    <image class="ltr" href="logo/nB.png" x="0" y="0" width="173" height="180" style="animation-delay:0s"/>
    <image class="ltr" href="logo/nI.png" x="210" y="63" width="19" height="117" style="animation-delay:.15s"/>
    <image class="ltr" href="logo/nA.png" x="246" y="64" width="131" height="116" style="animation-delay:.27s"/>
@@ -639,7 +642,7 @@ h2:after{width:calc(100% - .16em)}
   ds.forEach((d,i)=>d.onclick=()=>{go(i);run()});
   let x0=null;fh.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});fh.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(k+(dx<0?1:-1));run()}x0=null});
   run();
-  const bar=document.getElementById('bar');addEventListener('scroll',()=>bar.classList.toggle('sc',scrollY>20),{passive:true});}
+  }
 
 
  // polityka prywatności w okienku
