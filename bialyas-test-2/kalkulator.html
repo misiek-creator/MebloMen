@@ -213,6 +213,18 @@ button,.btn{border-radius:0!important}
 .babar #projBtn{min-height:44px;height:44px;padding:0 16px;font-size:15px;font-weight:600}
 .babar #projBtn svg{display:none}
 @media(max-width:440px){.babar #projBtn{font-size:12px;padding:6px 8px}}
+#pvRows td.pvm{white-space:pre-line;min-width:110px}
+#pvRows td.pvd,#pvRows td.pvm,#pvRows td.pvt{border-left:1px solid #d9cfbf;padding-left:16px}
+#pvRows td.pvt{padding-left:22px;white-space:nowrap}
+@media(max-width:700px){#pvRows td.pvd,#pvRows td.pvm,#pvRows td.pvt{display:inline-block;vertical-align:top;padding:2px 12px!important;border-left:1px solid #d9cfbf}#pvRows td.pvd{border-left:0;padding-left:0!important}#pvRows td.pvm{min-width:0}}
+@media(max-width:440px){.pvbar .logo{width:100px}.pvbar{gap:0 8px}.pvbar .pvlogo{padding-left:8px;font-size:15px!important;letter-spacing:.1em}.pvbar .pvby{font-size:9px;letter-spacing:.04em;margin-left:-3px}.pvbar .ghost{white-space:normal;line-height:1.15;max-width:78px;min-height:40px;padding:4px 8px;font-size:11px;text-align:center}
+.babar .logo{width:100px}.bab-l{gap:8px}.babar .pvlogo{padding-left:8px;font-size:15px;letter-spacing:.1em}.babar .pvby{font-size:9px;letter-spacing:.04em;margin-left:-3px}.babar #projBtn{white-space:normal;line-height:1.15;max-width:78px;min-height:40px;height:auto;padding:4px 8px;font-size:11px;text-align:center}}
+@media(max-width:700px){.pvtab tr{display:flex!important;flex-wrap:wrap;align-items:flex-start}.pvtab tr>td:first-child,.pvtab tr>td.pvact{flex:0 0 100%}#pvRows td.pvd,#pvRows td.pvm,#pvRows td.pvt{display:block!important;padding:2px 12px!important}#pvRows td.pvd{padding-left:14px!important;border-left:0}}
+.pvby{text-transform:uppercase!important;font:500 11px Jost,sans-serif!important;letter-spacing:.08em!important;color:var(--mute)!important}
+@media(max-width:440px){.pvby{font-size:8.5px!important;letter-spacing:.04em!important}}
+@media(max-width:380px){.pvbar .logo,.babar .logo{width:88px}.pvbar .pvlogo,.babar .pvlogo{font-size:14px!important;letter-spacing:.08em}}
+@media(max-width:700px){#pvRows td.pvt{flex:0 0 100%;border-left:0!important;padding-left:14px!important;color:var(--mute);font-size:14px}}
+@media(max-width:380px){.pvby{margin-left:2px!important}}
 </style>
 </head>
 <body>
@@ -1263,7 +1275,7 @@ window.SKP=(()=>{const LK='skosmax-projekty',CK='skosmax-biezacy';let mode='',co
  const svL=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){}};
  const err=m=>{const e=$('pvErr');e.hidden=!m;e.textContent=m||''};
  const fmtD=t=>{if(!t)return'';const d=new Date(t),n=new Date();const hm=d.toLocaleTimeString(LANG==='pl'?'pl-PL':LANG,{hour:'2-digit',minute:'2-digit'});if(d.toDateString()===n.toDateString())return tr('dziś')+', '+hm;return d.toLocaleDateString(LANG==='pl'?'pl-PL':LANG,{day:'numeric',month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})};
- const sum=d=>{d=d||{};const np=+d.nP||0,n=+d.n||0,w=(+d.W||0)+(np>0?(+d.Wp||0):0);return{dims:w+' × '+(d.H||'')+' × '+(d.D||''),mods:[np?np+' '+tr(np===1?'prosty':'proste'):'',n?n+' '+tr('skośne'):''].filter(Boolean).join(', ')}};
+ const sum=d=>{d=d||{};const np=+d.nP||0,n=+d.n||0,w=(+d.W||0)+(np>0?(+d.Wp||0):0);return{dims:w+' × '+(d.H||'')+' × '+(d.D||''),mods:[np?np+' '+tr(np===1?'prosty':'proste'):'',n?n+' '+tr('skośne'):''].filter(Boolean).join('\n')}};
  const showCur=(st)=>{const c=$('projCur');c.hidden=!cur;if(cur)c.textContent=cur.name+(st?' · '+st:'')};
  const put=async p=>{const body={name:p.name,updated:p.updated,data:p.data};if(mode==='cloud'){await col.doc(p.id).set(body)}else{const o=ldL();o[p.id]=body;svL(o);list=Object.entries(o).map(([id,v])=>({id,...v}));draw()}};
  const del=async id=>{if(mode==='cloud')await col.doc(id).delete();else{const o=ldL();delete o[id];svL(o);list=Object.entries(o).map(([i,v])=>({id:i,...v}));draw()}};
@@ -1272,7 +1284,7 @@ window.SKP=(()=>{const LK='skosmax-projekty',CK='skosmax-biezacy';let mode='',co
   const tb=$('pvRows');tb.textContent='';$('pvEmpty').hidden=!!list.length||!mode;
   rows.forEach(p=>{const tr_=document.createElement('tr');if(cur&&cur.id===p.id)tr_.className='cur';const sm=sum(p.data);
    const c=t=>{const td=document.createElement('td');td.textContent=t;tr_.appendChild(td);return td};
-   const nm=c(p.name||'—');nm.style.fontWeight='600';c(sm.dims);c(sm.mods);c(fmtD(p.updated));
+   const nm=c(p.name||'—');nm.style.fontWeight='600';c(sm.dims).className='pvd';c(sm.mods).className='pvm';c(fmtD(p.updated)).className='pvt';
    const a0=document.createElement('td');a0.className='pvact';const a=document.createElement('div');a0.appendChild(a);
    const b=(t,cls,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=tr(t);if(cls)x.className=cls;x.addEventListener('click',fn);a.appendChild(x);return x};
    b('Otwórz','',()=>openP(p));
