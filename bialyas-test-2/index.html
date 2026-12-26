@@ -807,17 +807,14 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
  const w=h.parentElement,D0=innerWidth-h.getBoundingClientRect().left+20;h.style.transform='translateX('+D0+'px)';
  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
-  const D=D0,dur=innerWidth<700?2200:2800,L=h.offsetLeft,T=h.offsetTop,H=h.offsetHeight;
-  const m=document.createElement('div');m.className='pullman';m.innerHTML='<svg viewBox="0 0 24 36"><path d="M18.2 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M14 9.5L10 22 M12.8 13L22 15.5 M12 16L22 15.5"/><path class="l1" d="M10 22L6 34"/><path class="l2" d="M10 22L14 34"/></svg>';
-  const r=document.createElement('div');r.className='pullrope';w.append(r,m);
-  const fh=Math.min(45,H),fw=fh*30/45;m.style.width=fw+'px';m.style.height=fh+'px';m.style.top=(T+H-fh-4)+'px';
-  const x0=L+Math.min(h.offsetWidth*.55,innerWidth*.45),x1=L-fw*.75,t0=performance.now();
-  const ease=t=>1-Math.pow(1-t,2.2);
-  const f=now=>{let t=Math.min(1,(now-t0)/dur);const k=t*7,jerk=(k-Math.floor(k));let p=ease(t);p=Math.min(1,p+(t<1?(.025*(1-t))*Math.sin(jerk*Math.PI):0));
-   const dx=D*(1-p);h.style.transform='translateX('+dx+'px)';const mx=x0+(x1-x0)*p;m.style.left=mx+'px';
-   const hx=mx+fw*22/24,hy=T+H-fh-4+fh*15.5/36,ex=L+dx,ey=T+H*.55,len=Math.max(0,Math.hypot(ex-hx,ey-hy));
-   r.style.left=hx+'px';r.style.top=hy+'px';r.style.width=len+'px';r.style.transform='rotate('+Math.atan2(ey-hy,ex-hx)+'rad)';
-   if(t<1)requestAnimationFrame(f);else{h.style.transform='';r.style.opacity=0;m.classList.add('bye');setTimeout(()=>{m.remove();r.remove()},600)}};
+  const D=D0,dur=4000,L=h.offsetLeft,T=h.offsetTop,H=h.offsetHeight,W=h.scrollWidth;
+  const m=document.createElement('div');m.className='pullman';m.innerHTML='<svg viewBox="0 0 24 36"><path d="M11.2 7a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M9.5 10.5L14 22 M10.5 13L2 15.5 M11.5 16L2 15.5"/><path class="l1" d="M14 22L10 34"/><path class="l2" d="M14 22L18 34"/></svg>';
+  w.append(m);const fh=Math.min(45,H),fw=fh*30/45;m.style.width=fw+'px';m.style.height=fh+'px';m.style.top=(T+H-fh-4)+'px';
+  const tw=(h.firstChild&&document.createRange)?(()=>{const r=document.createRange();r.selectNodeContents(h);return r.getBoundingClientRect().width})():W;
+  const t0=performance.now(),ease=t=>1-Math.pow(1-t,2.2);
+  const f=now=>{let t=Math.min(1,(now-t0)/dur);const k=t*7,jerk=k-Math.floor(k);let p=ease(t);p=Math.min(1,p+(t<1?.025*(1-t)*Math.sin(jerk*Math.PI):0));
+   const dx=D*(1-p);h.style.transform='translateX('+dx+'px)';m.style.left=(L+dx+tw+4-fw*2/24)+'px';
+   if(t<1)requestAnimationFrame(f);else{h.style.transform='';m.classList.add('bye');setTimeout(()=>m.remove(),600)}};
   requestAnimationFrame(f)},{threshold:.35});io.observe(sec)}}
 </script>
 </body>
