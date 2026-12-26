@@ -532,6 +532,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 .duomen .shk{transform-box:view-box;animation:shk .25s ease-in-out 8 alternate}@keyframes shk{from{transform:translateY(-1.2px)}to{transform:translateY(1.5px)}}
 #oferta{overflow-x:clip}h2.nol:after{opacity:0}h2:after{transition:opacity .3s}.plank{position:absolute;z-index:2;height:3px;background:#b08a57;border-radius:1px;pointer-events:none}
 #kontakt{overflow-x:clip}.szafka{position:absolute;z-index:2;pointer-events:none}.szafka svg{width:100%;height:100%;overflow:visible;stroke:#00154e;stroke-width:1.4;stroke-linejoin:round}.szafka rect{fill:#fff}.szafka .sh{stroke:#b08a57}.szafka .door{transform-box:view-box;transform-origin:1px 10px;transition:transform .6s ease-out}.szafka.open .door{transform:scaleX(.18)}.tape{position:absolute;z-index:2;height:4px;background:#e8cf9e repeating-linear-gradient(90deg,#b08a57 0 1px,transparent 1px 6px);border:1px solid #b08a57;box-sizing:border-box;pointer-events:none}
+:is(.pullman,.duomen,.fotomen) .l1,:is(.pullman,.duomen,.fotomen) .l2{transform-box:view-box;animation:pml .42s ease-in-out infinite alternate}:is(.pullman,.duomen,.fotomen) .l2{animation-direction:alternate-reverse}.pullman .nod{transform-box:view-box;transform-origin:12px 9px;animation:nod .5s ease-in-out 6 alternate}@keyframes nod{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 </style>
 </head>
 <body>
@@ -868,19 +869,17 @@ if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObse
   requestAnimationFrame(f)},{threshold:.3});io.observe(sec)}}
 {const sec=document.getElementById('kontakt');const h=sec&&sec.querySelector('h2');
 if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
- h.classList.add('nol');
  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
   const w=h.parentElement;w.style.position='relative';const H=h.offsetHeight,fh=Math.min(46,H+4),fw=fh*24/36;const hd=x=>'<path d="M'+(x+3.2)+' 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M'+x+' 9.5V22"/>';const legW=x=>'<path class="l1" d="M'+x+' 22L'+(x-4)+' 34" style="transform-origin:'+x+'px 22px"/><path class="l2" d="M'+x+' 22L'+(x+4)+' 34" style="transform-origin:'+x+'px 22px"/>';const legS=x=>'<path d="M'+x+' 22L'+(x-4)+' 34 M'+x+' 22L'+(x+4)+' 34"/>';
-  const pl=parseFloat(getComputedStyle(h,'::after').width)||h.offsetWidth,ly=h.offsetTop+H-1,hx=4/24*fw,hy=17/36*fh;
-  const fx=Math.min(h.offsetLeft+pl+6,w.clientWidth-fw),ft=ly-hy;
-  const walk='<svg viewBox="0 0 24 36">'+hd(12)+'<path d="M12 13L9 19 M12 13L15 19"/>'+legW(12)+'</svg>';
-  const hold='<svg viewBox="0 0 24 36">'+hd(12)+'<path d="M12 13L5 17 M12 13L15 19"/><rect class="cam" x="2" y="15" width="4" height="4" rx=".8"/>'+legS(12)+'</svg>';
-  const ok='<svg viewBox="0 0 24 36">'+hd(12)+'<path d="M12 13L8 19"/><path class="wvh" d="M12 13L17 6"/>'+legS(12)+'</svg>';
-  const m=document.createElement('div');m.className='pullman';m.style.cssText='width:'+fw+'px;height:'+fh+'px;top:'+ft+'px;left:'+(w.clientWidth+30)+'px';m.innerHTML=walk;
-  const t=document.createElement('div');t.className='tape';t.style.cssText='top:'+(ly-2)+'px;width:0';w.append(t,m);
-  requestAnimationFrame(()=>{m.style.transition='left 2.2s linear';m.style.left=fx+'px'});
-  setTimeout(()=>{m.innerHTML=hold;const end=fx+hx;t.style.left=end+'px';requestAnimationFrame(()=>{t.style.transition='left 1.6s ease-out,width 1.6s ease-out';t.style.left=h.offsetLeft+'px';t.style.width=(end-h.offsetLeft)+'px'});
-   setTimeout(()=>{h.classList.remove('nol');t.style.transition='left .5s ease-in,width .5s ease-in,opacity .5s';t.style.left=end+'px';t.style.width=0;
-    setTimeout(()=>{t.remove();m.innerHTML=ok;setTimeout(()=>{m.innerHTML=walk;m.style.transition='left 2s linear';m.style.left=(w.clientWidth+60)+'px';setTimeout(()=>m.remove(),2100)},2000)},550)},1900)},2250)},{threshold:.3});io.observe(sec)}}</script>
+  const rg=document.createRange();rg.selectNodeContents(h);const fx=Math.min(h.offsetLeft+rg.getBoundingClientRect().width+18,w.clientWidth-fw),ft=h.offsetTop+H-fh-2;
+  const ph='<rect class="cam" x="13.5" y="3" width="2.6" height="5" rx=".6"/>';
+  const head='<path d="M15.2 6a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0"/>';
+  const walk='<svg viewBox="0 0 24 36">'+head+'<path d="M12 9.5V22 M12 13L15.5 9 M12 13L9 19"/>'+ph+legW(12)+'</svg>';
+  const talk='<svg viewBox="0 0 24 36"><g class="nod">'+head+ph+'</g><path d="M12 9.5V22 M12 13L15.5 9 M12 13L9 19"/>'+legS(12)+'</svg>';
+  const thumb='<svg viewBox="0 0 24 36">'+head+'<path d="M12 9.5V22 M12 13L9 19 M12 13L18 12 M18 12V9"/>'+legS(12)+'</svg>';
+  const away='<svg viewBox="0 0 24 36">'+hd(12)+'<path d="M12 13L9 19 M12 13L15 19"/>'+legW(12)+'</svg>';
+  const m=document.createElement('div');m.className='pullman';m.style.cssText='width:'+fw+'px;height:'+fh+'px;top:'+ft+'px;left:'+(w.clientWidth+30)+'px';m.innerHTML=walk;w.append(m);
+  requestAnimationFrame(()=>{m.style.transition='left 2.4s linear';m.style.left=fx+'px'});
+  setTimeout(()=>{m.innerHTML=talk;setTimeout(()=>{m.innerHTML=thumb;setTimeout(()=>{m.innerHTML=away;m.style.transition='left 2s linear';m.style.left=(w.clientWidth+60)+'px';setTimeout(()=>m.remove(),2100)},1400)},3000)},2450)},{threshold:.3});io.observe(sec)}}</script>
 </body>
 </html>
