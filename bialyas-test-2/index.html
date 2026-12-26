@@ -465,6 +465,10 @@ h2:after{width:calc(100% - .16em)}
 .fs.on .ft1{animation:tsh 1.9s ease-in-out 1.3s both}
 @keyframes tsh{from{background-position:100% 0}to{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.fs.on .ft1{animation:none}}
+.mi,main h2{background:linear-gradient(110deg,currentColor 0 42%,#e8cf9e 50%,currentColor 58% 100%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.drawer.open .mi{animation:tsh 1.3s ease-in-out both;animation-delay:calc(.55s + var(--i,0)*.12s)}
+main h2.shn{animation:tsh 1.6s ease-in-out .2s both}
+@media(prefers-reduced-motion:reduce){.drawer.open .mi,main h2.shn{animation:none}}
 </style>
 </head>
 <body>
@@ -688,7 +692,7 @@ h2:after{width:calc(100% - .16em)}
  mb.addEventListener('click',()=>setD(true));
  document.getElementById('drbg').addEventListener('click',()=>setD(false));
  const mis=[...document.querySelectorAll('.mi')];
- mis.forEach((a,i)=>{a.style.transitionDelay=(i*.05)+'s';a.addEventListener('click',()=>setD(false))});
+ mis.forEach((a,i)=>{a.style.transitionDelay=(i*.05)+'s';a.style.setProperty('--i',i);a.addEventListener('click',()=>setD(false))});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&dw.classList.contains('open'))setD(false)});
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)mis.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
  for(const id of['start','o-nas','oferta','jak','galeria','kontakt'])io.observe(document.getElementById(id));
@@ -718,6 +722,8 @@ h2:after{width:calc(100% - .16em)}
   sb.disabled=false;sb.textContent='Wyślij';
  });
 }
+
+{const ho=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shn');ho.unobserve(e.target)}},{threshold:.9});document.querySelectorAll('main h2').forEach(h=>ho.observe(h))}
 </script>
 </body>
 </html>
