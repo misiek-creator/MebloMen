@@ -34,7 +34,7 @@ h1:after{content:"";display:block;width:56px;height:1px;background:#b08a57;margi
 .sbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:#f2eee7;border-bottom:1px solid #e3dccf}
 .sbl{display:block;line-height:0}
 .sbar .logo{width:clamp(130px,17vw,200px);height:auto;display:block;overflow:visible}
-.smb{width:46px;height:46px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}.hb path{transition:d .3s,transform .3s}.hb .h2{transition:transform .3s;transform-origin:27px 12px}button:hover .hb .h2{transform:scaleX(1.333)}
+.smb{width:46px;height:46px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}.hb path{transform-box:fill-box;animation:hbw 2.4s ease-in-out infinite}.hb .h1{transform-origin:left center}.hb .h2{transform-origin:right center;animation-delay:.12s}.hb .h3{transform-origin:left center;animation-delay:.24s}@keyframes hbw{0%,45%,100%{transform:none}15%{transform:scaleX(.72)}30%{transform:scaleX(1.06)}}@media(prefers-reduced-motion:reduce){.hb path{animation:none}}
 .sdr{position:fixed;inset:0;z-index:60;visibility:hidden}
 .sdr.open{visibility:visible}
 .sdr-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s}

@@ -101,7 +101,7 @@ main>.boxed:last-of-type{padding-bottom:clamp(28px,4vw,48px)}
 @media(max-width:860px){.off{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.off{grid-template-columns:1fr}}
 .off>div{position:relative;perspective:1100px;cursor:pointer;transition:transform .2s;outline:0}
-.off>div:hover{transform:translateY(-3px)}
+@media(hover:hover){.off>div:hover{transform:translateY(-3px)}}
 .off .in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.45,.05,.25,1)}
 .off>div.on .in{transform:rotateY(-180deg)}
 .off .fr,.off .bk{grid-area:1/1;border:1px solid var(--bd);border-radius:8px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:border-color .2s}
@@ -124,8 +124,8 @@ main>.boxed:last-of-type{padding-bottom:clamp(28px,4vw,48px)}
 .off div:nth-child(2) path{transition-delay:.12s}.off div:nth-child(3) path{transition-delay:.24s}.off div:nth-child(4) path{transition-delay:.36s}.off div:nth-child(5) path{transition-delay:.48s}.off div:nth-child(6) path{transition-delay:.6s}
 .off .fr>span{color:var(--mut);font-size:15px}
 .off .fr>.flip{color:var(--or);font-size:14px}
-.off .ar{display:inline-block;margin-left:.35em;color:var(--or);transition:transform .2s}
-.off>div:hover .ar{transform:translateX(5px)}
+.off .ar{display:inline-block;width:.95em;height:.95em;margin-left:.45em;vertical-align:-.1em;color:#b08a57;transition:transform .25s}
+@media(hover:hover){.off>div:hover .ar{transform:scale(1.15)}}
 /* gratis */
 .free{background:var(--or);color:#fff}
 .free .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
@@ -147,7 +147,7 @@ main>.boxed:last-of-type{padding-bottom:clamp(28px,4vw,48px)}
 @media(max-width:560px){.gal.few{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.few .it:first-child{grid-column:1/-1;aspect-ratio:16/10}}
 .it{margin:0;position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--card)}
 .it img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.it:hover img{transform:scale(1.05)}
+@media(hover:hover){.it:hover img{transform:scale(1.05)}}
 .it button{position:absolute;inset:0;border:0;background:transparent;cursor:zoom-in}
 .it button:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
 .lb{position:fixed;inset:0;z-index:70;background:rgba(0,8,30,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 12px 16px}
@@ -358,7 +358,7 @@ main>.boxed:nth-of-type(2){padding-top:clamp(64px,9vw,120px)}
 .bar.sc .bn a,.bar.sc .btel,.bar:hover .bn a,.bar:hover .btel{color:#1d1d1b;text-shadow:none}
 .bn a:hover{border-color:var(--or)}
 .btel{color:#fff}
-.bar .mb{width:46px;height:46px;border-radius:0;background:transparent;box-shadow:none;flex:none}.hb path{transition:d .3s,transform .3s}.hb .h2{transition:transform .3s;transform-origin:27px 12px}button:hover .hb .h2{transform:scaleX(1.333)}
+.bar .mb{width:46px;height:46px;border-radius:0;background:transparent;box-shadow:none;flex:none}.hb path{transform-box:fill-box;animation:hbw 2.4s ease-in-out infinite}.hb .h1{transform-origin:left center}.hb .h2{transform-origin:right center;animation-delay:.12s}.hb .h3{transform-origin:left center;animation-delay:.24s}@keyframes hbw{0%,45%,100%{transform:none}15%{transform:scaleX(.72)}30%{transform:scaleX(1.06)}}@media(prefers-reduced-motion:reduce){.hb path{animation:none}}
 @media(min-width:1101px){.bar .mb{display:none}}
 @media(max-width:1100px){.bn,.btel{display:none}.bar .mb{margin-left:auto}}
 /* baner ze zdjęciami */
@@ -510,9 +510,9 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 .dct .dcl:first-child{margin-top:0}
 .dct a{font:400 17px Jost,sans-serif;color:#00154e;text-decoration:none;margin-top:3px;letter-spacing:.03em}
 .dct a:hover{color:#b08a57}
-.totop{position:fixed;right:16px;bottom:16px;z-index:16;width:48px;height:48px;border:1px solid #b08a57;background:rgba(242,238,231,.94);color:#b08a57;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.totop{position:fixed;right:16px;bottom:16px;z-index:16;width:48px;height:48px;border-radius:50%;border:1px solid #b08a57;background:rgba(242,238,231,.94);color:#b08a57;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.10);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
-.totop:hover{background:#f2eee7}.totop svg{transition:transform .3s}.totop:hover svg{transform:translateY(-3px)}
+@media(hover:hover){.totop:hover{background:#f2eee7}.totop svg{transition:transform .3s}.totop:hover svg{transform:translateY(-3px)}}
 @media(max-width:700px){.totop{bottom:82px;right:16px}}
 </style>
 </head>
@@ -642,7 +642,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 </section>
 
 </main>
-<button class="totop" type="button" aria-label="Do góry"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#b08a57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12"/><path d="M8 17l5-5 5 5"/></svg></button>
+<button class="totop" type="button" aria-label="Do góry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b08a57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <a class="call" href="tel:+48664158218" aria-label="Zadzwoń 664 158 218"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Zadzwoń</a>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Zdjęcie realizacji"><button class="x" id="lbx" aria-label="Zamknij">✕</button><button class="pv" id="lbp" aria-label="Poprzednie">‹</button><img id="lbi" alt=""><video id="lbv" controls muted playsinline loop preload="none" hidden></video><p id="lbt"></p><button class="nx" id="lbn" aria-label="Następne">›</button></div>
 
@@ -664,13 +664,13 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
   ['Szafy, garderoby i przedpokoje','wolnostojące, wnękowe i przesuwne','<path d="M8 4H40V42H8Z M24 4V42 M8 36H40 M12 42V45 M36 42V45"/><path class="r" d="M20 18V24 M28 18V24"/>'],
   ['Meble łazienkowe','szafki pod umywalkę, słupki, lustra, zabudowy pralki i suszarki','<path d="M15 4H33V17H15Z M8 26H40V40H8Z M24 26V40"/><path class="r" d="M8 26Q24 31 40 26 M24 23V20H28 M19 32V35 M29 32V35"/>'],
   ['Salon i sypialnia','szafki RTV, komody, zabudowy wokół łóżka, szafki nocne','<path d="M12 6H36V24H12Z M22 24V27H26V24 M4 30H44V42H4Z M17 30V42 M31 30V42"/><path class="r" d="M8 36H13 M22 36H26 M35 36H40"/>'],
-  ['Pokój dziecięcy','szafy, biurka, regały','<path d="M6 18H24V42H6Z M6 30H24 M28 24H44 M30 24V42 M42 24V42"/><path class="r" d="M10 10L15 4L20 10 M13 24H17 M13 36H17"/>'],
+  ['Pokój dziecięcy','szafy, biurka, regały','<path d="M6 18H24V42H6Z M6 30H24 M28 24H44 M30 24V42 M42 24V42"/><path class="r" d="M10 10L15 4L20 10 M13 24H17 M13 36H17"/><path d="M39.2 13a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0 M36 16.5V24 M36 19.5L32 23.5"/>'],
   ['Zabudowy pod skos','szafy skośne i zabudowy pod schodami','<path d="M6 42V12L42 30V42Z M18 18V42 M30 24V42"/><path class="r" d="M14 30V35 M22 30V35 M34 33V37 M4 10L44 30"/>']
  ];
  const off=document.getElementById('off');
  // zdjęcie na odwrocie kafelka: [plik, kategoria w galerii]
  const OP=[['v4','Meble kuchenne',1],['v1','Szafy, garderoby i przedpokoje',1],['v3','Meble łazienkowe',1],['v5','Salon i sypialnia',1],['d1','Pokój dziecięcy'],['v6','Zabudowy pod skos',1]];
- off.innerHTML=O.map((o,i)=>`<div${OP[i][2]||OP[i][0]==='p4'||OP[i][0]==='d1'?' class="vid"':''} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(o[0])}: pokaż zdjęcie"><div class="in"><div class="fr"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}<span class="ar" aria-hidden="true">→</span></h3><span>${esc(o[1])}</span></div><div class="bk">${OP[i][2]?`<img class="bl" src="img/${OP[i][0]}.jpg" alt="" aria-hidden="true"><video class="ct" src="img/${OP[i][0]}.mp4" poster="img/${OP[i][0]}.jpg" muted playsinline preload="none" aria-label="${esc(o[0])}: film z realizacji"></video>`:`${OP[i][0]==='p4'?'<img class="bl" src="img/p4.jpg" alt="" aria-hidden="true">':''}<img${OP[i][0]==='p4'?' class="ct"':OP[i][0]==='d1'?' class="pan"':''} src="img/${OP[i][0]}.jpg" alt="${esc(o[0])}: przykładowa realizacja" loading="lazy">`}</div></div></div>`).join('');
+ off.innerHTML=O.map((o,i)=>`<div${OP[i][2]||OP[i][0]==='p4'||OP[i][0]==='d1'?' class="vid"':''} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(o[0])}: pokaż zdjęcie"><div class="in"><div class="fr"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${o[2].replace(/<path /g,'<path pathLength="1" ')}</svg><h3>${esc(o[0])}<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"/></svg></h3><span>${esc(o[1])}</span></div><div class="bk">${OP[i][2]?`<img class="bl" src="img/${OP[i][0]}.jpg" alt="" aria-hidden="true"><video class="ct" src="img/${OP[i][0]}.mp4" poster="img/${OP[i][0]}.jpg" muted playsinline preload="none" aria-label="${esc(o[0])}: film z realizacji"></video>`:`${OP[i][0]==='p4'?'<img class="bl" src="img/p4.jpg" alt="" aria-hidden="true">':''}<img${OP[i][0]==='p4'?' class="ct"':OP[i][0]==='d1'?' class="pan"':''} src="img/${OP[i][0]}.jpg" alt="${esc(o[0])}: przykładowa realizacja" loading="lazy">`}</div></div></div>`).join('');
  off.querySelectorAll('video').forEach(v=>v.addEventListener('ended',()=>{const t=v.closest('.off>div');if(t.classList.contains('on'))flipT(t)}));
  const visA=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))};
  const flipT=t=>{let anc=null,best=0;off.querySelectorAll(':scope>div.on').forEach(o=>{if(o===t)return;const a=visA(o);if(a>best){best=a;anc=o}});
