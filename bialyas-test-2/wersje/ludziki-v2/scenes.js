@@ -71,10 +71,18 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  /* wychodzą obaj na środek */
  const b=S.man({x:a.x+.95*H,y:g.fl,h:H}),v=cl((a.x-c)/2.8/H,1.6,3.6);await Promise.all([a.walk(c-gap/2,{v}),b.walk(c+gap/2,{v})]);
  a.turn(100);b.turn(80);await S.wait(.45);
- /* jak w teatrze: jeden wskazuje drugiego – ten się kłania; potem na odwrót; lewy kłania się w lewo, prawy w prawo */
+ /* jak w teatrze: jeden wskazuje drugiego – ten się kłania; potem na odwrót */
  const show=K=>t=>{const O=K=='L'?'R':'L',q=sm(t*2.2),d=K=='L'?1:-1;return {...stand(t),['a'+K]:12,['e'+K]:6,['b'+K]:mix(40,80,q)+2*sin(t*4),['c'+K]:mix(40,4,q),['a'+O]:-6,['b'+O]:12,ls:-3*d,ht:7*d,hw:-58*d,hd:4,rl:.075,ll:.075}};
- const bow2=K=>()=>{const O=K=='L'?'R':'L';return {le:52,hd:24,hx:-.08,hy:.482,rx:.05,lx:-.05,['a'+K]:34,['e'+K]:88,['b'+K]:4,['c'+K]:-30,['a'+O]:-34,['e'+O]:12,['b'+O]:22}};
- const act=async(p,k,K)=>{/* p wskazuje, k się kłania */p.set(show(K),.35);await S.wait(.65);k.turn(K=='L'?28:152);await S.wait(.15);await k.to(bow2(K),.5,.6);await k.to(stand,.45);k.turn(K=='L'?80:100);p.set(stand,.35);await S.wait(.4)};
+ /* zdejmuje czapkę, kłania się do przodu z czapką przy piersi, zakłada z powrotem; K – ręka z czapką (zewnętrzna) */
+ const up=K=>t=>({...stand(t),['a'+K]:4,['e'+K]:4,['b'+K]:116,['c'+K]:104,hd:4,rl:.075,ll:.075}),chest=K=>t=>({...stand(t),['a'+K]:22,['e'+K]:26,['b'+K]:30,['c'+K]:-88,rl:.075,ll:.075});
+ const low=K=>()=>{const O=K=='L'?'R':'L';return {le:66,hd:20,hx:-.1,hy:.475,rl:.075,ll:.075,['a'+K]:40,['e'+K]:30,['b'+K]:32,['c'+K]:-92,['a'+O]:-14,['e'+O]:6,['b'+O]:20}};
+ const act=async(p,k,K)=>{/* p wskazuje, k się kłania */
+  p.set(show(K),.35);await S.wait(.65);k.turn(90);await k.to(up(K),.4,.1);
+  let w=0,r=0;const d=K=='L'?-1:1,cp=S.el('g');[k.br,k.cap].forEach(n=>{cp.append(n.cloneNode());n.style.display='none'});
+  k.hold=()=>{const q=k['h'+K];cp.setAttribute('transform',`translate(${mix(k.hp[0],q[0]+d*.045*H,w)} ${mix(k.hp[1],q[1]+.03*H,w)}) rotate(${r*w})`)};k.hold();r=d*-16;
+  S.anim(.35,u=>w=sm(u));await k.to(chest(K),.45,.1);await k.to(low(K),.5,.65);await k.to(chest(K),.45,.05);
+  S.wait(.12).then(()=>S.anim(.3,u=>w=1-sm(u)));await k.to(up(K),.42,.08);k.hold=null;cp.remove();[k.br,k.cap].forEach(n=>n.style.display='');
+  k.turn(K=='L'?80:100);k.set(stand,.35);p.set(stand,.35);await S.wait(.45)};
  await act(a,b,'L');await act(b,a,'R');await S.wait(.15);
  /* na koniec odwracają się: na plecach białe litery A i S */
  const lt=[[a,'A'],[b,'S']].map(([m,l])=>{const x=S.el('text',{fill:'#fff','font-family':'Jost,sans-serif','font-weight':600,'font-size':.245*H,'text-anchor':'middle'});x.textContent=l;m.hold=()=>{const k=-sin(m.phi*PI/180);x.style.display=k>.4?'':'none';const n=m.aQ.aR[0],o=m.aQ.aL[0];x.setAttribute('transform',`translate(${(n[0]+o[0])/2} ${(n[1]+o[1])/2+.182*H}) scale(${max(.01,k)} 1)`)};return x});
