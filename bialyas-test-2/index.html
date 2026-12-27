@@ -946,27 +946,29 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});await m.to(stand,.35,.05);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
  await S.wait(.1);await Promise.all([S.fade([m],.5),pd])}finally{h.style.transform=h.style.zIndex=h.style.position='';document.getElementById('bar').classList.remove('pcha');S.end()}},document.getElementById('jak'))}
 
-/* O NAS – pierwszy wychyla się zza prawej krawędzi, rozgląda się, puka w szybę; obaj wychodzą na środek, jeden wskazuje drugiego i ten się kłania, potem na odwrót, znikają */
+/* O NAS – pierwszy wychyla się zza prawej krawędzi (na szerokim ekranie w poziomie: zza lewej, przy napisie), rozgląda się, puka w szybę; obaj wychodzą na środek, jeden wskazuje drugiego i ten się kłania, potem na odwrót, znikają */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
- const E=S.out()-40,gap=.9*H,c=min(max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
- const a=S.man({x:E+.62*H,y:g.fl,h:H,phi:125});let hx=E+3;a.tgR=()=>[hx,g.fl-.6*H];
+ const E=S.out()-40,gap=.9*H,c=(innerWidth>=700&&innerWidth>innerHeight?-.5*H:0)+min(max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
+ /* lustro: lw – zagląda z lewej; F(φ) odbija kierunek, M(poza) zamienia strony ciała, X(d) – odległość za krawędzią */
+ const lw=innerWidth>=700&&innerWidth>innerHeight,ed=lw?-g.w.getBoundingClientRect().left:E,sd=lw?-1:1,X=d=>ed+sd*d,F=p=>lw?180-p:p,K1=lw?'L':'R',M=o=>{if(!lw)return o;const q={};for(const k in o){const n=/^[abceg][RL]$/.test(k)?k[0]+(k[1]=='R'?'L':'R'):/^[rl][xylp]$/.test(k)?(k[0]=='r'?'l':'r')+k[1]:k;q[n]=k=='ls'||k=='ht'||k=='hw'?-o[k]:o[k]}return q};
+ const a=S.man({x:X(.62*H),y:g.fl,h:H,phi:F(125)});a['tg'+K1]=()=>[X(3),g.fl-.6*H];
  /* wychylenie: tułów w bok zza krawędzi, dłoń na krawędzi, głowa w lewo i w prawo */
- const peek=(k,look)=>t=>({hy:.485,le:mix(4,16,k),ls:mix(0,36,k),ht:mix(0,-26,k)+3*sin(t*2),hw:look(t),gR:k,rl:.09,ll:.07,bL:14,sh:.004*sin(t*3)});
- const x0=a.x,x1=E+.01*H,sl=(f,t,T)=>S.anim(T,u=>a.x=mix(f,t,sm(u)));
- a.set(peek(.75,()=>30),.35);await sl(x0,x1+.13*H,.55);await S.wait(.3);
+ const peek0=(k,look)=>t=>({hy:.485,le:mix(4,16,k),ls:mix(0,36,k),ht:mix(0,-26,k)+3*sin(t*2),hw:look(t),gR:k,rl:.09,ll:.07,bL:14,sh:.004*sin(t*3)}),peek=(k,look)=>t=>M(peek0(k,look)(t));
+ const x0=a.x,x1=X(.01*H),sl=(f,t,T)=>S.anim(T,u=>a.x=mix(f,t,sm(u)));
+ a.set(peek(.75,()=>30),.35);await sl(x0,x1+sd*.13*H,.55);await S.wait(.3);
  a.set(peek(1,()=>55),.35);await sl(a.x,x1,.3);await S.wait(.6);
  a.set(peek(1,()=>-95),.4);await S.wait(1.05);
  /* patrzy na nas i puka w szybę ekranu: pięść „podchodzi” do szkła, od uderzenia rozchodzą się kółka */
  let kn=0,op=0;const fist=S.el('circle',{fill:'#18306a',stroke:'#f2eee7','stroke-width':.8,opacity:0}),rg=[0,1].map(()=>S.el('circle',{fill:'none',stroke:GOLD,'stroke-width':1.6,opacity:0}));let hit=-9,hp=[0,0];
- a.hold=()=>{const [x,y]=a.hR,k=(S.t-hit)/.42;fist.setAttribute('cx',x);fist.setAttribute('cy',y);fist.setAttribute('r',H*(.05+.075*kn));fist.setAttribute('opacity',op);fist.setAttribute('stroke-width',.8*kn);rg.forEach((r,i)=>{const u=k-i*.22;r.setAttribute('cx',hp[0]);r.setAttribute('cy',hp[1]);r.setAttribute('r',H*(.13+.2*cl(u)));r.setAttribute('opacity',u>0&&u<1?.9*(1-u):0)})};
- a.turn(100);a.set(t=>({...peek(1,()=>4)(t),gR:0,aR:mix(34,52,kn),bR:mix(62,56,kn),eR:mix(62,44,kn),cR:mix(38,22,kn),hd:3+4*kn}),.35);await S.anim(.4,u=>op=u);await S.wait(.15);
- for(let i=0;i<3;i++){await S.anim(.1,u=>kn=u*u);hit=S.t;hp=[...a.hR];await S.anim(.17,u=>kn=1-sm(u))}
- await S.wait(.55);await S.anim(.15,u=>op=1-u);a.turn(125);
+ a.hold=()=>{const [x,y]=a['h'+K1],k=(S.t-hit)/.42;fist.setAttribute('cx',x);fist.setAttribute('cy',y);fist.setAttribute('r',H*(.05+.075*kn));fist.setAttribute('opacity',op);fist.setAttribute('stroke-width',.8*kn);rg.forEach((r,i)=>{const u=k-i*.22;r.setAttribute('cx',hp[0]);r.setAttribute('cy',hp[1]);r.setAttribute('r',H*(.13+.2*cl(u)));r.setAttribute('opacity',u>0&&u<1?.9*(1-u):0)})};
+ a.turn(F(100));a.set(t=>M({...peek0(1,()=>4)(t),gR:0,aR:mix(34,52,kn),bR:mix(62,56,kn),eR:mix(62,44,kn),cR:mix(38,22,kn),hd:3+4*kn}),.35);await S.anim(.4,u=>op=u);await S.wait(.15);
+ for(let i=0;i<3;i++){await S.anim(.1,u=>kn=u*u);hit=S.t;hp=[...a['h'+K1]];await S.anim(.17,u=>kn=1-sm(u))}
+ await S.wait(.55);await S.anim(.15,u=>op=1-u);a.turn(F(125));
  /* chowa się i wychodzi cały */
  a.set(peek(0,()=>0),.3);await sl(a.x,x0,.35);a.hold=null;fist.remove();rg.forEach(r=>r.remove());await S.wait(.3);
  /* wychodzą obaj na środek */
- const b=S.man({x:a.x+.95*H,y:g.fl,h:H}),v=cl((a.x-c)/2.8/H,1.6,3.6);await Promise.all([a.walk(c-gap/2,{v}),b.walk(c+gap/2,{v})]);
- a.turn(100);b.turn(80);await S.wait(.45);
+ const b=S.man({x:a.x+sd*.95*H,y:g.fl,h:H,phi:F(180)}),v=cl(abs(a.x-c)/2.8/H,1.6,3.6),[p1,p2]=lw?[b,a]:[a,b];await Promise.all([a.walk(c-sd*gap/2,{v}),b.walk(c+sd*gap/2,{v})]);
+ p1.turn(100);p2.turn(80);await S.wait(.45);
  /* jak w teatrze: jeden wskazuje drugiego – ten się kłania; potem na odwrót */
  const show=K=>t=>{const O=K=='L'?'R':'L',q=sm(t*2.2),d=K=='L'?1:-1;return {...stand(t),['a'+K]:12,['e'+K]:6,['b'+K]:mix(40,80,q)+2*sin(t*4),['c'+K]:mix(40,4,q),['a'+O]:-6,['b'+O]:12,ls:-3*d,ht:7*d,hw:-58*d,hd:4,rl:.075,ll:.075}};
  /* zdejmuje czapkę, kłania się do przodu z czapką przy piersi, zakłada z powrotem; K – ręka z czapką (zewnętrzna) */
@@ -979,7 +981,7 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   S.anim(.35,u=>w=sm(u));await k.to(chest(K),.45,.1);await k.to(low(K),.5,.65);await k.to(chest(K),.45,.05);
   S.wait(.12).then(()=>S.anim(.3,u=>w=1-sm(u)));await k.to(up(K),.42,.08);k.hold=null;cp.remove();[k.br,k.cap].forEach(n=>n.style.display='');
   k.turn(K=='L'?80:100);k.set(stand,.35);p.set(stand,.35);await S.wait(.45)};
- await act(a,b,'L');await act(b,a,'R');await S.wait(.3);await S.fade([a,b],.55)}finally{S.end()}});
+ await act(p1,p2,'L');await act(p2,p1,'R');await S.wait(.3);await S.fade([a,b],.55)}finally{S.end()}});
 
 /* REALIZACJE – fotograf: jedno zdjęcie na stojąco, drugie na klęcząco i znika */
 atHead('galeria',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
