@@ -84,7 +84,7 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   k.turn(K=='L'?80:100);k.set(stand,.35);p.set(stand,.35);await S.wait(.45)};
  await act(a,b,'L');await act(b,a,'R');await S.wait(.3);await S.fade([a,b],.55)}finally{S.end()}});
 
-/* REALIZACJE – fotograf: dwa zdjęcia w lewo, dwa w prawo */
+/* REALIZACJE – fotograf: jedno zdjęcie na stojąco, drugie na klęcząco i znika */
 atHead('galeria',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const m=S.man({x:S.out(),y:g.fl,h:H}),k=H/52;let lift=0;
  m.tgR=m.tgL=()=>{const f=cos(m.phi*PI/180);return [m.x+f*H*mix(.19,.185,lift)+(m.hp?(m.hp[0]-m.x)*lift*.8:0),mix(m.y-.58*H,m.hp?m.hp[1]+.012*H:0,lift)]};
@@ -95,8 +95,7 @@ atHead('galeria',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const shot=async()=>{const x=c.p[0]+c.f*9*k,y=c.p[1]-4*k;await S.anim(.34,u=>{fl.setAttribute('opacity',u<.15?u/.15:1-(u-.15)/.85);fl.setAttribute('transform',`translate(${x} ${y}) scale(${(.5+.8*sm(u*2))*k})`)})};
  const raise=v=>S.anim(.4,u=>lift=mix(1-v,v,sm(u)));
  await m.walk(min(g.xr+.8*H,g.W-.6*H),{arms:carry});m.set(aim,.4);await raise(1);await S.wait(.25);await shot();await S.wait(.3);await m.to(kneel,.45,.2);await shot();await S.wait(.25);
- m.set(aim,.45);await raise(0);m.turn(0);await S.wait(.4);await raise(1);await S.wait(.2);await shot();await S.wait(.25);await m.to(kneel,.45,.2);await shot();await S.wait(.25);
- m.set(()=>({...stand(0),...G}),.45);await raise(0);await S.wait(.3);await S.fade([m,c],.55)}finally{S.end()}});
+ await S.fade([m,c],.55)}finally{S.end()}});
 
 /* OFERTA – przywozi szafę na wózku, stawia, wyjeżdża z wózkiem w lewo; szafa otwiera drzwi i znika */
 atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
