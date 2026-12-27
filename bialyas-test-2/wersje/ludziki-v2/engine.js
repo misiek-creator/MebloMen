@@ -19,12 +19,14 @@ const ik=(A,B,l1,l2,hint)=>{let v=B.map((b,i)=>b-A[i]),d=Math.hypot(...v)||1e-6;
  const k=hint[0]*n[0]+hint[1]*n[1]+hint[2]*n[2];let p=hint.map((x,i)=>x-k*n[i]);const pl=Math.hypot(...p)||1;
  return [A.map((x,i)=>x+n[i]*a+p[i]/pl*h),B]};
 class Man{
- constructor(S,{x=0,y=0,h=50,phi=180}={}){Object.assign(this,{S,x,y,h,phi,phT:phi,ph:Math.random()*.2,pose:stand,pt:0,cur:{...Z},from:null,bl:1,bd:.25,v:0,tgR:null,tgL:null,hold:null,op:1});
+ constructor(S,{x=0,y=0,h=50,phi=180,ogr=false}={}){Object.assign(this,{S,x,y,h,phi,phT:phi,ph:Math.random()*.2,pose:stand,pt:0,cur:{...Z},from:null,bl:1,bd:.25,v:0,tgR:null,tgL:null,hold:null,op:1});
   const g=this.g=el('g',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},S.svg);
   this.P={lR:el('path',{},g),lL:el('path',{},g),aR:el('path',{},g),aL:el('path',{},g),to:el('path',{},g),hd:el('g',{},g)};
   this.nk=el('path',{},this.P.hd);this.hg=el('g',{},this.P.hd);el('circle',{r:HR*h,fill:col(0)},this.hg);
   this.br=el('ellipse',{fill:'#8c6a3a'},this.hg);const r=HR*h*1.06;
   this.cap=el('path',{d:`M${-r} ${-r*.12}A${r} ${r} 0 0 1 ${r} ${-r*.12}Q0 ${-r*.42} ${-r} ${-r*.12}Z`,fill:'#b08a57',stroke:'#b08a57','stroke-width':h*.012},this.hg);
+  /* ogrodniczki w kolorze czapki: nogawki, pas, karczek z kieszonką i szelki */
+  if(ogr){const o=this.og={},p=(w,c='#b08a57',f='none')=>el('path',{stroke:c,'stroke-width':w*h,fill:f});o.lR=p(.064);o.lL=p(.064);const t=o.to=el('g');[o.wa,o.st,o.bi,o.kp]=[p(.1),p(.024),p(.022,'#b08a57','#b08a57'),p(.012,'#7c5c30')];t.append(o.wa,o.st,o.bi,o.kp)}
   S.men.add(this);this.draw()}
  set(pose,bd=.28){this.from={...this.cur};this.bl=0;this.bd=bd;this.pose=pose;this.pt=0;return this}
  to(pose,bd=.28,hold=0){this.set(pose,bd);return this.S.wait(bd+hold)}
@@ -73,7 +75,13 @@ class Man{
   const hr=(c.le*.4+c.hd)*Fx+c.ht;this.hg.setAttribute('transform',`translate(${n(hp[0])} ${n(hp[1])}) rotate(${n(hr)})`);
   const r=HR*H*1.06,y=ph+c.hw*rad,bx=cos(y),bz=sin(y);this.br.setAttribute('cx',n(bx*r*.85));this.br.setAttribute('cy',n(-r*.13+bz*r*.1));this.br.setAttribute('rx',n(r*(.62+.3*abs(bz))));this.br.setAttribute('ry',n(r*(.13+.1*abs(bz))));
   ord.sort((a,b)=>a[0]-b[0]);const seq=[...ord.filter(o=>o[0]<=.006).map(o=>o[1]),'to','hd',...ord.filter(o=>o[0]>.006).map(o=>o[1])],key=seq.join();
-  if(key!==this.key){this.key=key;seq.forEach(k=>this.g.append(P[k]))}
+  const og=this.og;if(og){const L=p=>'M'+p.map(q=>n(q[0])+' '+n(q[1])).join('L'),B=(k,f,r)=>pr([mix(hip[0],neck[0],k)+f,mix(hip[1],neck[1],k)+r,mix(hip[2],neck[2],k)]),K=(i,v)=>og[i].setAttribute('d',v);
+   for(const k of['lR','lL']){const q=Q[k];K(k,L([q[0],q[1],q[2].map((v,i)=>mix(v,q[1][i],.12))]));og[k].setAttribute('stroke',k==ord.filter(o=>o[1][0]=='l').sort((a,b)=>a[0]-b[0])[0][1]&&abs(Fx)>.35?'#8f6f45':'#b08a57')}
+   K('wa',L([B(-.02,0,.012),B(.3,0,.012),B(.3,0,-.012),B(-.02,0,-.012)])+'Z');
+   const fr=Fz>-.2,f=fr?.052:-.052;K('bi',L([B(.34,f,.04),B(.68,f,.034),B(.68,f,-.034),B(.34,f,-.04)])+'Z');og.bi.setAttribute('opacity',fr?1:0);
+   K('st',fr?L([B(.66,f,.034),B(1.03,.012,.05)])+L([B(.66,f,-.034),B(1.03,.012,-.05)]):L([B(.34,f,.04),B(1.03,-.012,-.05)])+L([B(.34,f,-.04),B(1.03,-.012,.05)]));
+   K('kp',fr&&Fz>.5?L([B(.58,f,.017),B(.44,f,.017),B(.44,f,-.017),B(.58,f,-.017)])+'Z':'')}
+  if(key!==this.key){this.key=key;seq.forEach(k=>{this.g.append(P[k]);if(og&&og[k])this.g.append(og[k])})}
   this.hR=Q.aR[2];this.hL=Q.aL[2];this.aQ=Q;this.hp=hp;this.fR=Q.lR[2];this.fL=Q.lL[2];this.g.style.opacity=this.op;this.hold&&this.hold(this)}
 }
 class Stage{
