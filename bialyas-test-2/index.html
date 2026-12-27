@@ -837,6 +837,8 @@ class Man{
   /* wersja jasna: ciało w kolorze CIALO z cienką granatową obwódką */
   if(bia){const w=this.wh={};for(const k of['lR','lL','aR','aL','to']){const p={stroke:CIALO,'stroke-width':{l:.056,a:.046,t:.086}[k[0]]*h,fill:'none'};if(k[0]=='a'){const g=w[k]=el('g');g.f=el('path',p,g);g.s=el('path',{...p,stroke:TSH,'stroke-width':h*.05,'stroke-linecap':'butt'},g);g.o=el('circle',{r:h*.026,fill:TSH},g)}else w[k]=el('path',k=='to'?{...p,stroke:TSH,fill:TSH}:p)}const c=this.hg.querySelector('circle');c.setAttribute('fill',CIALO);c.setAttribute('stroke',col(0));c.setAttribute('stroke-width',h*.02);c.setAttribute('r',HR*h*.95);
    this.eR=el('circle',{r:h*.013,fill:col(0)},this.hg);this.eL=el('circle',{r:h*.013,fill:col(0)},this.hg);this.mo=el('path',{stroke:col(0),'stroke-width':h*.012},this.hg);
+   /* włosy widać dopiero po zdjęciu czapki: brodaty ma pełne, drugi zakola */
+   this.fu=broda;this.ha=el('path',{fill:broda?'#6c4a33':'#5b4636',stroke:broda?'#4f3524':'#43332a','stroke-width':h*.008},this.hg);this.ha.style.display='none';
    if(broda){/* broda i wąsy jak u Michała na stronie Kasidomek */
     const R=HR*h*.95,P=a=>a.map(v=>typeof v=='number'?+(v*R).toFixed(2):v).join(' '),br='#6c4a33';this.jw=el('path',{d:P(['M',-1.02,.08,'Q',-1.0,.98,0,1.1,'Q',1.0,.98,1.02,.08,'L',.84,.12,'Q',.8,.56,.42,.66,'Q',0,.76,-.42,.66,'Q',-.8,.56,-.84,.12,'Z']),fill:br,stroke:'#4f3524','stroke-width':R*.08});c.after(this.jw);
     const m=this.wa=el('g',{},this.hg);el('path',{d:P(['M',-.47,.6,'Q',-.42,.33,-.12,.33,'Q',0,.39,.12,.33,'Q',.42,.33,.47,.6,'Q',.5,.86,.34,1,'L',-.34,1,'Q',-.5,.86,-.47,.6,'Z']),fill:br},m);el('path',{d:P(['M',-.25,.57,'Q',0,.62,.25,.57,'Q',0,.88,-.25,.57,'Z']),fill:'#fff'},m);this.mo.remove()}
@@ -891,8 +893,9 @@ class Man{
   const hr=(c.le*.4+c.hd)*Fx+c.ht;this.hg.setAttribute('transform',`translate(${n(hp[0])} ${n(hp[1])}) rotate(${n(hr)})`);
   const r=HR*H*1.06,y=ph+c.hw*rad,bx=cos(y),bz=sin(y);this.br.setAttribute('cx',n(bx*r*.85));this.br.setAttribute('cy',n(-r*.13+bz*r*.1));this.br.setAttribute('rx',n(r*(.62+.3*abs(bz))));this.br.setAttribute('ry',n(r*(.13+.1*abs(bz))));
   /* twarz: oczy i uśmiech po stronie, w którą patrzy; z boku jedno oko, z tyłu nic */
-  if(this.mo){const R=HR*H*.95,cy2=cos(y),sy=sin(y),v=cl((sy+.35)/.2),fx=cy2*R*.42,d=R*.36*cl(abs(sy)*1.3),two=abs(sy)>.3?1:0,E=(q,x,o)=>{q.setAttribute('cx',n(x));q.setAttribute('cy',n(R*.36));q.setAttribute('opacity',n(o))};
+  if(this.mo){const R=HR*H*.95,cy2=cos(y),sy=sin(y),bald=this.ha.style.display!='none',pt=bald?cl(((c.le*.75+c.hd)-8)/50)*max(0,sy):0,v=cl((sy+.35)/.2)*(1-cl(pt*1.6)),fx=cy2*R*.42,d=R*.36*cl(abs(sy)*1.3),two=abs(sy)>.3?1:0,E=(q,x,o)=>{q.setAttribute('cx',n(x));q.setAttribute('cy',n(R*.36));q.setAttribute('opacity',n(o))};
    E(this.eR,fx-(two?d:0),v);E(this.eL,fx+d,v*two);const w=R*(.22+.12*abs(sy)),mx=fx*1.05,my=R*.62;this.mo.setAttribute('d',`M${n(mx-w)} ${n(my)}Q${n(mx)} ${n(my+R*.26)} ${n(mx+w)} ${n(my)}`);this.mo.setAttribute('opacity',n(v));
+   if(bald){const r=R*1.05,L=this.fu?[[-.8,-.08],[-.5,-.36],[0,-.44],[.5,-.36],[.8,-.08]]:[[-.86,.02],[-.74,-.3],[-.5,-.84],[-.24,-.66],[0,-.52],[.24,-.66],[.5,-.84],[.74,-.3],[.86,.02]],q=L.map(([a,b])=>{let X=a+cy2*.3,Y=b+pt*(this.fu?1.05:.6);const l=Math.hypot(X,Y);if(l>.97){X*=.97/l;Y*=.97/l}return n(X*R)+' '+n(Y*R)}),yy=(.2+pt*.35)*R,xx=sqrt(r*r-yy*yy);this.ha.setAttribute('d',`M${n(-xx)} ${n(yy)}L${q.join('L')}L${n(xx)} ${n(yy)}A${n(r)} ${n(r)} 0 1 0 ${n(-xx)} ${n(yy)}Z`)}
    if(this.wa){this.jw.setAttribute('opacity',n(v));this.wa.setAttribute('opacity',n(v));this.wa.setAttribute('transform',`translate(${n(cy2*R*.44)} ${n(R*.15)}) scale(${n(max(.5,abs(sy)))} .85)`)}}
   ord.sort((a,b)=>a[0]-b[0]);let seq=[...ord.filter(o=>o[0]<=.006).map(o=>o[1]),'to','hd',...ord.filter(o=>o[0]>.006).map(o=>o[1])];
   /* pasek w talii: odcina tułów od nóg, leży na nogach, a pod przednimi rękami */
@@ -984,7 +987,7 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const E=S.out()-40,gap=.9*H,c=min(wide()?g.xr+.6*H+gap/2:max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
  /* lustro: lw – zagląda z lewej; F(φ) odbija kierunek, M(poza) zamienia strony ciała, X(d) – odległość za krawędzią */
  const lw=wide(),ed=lw?-g.w.getBoundingClientRect().left:E,sd=lw?-1:1,X=d=>ed+sd*d,F=p=>lw?180-p:p,K1=lw?'L':'R',M=o=>lw?MIR(o):o;
- const a=S.man({x:X(.62*H),y:g.fl,h:H,phi:F(125),broda:true});a['tg'+K1]=()=>[X(3),g.fl-.6*H];
+ const a=S.man({x:X(.62*H),y:g.fl,h:H*.9,phi:F(125),broda:true});a['tg'+K1]=()=>[X(3),g.fl-.6*H];
  /* wychylenie: tułów w bok zza krawędzi, dłoń na krawędzi, głowa w lewo i w prawo */
  const peek0=(k,look)=>t=>({hy:.485,le:mix(4,16,k),ls:mix(0,36,k),ht:mix(0,-26,k)+3*sin(t*2),hw:look(t),gR:k,rl:.09,ll:.07,bL:14,sh:.004*sin(t*3)}),peek=(k,look)=>t=>M(peek0(k,look)(t));
  const x0=a.x,x1=X(.01*H),sl=(f,t,T)=>S.anim(T,u=>a.x=mix(f,t,sm(u)));
@@ -1007,10 +1010,10 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const low=K=>()=>{const O=K=='L'?'R':'L';return {le:66,hd:20,hx:-.1,hy:.475,rl:.075,ll:.075,['a'+K]:40,['e'+K]:30,['b'+K]:32,['c'+K]:-92,['a'+O]:-14,['e'+O]:6,['b'+O]:20}};
  const bow=async(k,K)=>{
   k.turn(90);await k.to(up(K),.4,.1);
-  let w=0,r=0;const d=K=='L'?-1:1,cp=S.el('g');[k.br,k.cap].forEach(n=>{const q=n.cloneNode();q.setAttribute('stroke',NAVY);q.setAttribute('stroke-width',H*.022);cp.append(q);n.style.display='none'});
+  let w=0,r=0;const d=K=='L'?-1:1,cp=S.el('g');[k.br,k.cap].forEach(n=>{const q=n.cloneNode();q.setAttribute('stroke',NAVY);q.setAttribute('stroke-width',H*.022);cp.append(q);n.style.display='none'});k.ha.style.display='';
   k.hold=()=>{const q=k['h'+K];cp.setAttribute('transform',`translate(${mix(k.hp[0],q[0]+d*.045*H,w)} ${mix(k.hp[1],q[1]+.03*H,w)}) rotate(${r*w})`)};k.hold();r=d*-16;
   S.anim(.35,u=>w=sm(u));await k.to(chest(K),.45,.1);await k.to(low(K),.5,.65);await k.to(chest(K),.45,.05);
-  S.wait(.12).then(()=>S.anim(.3,u=>w=1-sm(u)));await k.to(up(K),.42,.08);k.hold=null;cp.remove();[k.br,k.cap].forEach(n=>n.style.display='');
+  S.wait(.12).then(()=>S.anim(.3,u=>w=1-sm(u)));await k.to(up(K),.42,.08);k.hold=null;cp.remove();[k.br,k.cap,k.ha].forEach(n=>n.style.display=n===k.ha?'none':'');
   k.turn(K=='L'?80:100);k.set(stand,.35);await S.wait(.4)};
  /* obaj kłaniają się jednocześnie */
  await Promise.all([bow(p2,'L'),bow(p1,'R')]);await S.wait(.2);await S.fade([a,b],.55)}finally{S.end()}});

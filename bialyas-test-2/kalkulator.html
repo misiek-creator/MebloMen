@@ -1633,6 +1633,8 @@ class Man{
   /* wersja jasna: ciało w kolorze CIALO z cienką granatową obwódką */
   if(bia){const w=this.wh={};for(const k of['lR','lL','aR','aL','to']){const p={stroke:CIALO,'stroke-width':{l:.056,a:.046,t:.086}[k[0]]*h,fill:'none'};if(k[0]=='a'){const g=w[k]=el('g');g.f=el('path',p,g);g.s=el('path',{...p,stroke:TSH,'stroke-width':h*.05,'stroke-linecap':'butt'},g);g.o=el('circle',{r:h*.026,fill:TSH},g)}else w[k]=el('path',k=='to'?{...p,stroke:TSH,fill:TSH}:p)}const c=this.hg.querySelector('circle');c.setAttribute('fill',CIALO);c.setAttribute('stroke',col(0));c.setAttribute('stroke-width',h*.02);c.setAttribute('r',HR*h*.95);
    this.eR=el('circle',{r:h*.013,fill:col(0)},this.hg);this.eL=el('circle',{r:h*.013,fill:col(0)},this.hg);this.mo=el('path',{stroke:col(0),'stroke-width':h*.012},this.hg);
+   /* włosy widać dopiero po zdjęciu czapki: brodaty ma pełne, drugi zakola */
+   this.fu=broda;this.ha=el('path',{fill:broda?'#6c4a33':'#5b4636',stroke:broda?'#4f3524':'#43332a','stroke-width':h*.008},this.hg);this.ha.style.display='none';
    if(broda){/* broda i wąsy jak u Michała na stronie Kasidomek */
     const R=HR*h*.95,P=a=>a.map(v=>typeof v=='number'?+(v*R).toFixed(2):v).join(' '),br='#6c4a33';this.jw=el('path',{d:P(['M',-1.02,.08,'Q',-1.0,.98,0,1.1,'Q',1.0,.98,1.02,.08,'L',.84,.12,'Q',.8,.56,.42,.66,'Q',0,.76,-.42,.66,'Q',-.8,.56,-.84,.12,'Z']),fill:br,stroke:'#4f3524','stroke-width':R*.08});c.after(this.jw);
     const m=this.wa=el('g',{},this.hg);el('path',{d:P(['M',-.47,.6,'Q',-.42,.33,-.12,.33,'Q',0,.39,.12,.33,'Q',.42,.33,.47,.6,'Q',.5,.86,.34,1,'L',-.34,1,'Q',-.5,.86,-.47,.6,'Z']),fill:br},m);el('path',{d:P(['M',-.25,.57,'Q',0,.62,.25,.57,'Q',0,.88,-.25,.57,'Z']),fill:'#fff'},m);this.mo.remove()}
@@ -1687,8 +1689,9 @@ class Man{
   const hr=(c.le*.4+c.hd)*Fx+c.ht;this.hg.setAttribute('transform',`translate(${n(hp[0])} ${n(hp[1])}) rotate(${n(hr)})`);
   const r=HR*H*1.06,y=ph+c.hw*rad,bx=cos(y),bz=sin(y);this.br.setAttribute('cx',n(bx*r*.85));this.br.setAttribute('cy',n(-r*.13+bz*r*.1));this.br.setAttribute('rx',n(r*(.62+.3*abs(bz))));this.br.setAttribute('ry',n(r*(.13+.1*abs(bz))));
   /* twarz: oczy i uśmiech po stronie, w którą patrzy; z boku jedno oko, z tyłu nic */
-  if(this.mo){const R=HR*H*.95,cy2=cos(y),sy=sin(y),v=cl((sy+.35)/.2),fx=cy2*R*.42,d=R*.36*cl(abs(sy)*1.3),two=abs(sy)>.3?1:0,E=(q,x,o)=>{q.setAttribute('cx',n(x));q.setAttribute('cy',n(R*.36));q.setAttribute('opacity',n(o))};
+  if(this.mo){const R=HR*H*.95,cy2=cos(y),sy=sin(y),bald=this.ha.style.display!='none',pt=bald?cl(((c.le*.75+c.hd)-8)/50)*max(0,sy):0,v=cl((sy+.35)/.2)*(1-cl(pt*1.6)),fx=cy2*R*.42,d=R*.36*cl(abs(sy)*1.3),two=abs(sy)>.3?1:0,E=(q,x,o)=>{q.setAttribute('cx',n(x));q.setAttribute('cy',n(R*.36));q.setAttribute('opacity',n(o))};
    E(this.eR,fx-(two?d:0),v);E(this.eL,fx+d,v*two);const w=R*(.22+.12*abs(sy)),mx=fx*1.05,my=R*.62;this.mo.setAttribute('d',`M${n(mx-w)} ${n(my)}Q${n(mx)} ${n(my+R*.26)} ${n(mx+w)} ${n(my)}`);this.mo.setAttribute('opacity',n(v));
+   if(bald){const r=R*1.05,L=this.fu?[[-.8,-.08],[-.5,-.36],[0,-.44],[.5,-.36],[.8,-.08]]:[[-.86,.02],[-.74,-.3],[-.5,-.84],[-.24,-.66],[0,-.52],[.24,-.66],[.5,-.84],[.74,-.3],[.86,.02]],q=L.map(([a,b])=>{let X=a+cy2*.3,Y=b+pt*(this.fu?1.05:.6);const l=Math.hypot(X,Y);if(l>.97){X*=.97/l;Y*=.97/l}return n(X*R)+' '+n(Y*R)}),yy=(.2+pt*.35)*R,xx=sqrt(r*r-yy*yy);this.ha.setAttribute('d',`M${n(-xx)} ${n(yy)}L${q.join('L')}L${n(xx)} ${n(yy)}A${n(r)} ${n(r)} 0 1 0 ${n(-xx)} ${n(yy)}Z`)}
    if(this.wa){this.jw.setAttribute('opacity',n(v));this.wa.setAttribute('opacity',n(v));this.wa.setAttribute('transform',`translate(${n(cy2*R*.44)} ${n(R*.15)}) scale(${n(max(.5,abs(sy)))} .85)`)}}
   ord.sort((a,b)=>a[0]-b[0]);let seq=[...ord.filter(o=>o[0]<=.006).map(o=>o[1]),'to','hd',...ord.filter(o=>o[0]>.006).map(o=>o[1])];
   /* pasek w talii: odcina tułów od nóg, leży na nogach, a pod przednimi rękami */

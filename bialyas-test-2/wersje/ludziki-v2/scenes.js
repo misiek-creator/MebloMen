@@ -58,7 +58,7 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const E=S.out()-40,gap=.9*H,c=min(wide()?g.xr+.6*H+gap/2:max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
  /* lustro: lw – zagląda z lewej; F(φ) odbija kierunek, M(poza) zamienia strony ciała, X(d) – odległość za krawędzią */
  const lw=wide(),ed=lw?-g.w.getBoundingClientRect().left:E,sd=lw?-1:1,X=d=>ed+sd*d,F=p=>lw?180-p:p,K1=lw?'L':'R',M=o=>lw?MIR(o):o;
- const a=S.man({x:X(.62*H),y:g.fl,h:H,phi:F(125),broda:true});a['tg'+K1]=()=>[X(3),g.fl-.6*H];
+ const a=S.man({x:X(.62*H),y:g.fl,h:H*.9,phi:F(125),broda:true});a['tg'+K1]=()=>[X(3),g.fl-.6*H];
  /* wychylenie: tułów w bok zza krawędzi, dłoń na krawędzi, głowa w lewo i w prawo */
  const peek0=(k,look)=>t=>({hy:.485,le:mix(4,16,k),ls:mix(0,36,k),ht:mix(0,-26,k)+3*sin(t*2),hw:look(t),gR:k,rl:.09,ll:.07,bL:14,sh:.004*sin(t*3)}),peek=(k,look)=>t=>M(peek0(k,look)(t));
  const x0=a.x,x1=X(.01*H),sl=(f,t,T)=>S.anim(T,u=>a.x=mix(f,t,sm(u)));
@@ -81,10 +81,10 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const low=K=>()=>{const O=K=='L'?'R':'L';return {le:66,hd:20,hx:-.1,hy:.475,rl:.075,ll:.075,['a'+K]:40,['e'+K]:30,['b'+K]:32,['c'+K]:-92,['a'+O]:-14,['e'+O]:6,['b'+O]:20}};
  const bow=async(k,K)=>{
   k.turn(90);await k.to(up(K),.4,.1);
-  let w=0,r=0;const d=K=='L'?-1:1,cp=S.el('g');[k.br,k.cap].forEach(n=>{const q=n.cloneNode();q.setAttribute('stroke',NAVY);q.setAttribute('stroke-width',H*.022);cp.append(q);n.style.display='none'});
+  let w=0,r=0;const d=K=='L'?-1:1,cp=S.el('g');[k.br,k.cap].forEach(n=>{const q=n.cloneNode();q.setAttribute('stroke',NAVY);q.setAttribute('stroke-width',H*.022);cp.append(q);n.style.display='none'});k.ha.style.display='';
   k.hold=()=>{const q=k['h'+K];cp.setAttribute('transform',`translate(${mix(k.hp[0],q[0]+d*.045*H,w)} ${mix(k.hp[1],q[1]+.03*H,w)}) rotate(${r*w})`)};k.hold();r=d*-16;
   S.anim(.35,u=>w=sm(u));await k.to(chest(K),.45,.1);await k.to(low(K),.5,.65);await k.to(chest(K),.45,.05);
-  S.wait(.12).then(()=>S.anim(.3,u=>w=1-sm(u)));await k.to(up(K),.42,.08);k.hold=null;cp.remove();[k.br,k.cap].forEach(n=>n.style.display='');
+  S.wait(.12).then(()=>S.anim(.3,u=>w=1-sm(u)));await k.to(up(K),.42,.08);k.hold=null;cp.remove();[k.br,k.cap,k.ha].forEach(n=>n.style.display=n===k.ha?'none':'');
   k.turn(K=='L'?80:100);k.set(stand,.35);await S.wait(.4)};
  /* obaj kłaniają się jednocześnie */
  await Promise.all([bow(p2,'L'),bow(p1,'R')]);await S.wait(.2);await S.fade([a,b],.55)}finally{S.end()}});
