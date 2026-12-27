@@ -40,15 +40,14 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  h.style.transform='';m.push=0;m.v=0;W2.v=0;W2.back=false;
  const pd=(async()=>{await W2.to(()=>({hy:.455,le:-12,rx:.13,lx:-.1,gR:1,gL:1}),.2,.15);await W2.to(t=>({...stand(t),aR:30,aL:24,eR:20,eL:20}),.3,.25);await W2.to(t=>({...stand(t),hd:15*max(0,sin(t*8))}),.25,.8);await S.fade([W2],.5);W2.remove()})();
  await m.to(()=>({hy:.47,le:24,rx:.12,lx:-.16,lp:-14,aR:62,aL:58,eR:14,eL:18}),.25,.12);
- /* prostuje się i pręży bicepsy jak na siłowni: oba naraz, potem jeden – i spogląda na niego */
+ /* prostuje się i pręży bicepsy jak na siłowni: oba naraz, dwa razy, i znika */
  m.turn(92);await m.to(t=>({...stand(t),sh:.012,rl:.085,ll:.085}),.35,.25);
  let fR=0,fL=0;const bc=[0,1].map(()=>S.el('ellipse',{fill:'#18306a'})),fs=[0,1].map(()=>S.el('circle',{fill:'#18306a'}));
  m.hold=()=>['aR','aL'].forEach((k,i)=>{const [a,b,w]=m.aQ[k],f=i?fL:fR,x=mix(a[0],b[0],.56),y=mix(a[1],b[1],.56),an=Math.atan2(b[1]-a[1],b[0]-a[0]);bc[i].setAttribute('rx',.062*H*sm(f*2));bc[i].setAttribute('ry',.02*H+.042*H*f);bc[i].setAttribute('transform',`translate(${x} ${y-.028*H*f}) rotate(${an*180/PI})`);bc[i].style.opacity=f>.02?1:0;fs[i].setAttribute('cx',w[0]);fs[i].setAttribute('cy',w[1]);fs[i].setAttribute('r',.05*H*sm(f*3))});
  const T=.95,fx=t=>{const u=(t%T)/T;return u<.35?sm(u/.35):u<.75?1:1-sm((u-.75)/.25)},wide={rl:.1,ll:.1,hy:.485,aR:0,aL:0,eR:0,eL:0};
  m.set(t=>{fR=fL=.25+.75*fx(t);return {...wide,bR:mix(80,92,fR),bL:mix(80,92,fL),cR:mix(52,102,fR),cL:mix(52,102,fL),sh:.012*fR,hy:mix(.48,.492,fR),hd:mix(4,-6,fR)}},.35);await S.wait(T*2+.05);
- m.set(t=>{const q=.25+.75*fx(t);fL=q;fR=max(0,fR-.05);return {...wide,bL:mix(78,90,q),cL:mix(50,105,q),bR:44,cR:-88,ls:mix(-2,-9,q),ht:mix(4,13,q),hw:-42,hd:6,rl:.12,ll:.08,sh:.008*q}},.35);await S.wait(T*2-.1);
- S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});m.set(t=>({...stand(t),hd:9*max(0,sin(t*9))}),.35);await S.wait(.5);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
- await m.to(stand,.3,.25);await Promise.all([S.fade([m],.5),pd])}finally{h.style.transform='';S.end()}},document.getElementById('jak'))}
+ S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});await m.to(stand,.35,.05);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
+ await S.wait(.1);await Promise.all([S.fade([m],.5),pd])}finally{h.style.transform='';S.end()}},document.getElementById('jak'))}
 
 /* O NAS – pierwszy wychyla się zza prawej krawędzi, rozgląda się, puka w szybę; obaj wychodzą na środek, jeden wskazuje drugiego i ten się kłania, potem na odwrót, znikają */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
