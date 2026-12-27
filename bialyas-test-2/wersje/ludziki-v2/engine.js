@@ -20,7 +20,7 @@ const ik=(A,B,l1,l2,hint)=>{let v=B.map((b,i)=>b-A[i]),d=Math.hypot(...v)||1e-6;
  return [A.map((x,i)=>x+n[i]*a+p[i]/pl*h),B]};
 const CIALO='#f2eee7',TSH='#24407f';/* beż górnego paska, granat T-shirtu */
 class Man{
- constructor(S,{x=0,y=0,h=50,phi=180,ogr=true,bia=false,broda=false}={}){Object.assign(this,{S,x,y,h,phi,phT:phi,ph:Math.random()*.2,pose:stand,pt:0,cur:{...Z},from:null,bl:1,bd:.25,v:0,tgR:null,tgL:null,hold:null,op:1});
+ constructor(S,{x=0,y=0,h=50,phi=180,ogr=true,bia=true,broda=false}={}){Object.assign(this,{S,x,y,h,phi,phT:phi,ph:Math.random()*.2,pose:stand,pt:0,cur:{...Z},from:null,bl:1,bd:.25,v:0,tgR:null,tgL:null,hold:null,op:1});
   const g=this.g=el('g',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},S.svg);
   this.P={lR:el('path',{},g),lL:el('path',{},g),aR:el('path',{},g),aL:el('path',{},g),to:el('path',{},g),hd:el('g',{},g)};
   this.nk=el('path',{},this.P.hd);this.hg=el('g',{},this.P.hd);el('circle',{r:HR*h,fill:col(0)},this.hg);
