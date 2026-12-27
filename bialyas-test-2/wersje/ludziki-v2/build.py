@@ -9,7 +9,7 @@ for l in L:
     if l.startswith(drop): n+=1; continue
     out.append(l)
 s='\n'.join(out); print('usunięte style',n)
-css='#jak,#o-nas,#galeria,#kontakt,#oferta{overflow-x:clip}#bar{overflow:visible}.lud{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:3;transition:opacity .4s}.lud.hid{opacity:0}'
+css='#jak,#o-nas,#galeria,#kontakt,#oferta{overflow-x:clip}#bar{overflow:visible}.lud{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:40;transition:opacity .4s}.lud.hid{opacity:0}#bar.pcha #bsec{opacity:0!important;transition:none}'
 css+='.ico .wv{transform-box:view-box;transform-origin:46px 28.2px!important}'
 k=s.rfind('</style>'); s=s[:k]+css+'\n'+s[k:]
 o='<g class="wv"><path d="M43 26.5L46.5 21.5"/></g>'; assert s.count(o)==1
