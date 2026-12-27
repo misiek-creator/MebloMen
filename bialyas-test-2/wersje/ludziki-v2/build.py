@@ -14,4 +14,9 @@ css+='.ico .wv{transform-box:view-box;transform-origin:46px 28.2px!important}'
 k=s.rfind('</style>'); s=s[:k]+css+'\n'+s[k:]
 o='<g class="wv"><path d="M43 26.5L46.5 21.5"/></g>'; assert s.count(o)==1
 s=s.replace(o,'<path d="M43 26.5L46 28.2"/><g class="wv"><path d="M46 28.2L47 22.5"/></g>')
+
+# baner: zegar do końca ostatniego zdjęcia – z niego korzysta scena na górnym pasku
+for a,c in [("const run=()=>{clearInterval(tm);if(!reduce)tm=setInterval(()=>go(k+1),5000)};","let t0=performance.now(),wrap=false;const run=()=>{clearInterval(tm);t0=performance.now();if(!reduce)tm=setInterval(()=>{if(k===sl.length-1)wrap=true;t0=performance.now();go(k+1)},5000)};window.__banEnd=()=>wrap?0:((sl.length-k)*5000-(performance.now()-t0))/1000;")]:
+    assert s.count(a)==1; s=s.replace(a,c)
+
 open('/home/claude/BialyAS3/index.html','w').write(s)
