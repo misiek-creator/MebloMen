@@ -50,7 +50,7 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});m.set(t=>({...stand(t),hd:9*max(0,sin(t*9))}),.35);await S.wait(.5);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
  await m.to(stand,.3,.25);await Promise.all([S.fade([m],.5),pd])}finally{h.style.transform='';S.end()}},document.getElementById('jak'))}
 
-/* O NAS – pierwszy wychyla się zza prawej krawędzi, rozgląda się, puka w szybę; obaj wychodzą na środek, jeden wskazuje drugiego i ten się kłania, litery A i S na plecach, znikają */
+/* O NAS – pierwszy wychyla się zza prawej krawędzi, rozgląda się, puka w szybę; obaj wychodzą na środek, jeden wskazuje drugiego i ten się kłania, potem na odwrót, znikają */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const E=S.out()-40,gap=.9*H,c=min(max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
  const a=S.man({x:E+.62*H,y:g.fl,h:H,phi:125});let hx=E+3;a.tgR=()=>[hx,g.fl-.6*H];
@@ -83,14 +83,7 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   S.anim(.35,u=>w=sm(u));await k.to(chest(K),.45,.1);await k.to(low(K),.5,.65);await k.to(chest(K),.45,.05);
   S.wait(.12).then(()=>S.anim(.3,u=>w=1-sm(u)));await k.to(up(K),.42,.08);k.hold=null;cp.remove();[k.br,k.cap].forEach(n=>n.style.display='');
   k.turn(K=='L'?80:100);k.set(stand,.35);p.set(stand,.35);await S.wait(.45)};
- await act(a,b,'L');await act(b,a,'R');await S.wait(.15);
- /* na koniec odwracają się: na plecach białe litery A i S */
- const lt=[[a,'A'],[b,'S']].map(([m,l])=>{const x=S.el('text',{fill:'#fff','font-family':'Jost,sans-serif','font-weight':600,'font-size':.245*H,'text-anchor':'middle'});x.textContent=l;m.hold=()=>{const k=-sin(m.phi*PI/180);x.style.display=k>.4?'':'none';const n=m.aQ.aR[0],o=m.aQ.aL[0];x.setAttribute('transform',`translate(${(n[0]+o[0])/2} ${(n[1]+o[1])/2+.182*H}) scale(${max(.01,k)} 1)`)};return x});
- const back=t=>({...stand(t),bR:17,bL:17,eR:6,eL:6,le:0,rl:.075,ll:.075});a.set(back,.4);b.set(back,.4);a.turn(270);b.turn(-90);await S.wait(.4);await S.wait(.55);
- /* ręce do góry, zgięte w łokciach, kciukami za siebie na plecy: „tu, zobaczcie!” */
- const here=d=>t=>{const q=.5+.5*sin(t*9+d),b1=mix(138,112,q),b2=mix(4,-36,q);return {...back(t),aR:-12,aL:-12,eR:0,eL:0,bR:b1,bL:b1,cR:b2-b1,cL:b2-b1,ht:7*sin(t*4.5+d)}};
- const hup=t=>({...back(t),aR:-6,aL:-6,eR:0,eL:0,bR:150,bL:150,cR:8,cL:8,sh:.012,hd:-4});a.set(hup,.35);b.set(hup,.35);await S.wait(.45);
- a.set(here(-1.5),.28);b.set(here(-1.5),.28);await S.wait(2.6);a.set(back,.3);b.set(back,.3);await S.wait(.6);await S.fade([a,b,...lt],.55)}finally{S.end()}});
+ await act(a,b,'L');await act(b,a,'R');await S.wait(.3);await S.fade([a,b],.55)}finally{S.end()}});
 
 /* REALIZACJE – fotograf: dwa zdjęcia w lewo, dwa w prawo */
 atHead('galeria',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
@@ -167,21 +160,23 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  b.set(t=>({...stand(t),...hipR,hw:50,rl:.085,ll:.085}),.25);await a.to(squat,.45,.05);a.turn(0);await a.to(stand,.35);b.turn(0);
  const q=b.walk(S.out(),{acc:.5,v:V});await S.wait(.15);await Promise.all([q,a.walk(S.out(),{acc:.5,v:V})])}finally{removeEventListener('scroll',vis);S.end()}},innerWidth>1000?600:1600)}
 
-/* FORMULARZ – jeden z drabiną wchodzi na „Wyślij” i dwa razy pokazuje w dół; w tym samym czasie drugi pisze w polu „Imię” szlaczek */
+/* FORMULARZ – jeden z drabiną wchodzi na „Wyślij” i dwa razy pokazuje w dół; w tym samym czasie drugi pisze w polu „Imię” ręcznie „Paweł” */
 {const bt=document.getElementById('sb');if(bt){const f=bt.parentElement;f.style.position='relative';scene(f,bt.offsetTop+bt.offsetHeight*.7,null,async()=>{
  const S=new Stage(f),H=44,bx=bt.offsetLeft,by=bt.offsetTop,bw=bt.offsetWidth,bh=bt.offsetHeight,fl=by+bh,R=bx+bw,L=bh*1.32,ft=[R+.5*bh,fl],tp=[R-1,0];tp[1]=fl-Math.sqrt(L*L-(ft[0]-tp[0])**2);
- /* PISARZ: stoi w polu „Imię”, idzie tyłem w prawo i zostawia za ołówkiem szlaczek; znika, gdy ktoś zacznie wypełniać */
+ /* PISARZ: stoi w polu „Imię”, idzie tyłem w prawo i pisze ołówkiem „Paweł”; znika, gdy ktoś zacznie wypełniać */
  const nm=f.querySelector('[name=imie]');let stop=()=>{},bye=async()=>{};const writer=async()=>{if(!nm||nm.value||f.contains(document.activeElement))return;
-  const x0=nm.offsetLeft,ih=nm.offsetHeight,yf=nm.offsetTop+ih-1.5,W=min(132,nm.offsetWidth*.42),xs=x0+20,yb=yf-ih*.36,N=260,pts=[];
-  for(let i=0;i<=N;i++){const u=i/N,p=u*2*PI*7.5,e=u<.13?1.75:u>.9?1-(u-.9)*7:.8+.32*sin(u*23);pts.push([xs+W*u-5.4*sin(p)*(u>.9?.5:1),yb-3-5.6*e*sin(p-1.1)-(u>.93?(u-.93)*40:0)])}
+  const x0=nm.offsetLeft,ih=nm.offsetHeight,yf=nm.offsetTop+ih-1.5,sc=ih/42*1.22,xs=x0+16,yb=yf-ih*.25,pts=[];
+  /* pociągnięcia: laska P, brzuszek P, „aweł” jednym ciągiem, kreska przy ł; między nimi ołówek w powietrzu */
+  const tmp=S.el('path',{fill:'none',stroke:'none'});['M8 -20C7 -13 5 -6 2 0','M1 -14.5C2 -22 12 -25.5 17.5 -21.5C22.5 -17.5 17 -8.6 6 -9.3','M29.4 -8.4C25.5 -11.6 19 -8 19 -3.6C19 1.2 25.6 1.2 29.6 -9.6C28.2 -4.6 28 0 31 0C34 0 35.7 -5 36.6 -9.6C35 -4 35 0 38.5 0C42 0 43.6 -5 44.4 -9.6C43 -4 43 0 46.5 0C50.6 0 52.6 -5 51.6 -9.6C52 -6.4 55 -4.2 58 -5C62.2 -6 64 -10 60.7 -10C56 -10 55.2 0 61 0C68 0 76.6 -12 76.6 -18.5C76.6 -23 72.6 -22.6 72 -16C71.3 -8 71.5 0 75.5 0C78 0 80 -2 82 -4.6','M69.6 -10.4L79.2 -15.4'].forEach((q,n)=>{tmp.setAttribute('d',q);const l=tmp.getTotalLength();if(n){const a=pts[pts.length-1],b=tmp.getPointAtLength(0),B=[xs+(b.x-b.y*.16)*sc,yb+b.y*sc];for(let i=1;i<14;i++){const u=i/14;pts.push([mix(a[0],B[0],u),mix(a[1],B[1],u)-5*sin(u*PI),1])}}for(let t=0;t<=l;t+=.5){const p=tmp.getPointAtLength(t);pts.push([xs+(p.x-p.y*.16)*sc,yb+p.y*sc,0,t==0])}});tmp.remove();const N=pts.length-1;
   const sq=S.el('path',{fill:'none',stroke:NAVY,'stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round'}),n=S.man({x:S.out(),y:yf,h:H}),pn=S.el('g',{'stroke-linecap':'round'}),p1=S.el('path',{stroke:GOLD,'stroke-width':2.4},pn),p2=S.el('path',{stroke:NAVY,'stroke-width':1.6},pn);
-  let k=0,wr=0;const off=.36*H,uu=()=>cl((n.x-xs-off)/W),tip=()=>pts[Math.round(k*N)],hd=()=>{const t=tip();return [t[0]+.16*H,t[1]-.2*H]};n.tgL=hd;
-  n.hold=()=>{if(wr==1){k=max(k,uu());sq.setAttribute('d','M'+pts.slice(0,Math.round(k*N)+1).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'))}
+  let k=0,wr=0;const off=.34*H,tip=()=>pts[Math.round(k*N)],hd=()=>{const t=tip();return [t[0]+.16*H,t[1]-.2*H]};n.tgL=hd;
+  n.hold=()=>{if(wr==1)sq.setAttribute('d',pts.slice(0,Math.round(k*N)+1).filter(p=>!p[2]).map(p=>(p[3]?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''));
    const h=n.hL,g=n.cur.gL,t=tip();let dx=-.16*H*g-.1*H*(1-g),dy=.2*H*g-.2*H*(1-g);if(wr==1){dx=t[0]-h[0];dy=t[1]-h[1]}const q=(a)=>`${h[0]+dx*a} ${h[1]+dy*a}`;p1.setAttribute('d',`M${q(-.55)}L${q(.82)}`);p2.setAttribute('d',`M${q(.86)}L${q(1)}`)};
   let gone=false;stop=()=>{if(gone)return;gone=true;[sq,pn,n.g].forEach(e=>e.style.display='none')};
-  await n.walk(xs+off,{v:cl((n.x-xs-off)/3.4/H,1.6,4.2),arms:()=>({aL:30,eL:50})});
+  const X0=pts[0][0]+off;await n.walk(X0,{v:cl((n.x-X0)/3.4/H,1.6,4.2),arms:()=>({aL:30,eL:50})});
   await n.to(t=>({...stand(t),gL:1,le:11,hd:12,hx:-.02}),.4,.15);wr=1;
-  await n.walk(xs+off+W,{v:cl(W/3/H,.8,1.3),back:true,arms:()=>({gL:1,le:11,hd:12})});wr=2;
+  n.back=true;n.set(()=>({...n.gait(n.v/H)(),gL:1,le:11,hd:12}),.2);
+  await S.anim(4.4,u=>{k=u;const nx=mix(n.x,max(n.x,tip()[0]+off),.12),dx=nx-n.x;n.x=nx;n.v=mix(n.v,dx*60,.15);n.gait(n.v/H);n.ph+=dx/(n.C*H)});n.v=0;n.back=false;n.walk(n.x+.28*H,{v:1,back:true});await S.wait(.45);wr=2;
   n.set(t=>({...stand(t),aL:16,eL:70,bL:12,hd:10,ht:6*sin(t*3)}),.35);await S.wait(.9);n.set(t=>({...stand(t),aL:16,eL:70,bL:12,hd:12*max(0,sin(t*8))}),.2);await S.wait(.8);await S.fade([n,pn],.5);bye=()=>S.fade([sq],.6)};
  const fo=()=>stop();f.addEventListener('focusin',fo);f.addEventListener('input',fo);
  try{const wt=writer();const a=S.man({x:0,y:fl,h:H}),sp=L*.36,ld=S.el('g',{fill:'none',stroke:GOLD,'stroke-linecap':'round'});const lp=S.el('path',{'stroke-width':2.4},ld),lr=S.el('path',{'stroke-width':2},ld);
