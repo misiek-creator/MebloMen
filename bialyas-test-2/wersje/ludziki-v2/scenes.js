@@ -125,7 +125,7 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  mode='';await S.wait(.25);await S.anim(.5,u=>{tl=15*sm(u);m.x=hnd()[0]+dist;place()});mode='push';
  const end=-g.w.getBoundingClientRect().left-1.3*H,away=m.walk(end,{arms:grip,v:cl((m.x-end)/3.4/H,1.6,3.8),acc:.6});while(m.x>bx-Ww-.35*H&&m.mv)await S.wait(.05);await S.anim(.8,u=>door(sm(u)));await S.wait(1.5);await S.fade([wr],.7);await away}finally{S.end()}});
 
-/* KONTAKT – telefon dzwoni, podchodzi, odbiera, rozmawia, odkłada, kciuk w górę */
+/* KONTAKT – telefon dzwoni, podchodzi, odbiera, rozmawia, odkłada i znika */
 {const h=head('kontakt');if(h){let S,T;const w=h.parentElement;w.style.position='relative';
  const table=()=>{T&&S.end();S=new Stage(w);const g=geo(h),H=g.H,tw=.74*H,th=.47*H,x=min(g.xr+16,g.W-tw-.75*H),y=g.fl,px=x+tw*.5,py=y-th;const t=S.el('g'),st={fill:'none',stroke:NAVY,'stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'};
   S.el('path',{...st,d:`M${x} ${py}H${x+tw}M${x+5} ${py}V${y}M${x+tw-5} ${py}V${y}M${x+5} ${py+7}H${x+tw-5}`},t);
@@ -142,8 +142,7 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   m.turn(150);m.set(t=>({...stand(t),gL:1,le:3}),.45);await S.anim(.5,u=>u0=u);
   await m.to(t=>({...stand(t),gL:1,hd:9*max(0,sin(t*5)),ht:4,hx:.012*sin(t*1.6),aR:24+18*sin(t*2.6),eR:62+26*sin(t*2.6+.6),bR:14}),.35,3.1);
   m.turn(180);m.set(reach,.45);await S.anim(.5,u=>u0=1-u);m.hold=null;T.k=0;T.put(...rest,0);await S.wait(.1);await m.to(stand,.3);
-  m.turn(80);const tb=S.el('path',{stroke:'#18306a','stroke-width':.055*H,'stroke-linecap':'round'});m.hold=()=>tb.setAttribute('d',m.cur.bL>38?`M${m.hL[0]} ${m.hL[1]}v${-.085*H}`:'');
-  await m.to(P.thumb,.35,1.25);m.set(stand,.3);await S.wait(.3);tb.remove();m.hold=null;await S.fade([m,T.t,T.hs,T.cord],.6)}finally{S.end();T=null}},document.getElementById('kontakt'))}}
+  await S.wait(.3);await S.fade([m,T.t,T.hs,T.cord],.6)}finally{S.end();T=null}},document.getElementById('kontakt'))}}
 
 /* GÓRNY PASEK – siada na krawędzi, rozgląda się, przychodzi drugi i go zabiera */
 {const bar=document.getElementById('bar');if(bar)setTimeout(async()=>{
