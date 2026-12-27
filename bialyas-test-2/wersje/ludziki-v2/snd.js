@@ -19,18 +19,14 @@ const F={
  tada:(C,o,t)=>{[[523,0,.16],[659,.0,.16],[784,.17,.75],[1047,.17,.75],[659,.17,.75]].forEach(([f,a,d])=>{tone(C,o,t+a,'triangle',f,f,d,.16,.012);tone(C,o,t+a,'sine',f*2,f*2,d*.6,.03,.012)});return .95},
  boing:(C,o,t)=>{const s=C.createOscillator(),e=env(C,o,t,.42,.3,.01);s.type='triangle';for(let k=0;k<=.4;k+=.02)s.frequency.linearRampToValueAtTime(170+420*k+60*sin(k*75)*(1-k*2),t+k+.001);s.connect(e);s.start(t);s.stop(t+.44);return .42},
  press:(C,o,t)=>{tone(C,o,t,'sine',180,70,.13,.5);return ns(C,o,t,.05,.2,'bandpass',900,500,1)},
- stretch:(C,o,t)=>{const s=C.createOscillator(),b=C.createBiquadFilter(),e=C.createGain(),d=.34;s.type='sawtooth';for(let k=0;k<=d;k+=.02)s.frequency.linearRampToValueAtTime(190+330*k/d+rn(-16,16),t+k+.001);b.type='bandpass';b.Q.value=5;b.frequency.setValueAtTime(650,t);b.frequency.linearRampToValueAtTime(1700,t+d);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.32,t+.04);e.gain.linearRampToValueAtTime(.22,t+d*.8);e.gain.linearRampToValueAtTime(0,t+d);s.connect(b);b.connect(e);e.connect(o);s.start(t);s.stop(t+d+.02);return d},
  whoosh:(C,o,t)=>ns(C,o,t,.26,.4,'bandpass',500,2200,1.3,.1),
  pop:(C,o,t)=>tone(C,o,t,'sine',420,980,.07,.3),
  zip:(C,o,t)=>{ns(C,o,t,.34,.4,'bandpass',1200,5200,2,.03);tone(C,o,t,'sawtooth',300,1500,.33,.05,.05);ns(C,o,t+.34,.04,.6,'bandpass',2600,1400,1);return .4},
  clap:(C,o,t,x={})=>{const d=x.d||1.7;for(let k=0;k<d;k+=.022+R()*.03){const s=sin(min(1,k/d)*PI);ns(C,o,t+k+R()*.02,.035,.05+.2*s*R(),'bandpass',rn(900,2100),rn(800,1200),1.4,.001)}return d}};
 /* wyrównanie głośności */
-const G={step:1.5,creak:3,stretch:2.3,clap:3.2,whoosh:1.5,tada:.8,ring:.8,beep:.8,shutter:1.2,zip:1.2,thud:.9};
+const G={step:1.5,creak:3,clap:3.2,whoosh:1.5,tada:.8,ring:.8,beep:.8,shutter:1.2,zip:1.2,thud:.9};
 /* dźwięki ciągłe: poziom 0–1 podawany w każdej klatce */
 const L={
- wheels:(C,o)=>{const s=noise(C),b=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),lg=C.createGain();lg.gain.value=0;b.type='bandpass';b.Q.value=.8;s.connect(b);b.connect(g);l.type='square';l.connect(lg);lg.connect(g.gain);g.connect(o);[s,l].forEach(n=>n.start());g.gain.value=0;
-  return {set(v,t){b.frequency.setTargetAtTime(170+330*v,t,.05);g.gain.setTargetAtTime(v?.35+.4*v:0,t,.05);lg.gain.setTargetAtTime(v?.16:0,t,.05);l.frequency.setTargetAtTime(4+15*v,t,.05)},n:[s,l]}},
- scrape:(C,o)=>{const s=noise(C),b=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),lg=C.createGain();lg.gain.value=0;b.type='bandpass';b.Q.value=1.1;s.connect(b);b.connect(g);l.connect(lg);lg.connect(g.gain);g.connect(o);g.gain.value=0;[s,l].forEach(n=>n.start());return {set(v,t){b.frequency.setTargetAtTime(240+420*v,t,.06);g.gain.setTargetAtTime(.42*min(1,v*1.6),t,.06);lg.gain.setTargetAtTime(.12*min(1,v*2),t,.06);l.frequency.setTargetAtTime(2+7*v,t,.06)},n:[s,l]}},
  ratchet:(C,o)=>{const s=noise(C),b=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),lg=C.createGain();lg.gain.value=0;b.type='bandpass';b.frequency.value=3000;b.Q.value=1.6;s.connect(b);b.connect(g);l.type='sawtooth';l.connect(lg);lg.connect(g.gain);g.connect(o);g.gain.value=0;[s,l].forEach(n=>n.start());return {set(v,t){g.gain.setTargetAtTime(.1*min(1,v*2),t,.03);lg.gain.setTargetAtTime(.12*min(1,v*2),t,.03);l.frequency.setTargetAtTime(12+26*v,t,.04)},n:[s,l]}}};
 let C=null,out=null,on=true;try{on=localStorage.getItem('bialyas-dzwiek')!=='0'}catch(e){}
 const ch=[],nop={stop(){}},ok=()=>C&&C.state==='running';let bt=null,un=0;

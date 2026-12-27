@@ -35,8 +35,8 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  /* drugi ciągnie z przodu, idąc tyłem */
  const wl=g.w.getBoundingClientRect().left,le0=()=>edge-g.xr+g.x,pxx=()=>max(le0()-.47*H,-wl+.2*H),W2=S.man({x:pxx(),y:g.fl,h:H,phi:0});W2.back=true;W2.tgR=()=>[le0()+4,ty-1];W2.tgL=()=>[le0()+4,ty+5];
  W2.set(()=>{const o=W2.gait(W2.v/H)();return {...o,hy:o.hy-.03,le:-17+3*sin(W2.ph*4*PI),hd:12,hx:-.03,gR:1,gL:1}},.01);
- const sc=S.loop('scrape');await S.anim(innerWidth<700?4.2:5,u=>{sc.set(u<1?m.v/H/5:0);const q=u+.017*sin(u*PI*8),p=1-Math.pow(1-cl(q),1.55),ne=g.xr+D*(1-p),dx=max(0,edge-ne);edge=ne;h.style.transform='translateX('+(edge-g.xr)+'px)';m.x=edge+off;m.v=mix(m.v,dx*60,.15);m.gait(m.v/H);m.ph+=dx/(m.C*H);const nx=pxx(),d2=max(0,W2.x-nx);W2.x=nx;W2.v=mix(W2.v,d2*60,.15);W2.gait(W2.v/H);W2.ph+=d2/(W2.C*H)});
- sc.set(0);S.snd('thud');h.style.transform='';m.push=0;m.v=0;W2.v=0;W2.back=false;
+ await S.anim(innerWidth<700?4.2:5,u=>{const q=u+.017*sin(u*PI*8),p=1-Math.pow(1-cl(q),1.55),ne=g.xr+D*(1-p),dx=max(0,edge-ne);edge=ne;h.style.transform='translateX('+(edge-g.xr)+'px)';m.x=edge+off;m.v=mix(m.v,dx*60,.15);m.gait(m.v/H);m.ph+=dx/(m.C*H);const nx=pxx(),d2=max(0,W2.x-nx);W2.x=nx;W2.v=mix(W2.v,d2*60,.15);W2.gait(W2.v/H);W2.ph+=d2/(W2.C*H)});
+ h.style.transform='';m.push=0;m.v=0;W2.v=0;W2.back=false;
  const pd=(async()=>{await W2.to(()=>({hy:.455,le:-12,rx:.13,lx:-.1,gR:1,gL:1}),.2,.15);await W2.to(t=>({...stand(t),aR:30,aL:24,eR:20,eL:20}),.3,.25);await W2.to(t=>({...stand(t),hd:15*max(0,sin(t*8))}),.25,.8);await W2.walk(-wl-50,{v:1.7});W2.remove()})();
  await m.to(()=>({hy:.47,le:24,rx:.12,lx:-.16,lp:-14,aR:62,aL:58,eR:14,eL:18}),.25,.12);
  /* prostuje się i pręży bicepsy jak na siłowni: oba naraz, potem jeden – i spogląda na niego */
@@ -44,8 +44,8 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  let fR=0,fL=0;const bc=[0,1].map(()=>S.el('ellipse',{fill:'#18306a'})),fs=[0,1].map(()=>S.el('circle',{fill:'#18306a'}));
  m.hold=()=>['aR','aL'].forEach((k,i)=>{const [a,b,w]=m.aQ[k],f=i?fL:fR,x=mix(a[0],b[0],.56),y=mix(a[1],b[1],.56),an=Math.atan2(b[1]-a[1],b[0]-a[0]);bc[i].setAttribute('rx',.062*H*sm(f*2));bc[i].setAttribute('ry',.02*H+.042*H*f);bc[i].setAttribute('transform',`translate(${x} ${y-.028*H*f}) rotate(${an*180/PI})`);bc[i].style.opacity=f>.02?1:0;fs[i].setAttribute('cx',w[0]);fs[i].setAttribute('cy',w[1]);fs[i].setAttribute('r',.05*H*sm(f*3))});
  const T=.95,fx=t=>{const u=(t%T)/T;return u<.35?sm(u/.35):u<.75?1:1-sm((u-.75)/.25)},wide={rl:.1,ll:.1,hy:.485,aR:0,aL:0,eR:0,eL:0};
- m.set(t=>{fR=fL=.25+.75*fx(t);return {...wide,bR:mix(80,92,fR),bL:mix(80,92,fL),cR:mix(52,102,fR),cL:mix(52,102,fL),sh:.012*fR,hy:mix(.48,.492,fR),hd:mix(4,-6,fR)}},.35);for(let i=0;i<2;i++){S.snd('stretch');await S.wait(.3);await S.wait(T-.275)}
- m.set(t=>{const q=.25+.75*fx(t);fL=q;fR=max(0,fR-.05);return {...wide,bL:mix(78,90,q),cL:mix(50,105,q),bR:44,cR:-88,ls:mix(-2,-9,q),ht:mix(4,13,q),hw:-42,hd:6,rl:.12,ll:.08,sh:.008*q}},.35);for(let i=0;i<2;i++){S.snd('stretch');await S.wait(.3);await S.wait(T-.35)}
+ m.set(t=>{fR=fL=.25+.75*fx(t);return {...wide,bR:mix(80,92,fR),bL:mix(80,92,fL),cR:mix(52,102,fR),cL:mix(52,102,fL),sh:.012*fR,hy:mix(.48,.492,fR),hd:mix(4,-6,fR)}},.35);for(let i=0;i<2;i++){await S.wait(.3);await S.wait(T-.275)}
+ m.set(t=>{const q=.25+.75*fx(t);fL=q;fR=max(0,fR-.05);return {...wide,bL:mix(78,90,q),cL:mix(50,105,q),bR:44,cR:-88,ls:mix(-2,-9,q),ht:mix(4,13,q),hw:-42,hd:6,rl:.12,ll:.08,sh:.008*q}},.35);for(let i=0;i<2;i++){await S.wait(.3);await S.wait(T-.35)}
  S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});m.set(t=>({...stand(t),hd:9*max(0,sin(t*9))}),.35);await S.wait(.5);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
  await m.to(stand,.3,.25);await Promise.all([m.leave(),pd])}finally{h.style.transform='';S.end()}},document.getElementById('jak'))}
 
@@ -111,7 +111,7 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const hnd=()=>{const a=tl*deg,X=.12*H,Y=-.78*H+r;return [wx+X*cos(a)-Y*sin(a),y-r+X*sin(a)+Y*cos(a)]};
  let bx=wx;const place=()=>{tr.setAttribute('transform',`translate(${wx} ${y}) rotate(${tl} 0 ${-r})`);wh.setAttribute('transform',`translate(${r*.6} ${-r}) rotate(${roll-tl})`);if(on){bx=wx;wr.setAttribute('transform',`translate(${wx} ${y}) rotate(${tl} 0 ${-r})`)}else wr.setAttribute('transform',`translate(${bx} ${y})`)};
  const m=S.man({x:0,y,h:H,phi:180}),grip=()=>({gR:1,gL:1,le:15}),dist=.27*H;m.x=hnd()[0]+dist;m.tgR=m.tgL=hnd;
- const wl=S.loop('wheels');let lw=wx,lv=0;S.fx.add(dt=>{if(!dt)return;lv=mix(lv,abs(wx-lw)/dt/H/4,.25);lw=wx;wl.set(lv<.02?0:lv)});let mode='push';m.hold=()=>{const o=wx;if(mode=='push')wx=m.x-dist-(hnd()[0]-wx);else if(mode=='pull')wx=m.x-.2*H-(hnd()[0]-wx);roll+=(wx-o)/r/deg;place()};
+ let mode='push';m.hold=()=>{const o=wx;if(mode=='push')wx=m.x-dist-(hnd()[0]-wx);else if(mode=='pull')wx=m.x-.2*H-(hnd()[0]-wx);roll+=(wx-o)/r/deg;place()};
  const goal=wx1+(hnd()[0]-wx)+dist;await m.walk(goal,{arms:grip,v:cl((m.x-goal)/3.6/H,1.6,4)});
  mode='';const hx1=wx1+.12*H;await Promise.all([S.anim(.75,u=>{tl=15*(1-sm(u))-(u>.8?sin((u-.8)*5*PI)*1.5:0);place()}),m.walk(hx1+dist,{v:.8,arms:grip})]);
  S.snd('thud');m.set(t=>({...stand(t),...grip(),le:8}),.2);await S.wait(.3);on=false;mode='push';await m.walk(hx1+dist+.72*H,{v:1.5,back:true,arms:grip});
