@@ -834,7 +834,8 @@ class Man{
   this.br=el('ellipse',{fill:'#8c6a3a'},this.hg);const r=HR*h*1.06;
   this.cap=el('path',{d:`M${-r} ${-r*.12}A${r} ${r} 0 0 1 ${r} ${-r*.12}Q0 ${-r*.42} ${-r} ${-r*.12}Z`,fill:'#b08a57',stroke:'#b08a57','stroke-width':h*.012},this.hg);
   /* wersja biała: białe ciało z cienką granatową obwódką */
-  if(bia){const w=this.wh={};for(const k of['lR','lL','aR','aL','to'])w[k]=el('path',{stroke:'#fff','stroke-width':{l:.056,a:.046,t:.086}[k[0]]*h,fill:k=='to'?'#fff':'none'});const c=this.hg.querySelector('circle');c.setAttribute('fill','#fff');c.setAttribute('stroke',col(0));c.setAttribute('stroke-width',h*.02);c.setAttribute('r',HR*h*.95)}
+  if(bia){const w=this.wh={};for(const k of['lR','lL','aR','aL','to'])w[k]=el('path',{stroke:'#fff','stroke-width':{l:.056,a:.046,t:.086}[k[0]]*h,fill:k=='to'?'#fff':'none'});const c=this.hg.querySelector('circle');c.setAttribute('fill','#fff');c.setAttribute('stroke',col(0));c.setAttribute('stroke-width',h*.02);c.setAttribute('r',HR*h*.95);
+   const b=this.P.be=el('g');b.p=el('path',{stroke:col(0),'stroke-width':h*.04,'stroke-linecap':'butt'},b);b.k=el('path',{stroke:'#e8cf9e','stroke-width':h*.03,'stroke-linecap':'butt'},b)}
   /* ogrodniczki w kolorze czapki: nogawki, pas, karczek z kieszonką i szelki */
   if(ogr){const o=this.og={},p=(w,c='#b08a57',f='none')=>el('path',{stroke:c,'stroke-width':w*h,fill:f});o.lR=p(.064);o.lL=p(.064);const t=o.to=el('g');[o.wa,o.st,o.bi,o.kp]=[p(.1),p(.024),p(.022,'#b08a57','#b08a57'),p(.012,'#7c5c30')];t.append(o.wa,o.st,o.bi,o.kp)}
   S.men.add(this);this.draw()}
@@ -884,9 +885,14 @@ class Man{
   const hp=pr(head),np=pr(neck);this.nk.setAttribute('d',`M${n(np[0])} ${n(np[1])}L${n(hp[0])} ${n(hp[1])}`);this.nk.setAttribute('stroke',this.wh?'#fff':col(0));this.nk.setAttribute('stroke-width',n(.058*H));
   const hr=(c.le*.4+c.hd)*Fx+c.ht;this.hg.setAttribute('transform',`translate(${n(hp[0])} ${n(hp[1])}) rotate(${n(hr)})`);
   const r=HR*H*1.06,y=ph+c.hw*rad,bx=cos(y),bz=sin(y);this.br.setAttribute('cx',n(bx*r*.85));this.br.setAttribute('cy',n(-r*.13+bz*r*.1));this.br.setAttribute('rx',n(r*(.62+.3*abs(bz))));this.br.setAttribute('ry',n(r*(.13+.1*abs(bz))));
-  ord.sort((a,b)=>a[0]-b[0]);const seq=[...ord.filter(o=>o[0]<=.006).map(o=>o[1]),'to','hd',...ord.filter(o=>o[0]>.006).map(o=>o[1])],key=seq.join();
+  ord.sort((a,b)=>a[0]-b[0]);let seq=[...ord.filter(o=>o[0]<=.006).map(o=>o[1]),'to','hd',...ord.filter(o=>o[0]>.006).map(o=>o[1])];
+  /* pasek w talii: odcina tułów od nóg, leży na nogach, a pod przednimi rękami */
+  if(P.be){const i=seq.indexOf('hd'),f=seq.slice(i+1);seq=[...seq.slice(0,i+1),...f.filter(k=>k[0]=='l'),'be',...f.filter(k=>k[0]!='l')];
+   const m=T[2].map((v,i)=>mix((v+T[3][i])/2,(T[0][i]+T[1][i])/2,.2)),a=[np[0]-m[0],np[1]-m[1]],l=Math.hypot(a[0],a[1])||1,q=(.063+.026*abs(Fz))*H,u=[-a[1]/l,a[0]/l],L=(e,x=0)=>`M${n(m[0]-u[0]*e+x)} ${n(m[1]-u[1]*e)}L${n(m[0]+u[0]*e+x)} ${n(m[1]+u[1]*e)}`;
+   P.be.p.setAttribute('d',L(q));P.be.k.setAttribute('d',Fz>.3?L(.017*H,Fx*.03*H):'')}
+  const key=seq.join();
   const wh=this.wh;if(wh){const far=k=>abs(Fx)>.35&&(k[1]=='R'?Fx:-Fx)<0;
-   for(const k of['lR','lL','aR','aL','to']){wh[k].setAttribute('d',P[k].getAttribute('d'));P[k].setAttribute('stroke',col(0));if(k!='to'){P[k].setAttribute('stroke-width',n((k[0]=='l'?.09:.08)*H));wh[k].setAttribute('stroke',far(k)?'#dcdde6':'#fff')}}P.to.setAttribute('stroke-width',n(.12*H))}
+   for(const k of['lR','lL','aR','aL','to']){wh[k].setAttribute('d',P[k].getAttribute('d'));P[k].setAttribute('stroke',col(0));if(k!='to'){P[k].setAttribute('stroke-width',n((k[0]=='l'?.09:.08)*H));wh[k].setAttribute('stroke',k[0]=='l'?col(0):far(k)?'#dcdde6':'#fff')/* buty granatowe */}}P.to.setAttribute('stroke-width',n(.12*H))}
   const og=this.og;if(og){const L=p=>'M'+p.map(q=>n(q[0])+' '+n(q[1])).join('L'),B=(k,f,r)=>pr([mix(hip[0],neck[0],k)+f,mix(hip[1],neck[1],k)+r,mix(hip[2],neck[2],k)]),K=(i,v)=>og[i].setAttribute('d',v);
    for(const k of['lR','lL']){const q=Q[k];K(k,L([q[0],q[1],q[2].map((v,i)=>mix(v,q[1][i],.12))]));og[k].setAttribute('stroke',k==ord.filter(o=>o[1][0]=='l').sort((a,b)=>a[0]-b[0])[0][1]&&abs(Fx)>.35?'#8f6f45':'#b08a57')}
    K('wa',L([B(-.02,0,.012),B(.3,0,.012),B(.3,0,-.012),B(-.02,0,-.012)])+'Z');
