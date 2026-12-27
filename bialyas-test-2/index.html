@@ -947,7 +947,7 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});m.set(t=>({...stand(t),hd:9*max(0,sin(t*9))}),.35);await S.wait(.5);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
  await m.to(stand,.3,.25);await Promise.all([S.fade([m],.5),pd])}finally{h.style.transform='';S.end()}},document.getElementById('jak'))}
 
-/* O NAS – pierwszy wychyla się zza prawej krawędzi, rozgląda się, puka w szybę; obaj wychodzą na środek, ukłon na boki, pomachanie, znikają */
+/* O NAS – pierwszy wychyla się zza prawej krawędzi, rozgląda się, puka w szybę; obaj wychodzą na środek, ukłon na boki, pomachanie, litery A i S na plecach, znikają */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const E=S.out()-40,gap=.9*H,c=min(max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
  const a=S.man({x:E+.62*H,y:g.fl,h:H,phi:125});let hx=E+3;a.tgR=()=>[hx,g.fl-.6*H];
@@ -972,8 +972,15 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const bow2=K=>()=>{const O=K=='L'?'R':'L';return {le:52,hd:24,hx:-.08,hy:.482,rx:.05,lx:-.05,['a'+K]:34,['e'+K]:88,['b'+K]:4,['c'+K]:-30,['a'+O]:-34,['e'+O]:12,['b'+O]:22}};
  a.turn(152);b.turn(28);await S.wait(.2);a.set(bow2('R'),.5);await b.to(bow2('L'),.5,.7);a.set(stand,.45);await b.to(stand,.45);
  a.turn(100);b.turn(80);await S.wait(.35);
- /* jedno pomachanie na zewnątrz i znikają */
- a.set(P.waveR,.3);await b.to(P.waveL,.3,1.05);a.set(stand,.35);await b.to(stand,.35,.3);await S.fade([a,b],.55)}finally{S.end()}});
+ /* jedno pomachanie na zewnątrz */
+ a.set(P.waveR,.3);await b.to(P.waveL,.3,1.05);a.set(stand,.35);await b.to(stand,.35,.15);
+ /* na koniec odwracają się: na plecach białe litery A i S */
+ const lt=[[a,'A'],[b,'S']].map(([m,l])=>{const x=S.el('text',{fill:'#fff','font-family':'Jost,sans-serif','font-weight':600,'font-size':.245*H,'text-anchor':'middle'});x.textContent=l;m.hold=()=>{const k=-sin(m.phi*PI/180);x.style.display=k>.4?'':'none';const n=m.aQ.aR[0],o=m.aQ.aL[0];x.setAttribute('transform',`translate(${(n[0]+o[0])/2} ${(n[1]+o[1])/2+.182*H}) scale(${max(.01,k)} 1)`)};return x});
+ const back=t=>({...stand(t),bR:17,bL:17,eR:6,eL:6,le:0,rl:.075,ll:.075});a.set(back,.4);b.set(back,.4);a.turn(270);b.turn(-90);await S.wait(.4);await S.wait(.55);
+ /* ręce do góry, zgięte w łokciach, kciukami za siebie na plecy: „tu, zobaczcie!” */
+ const here=d=>t=>{const q=.5+.5*sin(t*9+d),b1=mix(138,112,q),b2=mix(4,-36,q);return {...back(t),aR:-12,aL:-12,eR:0,eL:0,bR:b1,bL:b1,cR:b2-b1,cL:b2-b1,ht:7*sin(t*4.5+d)}};
+ const hup=t=>({...back(t),aR:-6,aL:-6,eR:0,eL:0,bR:150,bL:150,cR:8,cL:8,sh:.012,hd:-4});a.set(hup,.35);b.set(hup,.35);await S.wait(.45);
+ a.set(here(-1.5),.28);b.set(here(-1.5),.28);await S.wait(2.6);a.set(back,.3);b.set(back,.3);await S.wait(.6);await S.fade([a,b,...lt],.55)}finally{S.end()}});
 
 /* REALIZACJE – fotograf: dwa zdjęcia w lewo, dwa w prawo */
 atHead('galeria',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
