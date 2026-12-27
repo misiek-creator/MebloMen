@@ -1064,22 +1064,35 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  b.set(t=>({...stand(t),...hipR,hw:50,rl:.085,ll:.085}),.25);await a.to(squat,.45,.05);a.turn(0);await a.to(stand,.35);b.turn(0);
  const q=b.walk(S.out(),{acc:.5,v:V});await S.wait(.15);await Promise.all([q,a.walk(S.out(),{acc:.5,v:V})])}finally{removeEventListener('scroll',vis);S.end()}},innerWidth>1000?600:1600)}
 
-/* FORMULARZ – we dwóch niosą drabinę, opierają o przycisk, wchodzą i pokazują, żeby go nacisnąć */
+/* FORMULARZ – jeden z drabiną wchodzi na „Wyślij” i dwa razy pokazuje w dół; w tym samym czasie drugi pisze w polu „Imię” szlaczek */
 {const bt=document.getElementById('sb');if(bt){const f=bt.parentElement;f.style.position='relative';scene(f,bt.offsetTop+bt.offsetHeight*.7,null,async()=>{
  const S=new Stage(f),H=44,bx=bt.offsetLeft,by=bt.offsetTop,bw=bt.offsetWidth,bh=bt.offsetHeight,fl=by+bh,R=bx+bw,L=bh*1.32,ft=[R+.5*bh,fl],tp=[R-1,0];tp[1]=fl-Math.sqrt(L*L-(ft[0]-tp[0])**2);
- try{const a=S.man({x:0,y:fl,h:H}),b=S.man({x:0,y:fl,h:H}),sp=L*.36,ld=S.el('g',{fill:'none',stroke:GOLD,'stroke-linecap':'round'});const lp=S.el('path',{'stroke-width':2.4},ld),lr=S.el('path',{'stroke-width':2},ld);
+ /* PISARZ: stoi w polu „Imię”, idzie tyłem w prawo i zostawia za ołówkiem szlaczek; znika, gdy ktoś zacznie wypełniać */
+ const nm=f.querySelector('[name=imie]');let stop=()=>{},bye=async()=>{};const writer=async()=>{if(!nm||nm.value||f.contains(document.activeElement))return;
+  const x0=nm.offsetLeft,ih=nm.offsetHeight,yf=nm.offsetTop+ih-1.5,W=min(132,nm.offsetWidth*.42),xs=x0+20,yb=yf-ih*.36,N=260,pts=[];
+  for(let i=0;i<=N;i++){const u=i/N,p=u*2*PI*7.5,e=u<.13?1.75:u>.9?1-(u-.9)*7:.8+.32*sin(u*23);pts.push([xs+W*u-5.4*sin(p)*(u>.9?.5:1),yb-3-5.6*e*sin(p-1.1)-(u>.93?(u-.93)*40:0)])}
+  const sq=S.el('path',{fill:'none',stroke:NAVY,'stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round'}),n=S.man({x:S.out(),y:yf,h:H}),pn=S.el('g',{'stroke-linecap':'round'}),p1=S.el('path',{stroke:GOLD,'stroke-width':2.4},pn),p2=S.el('path',{stroke:NAVY,'stroke-width':1.6},pn);
+  let k=0,wr=0;const off=.36*H,uu=()=>cl((n.x-xs-off)/W),tip=()=>pts[Math.round(k*N)],hd=()=>{const t=tip();return [t[0]+.16*H,t[1]-.2*H]};n.tgL=hd;
+  n.hold=()=>{if(wr==1){k=max(k,uu());sq.setAttribute('d','M'+pts.slice(0,Math.round(k*N)+1).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'))}
+   const h=n.hL,g=n.cur.gL,t=tip();let dx=-.16*H*g-.1*H*(1-g),dy=.2*H*g-.2*H*(1-g);if(wr==1){dx=t[0]-h[0];dy=t[1]-h[1]}const q=(a)=>`${h[0]+dx*a} ${h[1]+dy*a}`;p1.setAttribute('d',`M${q(-.55)}L${q(.82)}`);p2.setAttribute('d',`M${q(.86)}L${q(1)}`)};
+  let gone=false;stop=()=>{if(gone)return;gone=true;[sq,pn,n.g].forEach(e=>e.style.display='none')};
+  await n.walk(xs+off,{v:cl((n.x-xs-off)/3.4/H,1.6,4.2),arms:()=>({aL:30,eL:50})});
+  await n.to(t=>({...stand(t),gL:1,le:11,hd:12,hx:-.02}),.4,.15);wr=1;
+  await n.walk(xs+off+W,{v:cl(W/3/H,.8,1.3),back:true,arms:()=>({gL:1,le:11,hd:12})});wr=2;
+  n.set(t=>({...stand(t),aL:16,eL:70,bL:12,hd:10,ht:6*sin(t*3)}),.35);await S.wait(.9);n.set(t=>({...stand(t),aL:16,eL:70,bL:12,hd:12*max(0,sin(t*8))}),.2);await S.wait(.8);await S.fade([n,pn],.5);bye=()=>S.fade([sq],.6)};
+ const fo=()=>stop();f.addEventListener('focusin',fo);f.addEventListener('input',fo);
+ try{const wt=writer();const a=S.man({x:0,y:fl,h:H}),sp=L*.36,ld=S.el('g',{fill:'none',stroke:GOLD,'stroke-linecap':'round'});const lp=S.el('path',{'stroke-width':2.4},ld),lr=S.el('path',{'stroke-width':2},ld);
  let A=[0,0],B=[0,0],wide=3.2;const at=k=>[mix(A[0],B[0],k),mix(A[1],B[1],k)];
  const draw=()=>{const d=Math.hypot(B[0]-A[0],B[1]-A[1])||1,nx=-(B[1]-A[1])/d*wide,ny=(B[0]-A[0])/d*wide;lp.setAttribute('d',`M${A[0]+nx} ${A[1]+ny}L${B[0]+nx} ${B[1]+ny}M${A[0]-nx} ${A[1]-ny}L${B[0]-nx} ${B[1]-ny}`);let s='';for(let i=1;i<8;i++){const p=at(i/8);s+=`M${p[0]+nx} ${p[1]+ny}L${p[0]-nx} ${p[1]-ny}`}lr.setAttribute('d',s)};
- const xa=ft[0]+.62*H,hy=()=>fl-.5*H;a.x=S.out();b.x=a.x+2*sp;
- a.tgL=()=>[a.x,hy()+1];b.tgL=()=>[b.x,hy()+1];let carry=true;b.hold=()=>{if(carry){const c=(a.x+b.x)/2,q=(a.hL[1]-b.hL[1])*.5;A=[c-L/2,hy()+q];B=[c+L/2,hy()-q];draw()}};
- const cr=()=>({gL:1}),v=cl((a.x-xa)/3.4/H,1.6,3.6);await Promise.all([a.walk(xa,{v,arms:cr}),b.walk(xa+2*sp,{v,arms:cr})]);
- await Promise.all([a.to(t=>({...stand(t),gL:1}),.2,.15),b.to(t=>({...stand(t),gL:1}),.2,.15)]);carry=false;
+ /* sam niesie drabinę w ręce, lekko się kołysze */
+ const xa=ft[0]+.62*H+sp,hy=()=>fl-.5*H;a.x=S.out()+L/2;a.tgL=()=>[a.x,hy()+1];let carry=true;a.hold=()=>{if(carry){const h=a.hL,q=1.6*sin(a.ph*2*PI);A=[h[0]-L/2,h[1]+q];B=[h[0]+L/2,h[1]-q];draw()}};
+ await a.walk(xa,{v:cl((a.x-xa)/3.4/H,1.6,4.2),arms:()=>({gL:1})});await a.to(t=>({...stand(t),gL:1}),.2,.15);carry=false;
  /* stawianie: przód do góry, tył do ziemi */
- const A0=A,B0=B;a.tgL=a.tgR=()=>at(.62);b.tgL=b.tgR=()=>at(.93);a.set(t=>({...stand(t),gL:1,gR:1,le:14,rx:.12,lx:-.12,hy:.47}),.3);b.set(()=>({hy:.36,le:34,gL:1,gR:1,rx:.12,lx:-.14}),.35);
- b.walk(ft[0]+1.15*H,{v:1.3,arms:()=>({gL:1,gR:1,le:26})});a.walk(ft[0]+.33*H,{v:1.1,arms:()=>({gL:1,gR:1,le:12})}).then(()=>a.set(t=>({...stand(t),gL:1,gR:1,le:12,rx:.1,lx:-.12,hy:.48}),.12));
+ const A0=A,B0=B;a.tgL=a.tgR=()=>at(.62);a.set(t=>({...stand(t),gL:1,gR:1,le:14,rx:.12,lx:-.12,hy:.47}),.3);
+ a.walk(ft[0]+.33*H,{v:1.1,arms:()=>({gL:1,gR:1,le:12})}).then(()=>a.set(t=>({...stand(t),gL:1,gR:1,le:12,rx:.1,lx:-.12,hy:.48}),.12));
  const an0=Math.atan2(A0[1]-B0[1],A0[0]-B0[0]),an1=Math.atan2(tp[1]-fl,tp[0]-ft[0]),n1=an1<0?an1+2*PI:an1,n0=an0<=0?an0+2*PI:an0;
  await S.anim(1.25,u=>{const e=sm(u),k=sm(u*1.5);B=[mix(B0[0],ft[0],k),mix(B0[1],fl,k)];let an=mix(n0,n1,e);if(u>.86)an-=.03*sin((u-.86)/.14*PI);A=[B[0]+L*cos(an),B[1]+L*sin(an)];draw()});
- b.set(stand,.3);a.set(t=>({...stand(t),gL:1,gR:1,le:10,hx:.02*sin(t*14)}),.2);await S.wait(.45);
+ a.set(t=>({...stand(t),gL:1,gR:1,le:10,hx:.02*sin(t*14)}),.2);await S.wait(.45);
  /* wchodzenie po szczeblach */
  const N=6,lx=yy=>mix(ft[0],tp[0],cl((fl-yy)/(fl-tp[1])));
  const climb=async(m,xe,hold)=>{await m.walk(ft[0]+.24*H,{v:1.2});m.turn(180);const x0=m.x;let u=0;const fh=(q)=>{const k=Math.floor(q/2),r=q/2-k;return cl(2*k+2*sm((r-.45)/.55),0,N)};
@@ -1089,17 +1102,11 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   await S.anim(1.9,q=>{u=q*N;m.y=fl-q*bh;m.x=mix(x0,lx(m.y)+.17*H,cl(q*5))});
   /* wejście na przycisk: noga przez krawędź */
   const x1=m.x;m.set(()=>({hy:.34,le:32,hd:-14,rx:.24,ry:.09,lx:-.04,aR:50,aL:55,eR:20,eL:20}),.25);await S.wait(.15);await S.anim(.45,q=>{m.x=mix(x1,R-.16*H,sm(q));m.y=by-sin(q*PI)*3});m.y=by;await m.to(stand,.22);await m.walk(xe,{v:1.5})};
- const xa1=bx+(innerWidth<700?max(9,bw*.13):36),xb1=R-max(9,bw*.13);
- const pa=climb(a,xa1);b.tgL=b.tgR=()=>at(.7);await S.wait(1.1);await b.walk(ft[0]+.36*H,{v:1.1});b.set(t=>({...stand(t),gL:1,gR:1,le:12,rx:.1,lx:-.12,hy:.48,hd:-16}),.3);
- await pa;a.turn(70);a.set(t=>({...stand(t),hd:10,bL:70,cL:40+30*sin(t*8),eL:0,aL:0}),.3);await climb(b,xb1);
- /* pokazują: tu, naciśnij! */
- a.turn(80);b.turn(100);await S.wait(.25);
- const pt=(s,o)=>t=>{const q=.5+.5*sin(t*9+o),z={...stand(t),hy:.455-.02*q,le:14,hd:16,ls:5*s,rl:.085,ll:.085},K=s>0?'L':'R',K2=s>0?'R':'L';z['a'+K]=22;z['b'+K]=mix(20,38,q);z['c'+K]=mix(26,-4,q);z['e'+K]=mix(26,4,q);z['b'+K2]=38;z['c'+K2]=-72;z['a'+K2]=0;z['e'+K2]=0;return z};
- a.set(pt(1,0),.35);b.set(pt(-1,PI),.35);await S.wait(2);
- /* razem skaczą – przycisk się ugina */
- const T=.62,hp=hop(.26,T,{bR:120,bL:120,cR:30,cL:30,aR:0,aL:0,eR:0,eL:0});a.set(hp,.15);b.set(hp,.15);bt.style.transition='transform .07s';
- for(let i=0;i<3;i++){await S.wait(T*.82);bt.style.transform='translateY(2.5px) scaleY(.95)';await S.wait(T*.18);bt.style.transform=''}
- a.set(pt(1,0),.3);b.set(pt(-1,PI),.3);await S.wait(1.5);await S.fade([a,b,ld],.55)}finally{bt.style.transform='';bt.style.transition='';S.end()}})}}
+ await climb(a,bx+bw*.5);
+ /* dwa razy, stanowczo, w dół: tu, naciśnij! */
+ a.turn(82);await S.wait(.3);const J=.95,jab=t=>{const u=(t%J)/J,q=u<.28?1-sm(u/.28):u<.46?sm((u-.28)/.18):1;return {...stand(t),hy:mix(.49,.45,q),le:mix(3,16,q),hd:mix(2,18,q),ls:4,rl:.085,ll:.085,aL:mix(8,14,q),bL:mix(78,40,q),cL:mix(84,-16,q),eL:0,aR:0,bR:42,cR:-78,eR:0}};
+ a.set(jab,.25);await S.wait(J*2-.03);a.set(t=>({...jab(J*.9),hy:.45}),.1);await S.wait(.5);await a.to(stand,.35,.25);
+ await wt;await Promise.all([S.fade([a,ld],.55),bye()])}finally{f.removeEventListener('focusin',fo);f.removeEventListener('input',fo);S.end()}})}}
 }
 </script>
 </body>
