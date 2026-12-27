@@ -1,10 +1,10 @@
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
 const {Stage,stand,mix,cl,sm}=LUD,{sin,cos,abs,min,max,PI}=Math,GOLD='#b08a57',NAVY='#00154e';
 const size=()=>innerWidth<700?52:64;
-/* scena rusza, gdy sekcja jest odsłonięta w co najmniej 2/3 (wyższa niż ekran: gdy zajmuje 2/3 ekranu) i widać jej nagłówek; od nowa po każdym powrocie */
+/* scena rusza, gdy sekcja wjedzie na 2/3 wysokości ekranu (jej góra minie górną 1/3; na końcu strony: gdy wyżej już nie wjedzie) i widać jej nagłówek; od nowa po każdym powrocie */
 const scene=(box,top,prep,run,sec)=>{box.style.position='relative';const mk=document.createElement('i');mk.style.cssText='position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:'+top+'px';mk.setAttribute('aria-hidden','true');box.append(mk);
  let busy=false,vis=false,armed=true;prep&&prep();
- const shown=()=>{if(!sec)return true;const r=sec.getBoundingClientRect(),v=innerHeight;return min(r.bottom,v)-max(r.top,0)>=min(r.height,v)*2/3-1};
+ const shown=()=>{if(!sec)return true;const r=sec.getBoundingClientRect(),v=innerHeight;return r.top<=max(v/3,r.top+scrollY-(document.documentElement.scrollHeight-v))+2};
  const check=async()=>{if(!vis||!armed||busy||!shown())return;busy=true;armed=false;try{await run()}catch(e){console.error(e)}busy=false;armed=!vis;if(!vis&&prep)prep()};
  new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(!vis){armed=true;if(!busy&&prep)prep()}else check()},{rootMargin:'-9% 0px -14% 0px'}).observe(mk);
  if(sec){let q=0;const f=()=>{if(!q&&vis&&armed)q=requestAnimationFrame(()=>{q=0;check()})};addEventListener('scroll',f,{passive:true});addEventListener('resize',f)}};
