@@ -74,7 +74,7 @@ class Man{
   const r=HR*H*1.06,y=ph+c.hw*rad,bx=cos(y),bz=sin(y);this.br.setAttribute('cx',n(bx*r*.85));this.br.setAttribute('cy',n(-r*.13+bz*r*.1));this.br.setAttribute('rx',n(r*(.62+.3*abs(bz))));this.br.setAttribute('ry',n(r*(.13+.1*abs(bz))));
   ord.sort((a,b)=>a[0]-b[0]);const seq=[...ord.filter(o=>o[0]<=.006).map(o=>o[1]),'to','hd',...ord.filter(o=>o[0]>.006).map(o=>o[1])],key=seq.join();
   if(key!==this.key){this.key=key;seq.forEach(k=>this.g.append(P[k]))}
-  this.hR=Q.aR[2];this.hL=Q.aL[2];this.hp=hp;this.fR=Q.lR[2];this.fL=Q.lL[2];this.g.style.opacity=this.op;this.hold&&this.hold(this)}
+  this.hR=Q.aR[2];this.hL=Q.aL[2];this.aQ=Q;this.hp=hp;this.fR=Q.lR[2];this.fL=Q.lL[2];this.g.style.opacity=this.op;this.hold&&this.hold(this)}
 }
 class Stage{
  constructor(box,cls=''){this.box=box;this.men=new Set;this.w8=[];this.t=0;this.fx=new Set;this.svg=el('svg',{class:'lud '+cls,width:1,height:1,'aria-hidden':'true'});box.append(this.svg);this.on=true;
