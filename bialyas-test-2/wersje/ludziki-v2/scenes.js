@@ -149,13 +149,13 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const of=bar.querySelector('.bn a'),lw=wide()&&!!of&&of.offsetWidth>0; /* szeroki ekran: wchodzi z lewej, siada przed „Oferta”, drugi też przychodzi z lewej i zabiera go w lewo */
  const tgt=()=>{if(lw)return of.getBoundingClientRect().left-.42*50;const l=bar.querySelector('.bl'),r=[bar.querySelector('.bn'),bar.querySelector('.mb')].find(e=>e&&e.offsetWidth);return ((l?l.getBoundingClientRect().right:0)+(r?r.getBoundingClientRect().left:innerWidth))/2};
  const S=new Stage(bar,'barlud'),H=50,y=()=>bar.offsetHeight-.5,vis=()=>S.svg.classList.toggle('hid',scrollY>80);vis();addEventListener('scroll',vis,{passive:true});
- try{const a=S.man({x:lw?-30:innerWidth+30,y:y(),h:H,phi:lw?0:180});const D=(lw?tgt()+30:innerWidth+30-tgt())/H,V=cl(D/3.4,1.7,7.5),DL=(tgt()+30)/H,V2=lw?cl(DL/3,1.7,7.5):V,tr=(lw?DL:D)/V2+.6,M=o=>lw?MIR(o):o,look=lw?95:-95;await a.walk(tgt(),{v:V});a.turn(lw?68:112);await a.to(t=>({...stand(t),hd:18}),.35,.25);
+ try{const a=S.man({x:lw?-30:innerWidth+30,y:y(),h:H,phi:lw?0:180,bia:true});const D=(lw?tgt()+30:innerWidth+30-tgt())/H,V=cl(D/3.4,1.7,7.5),DL=(tgt()+30)/H,V2=lw?cl(DL/3,1.7,7.5):V,tr=(lw?DL:D)/V2+.6,M=o=>lw?MIR(o):o,look=lw?95:-95;await a.walk(tgt(),{v:V});a.turn(lw?68:112);await a.to(t=>({...stand(t),hd:18}),.35,.25);
  const squat=()=>({hy:.2,le:30,hd:-6,rx:.05,lx:.02,rl:.09,ll:.09,aR:22,aL:22,bR:20,bL:20,eR:4,eL:4});
  const sit=t=>({hy:.045,le:1+1.2*sin(t*1.3),hx:-.02,rx:.15+.075*sin(t*3.1),lx:.15-.075*sin(t*3.1),ry:-.375+.02*abs(sin(t*3.1)),ly:-.375+.02*abs(cos(t*3.1)),rl:.095,ll:.095,rp:-12,lp:-12,aR:-4,aL:-4,bR:24,bL:24,eR:3,eL:3,cR:-6,cL:-6,
   hw:58*sin(t*.95),ht:15*sin(t*.95+.25),hd:7+5*sin(t*.6)});
  await a.to(squat,.45,.05); /* siedzi do chwili, aż przyjdzie drugi (podczas trzeciego banera) */
  const left=()=>window.__banEnd?window.__banEnd():0;await a.to(sit,.55,window.__banEnd?1:9.5);while(left()>2*tr+5)await S.wait(.1);
- const b=S.man({x:lw?-30:innerWidth+30,y:y(),h:H,phi:lw?0:180}),bx=a.x+.95*H;await b.walk(lw?a.x-.9*H:min(bx,innerWidth-.3*H),{v:V2});
+ const b=S.man({x:lw?-30:innerWidth+30,y:y(),h:H,phi:lw?0:180,bia:true}),bx=a.x+.95*H;await b.walk(lw?a.x-.9*H:min(bx,innerWidth-.3*H),{v:V2});
  a.set(t=>({...sit(t),hw:look,ht:4,hd:0}),.35);
  /* stanowczo: ręka pod bok, druga wyprostowana w prawo – „tędy, idziemy” */
  const hipR={aR:-8,bR:48,cR:-104,eR:6},jab=t=>{const q=cl((t%.85)/.16)*(1-cl(((t%.85)-.5)/.35));return M({...stand(t),...hipR,aL:4,eL:0,bL:mix(58,92,sm(q)),cL:mix(58,0,sm(q)),ls:mix(-1,4,sm(q)),hw:mix(62,-62,sm((t%1.7-.75)*5)),ht:mix(-5,3,sm(q)),rl:.085,ll:.085,hy:.49})};
