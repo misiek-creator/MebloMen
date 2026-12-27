@@ -5,15 +5,7 @@ const noise=C=>{if(!nb||nb.sampleRate!==C.sampleRate){nb=C.createBuffer(1,C.samp
 const env=(C,o,t,d,g,a=.004)=>{const e=C.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.exponentialRampToValueAtTime(g*.001,t+d);e.connect(o);return e};
 const tone=(C,o,t,type,f0,f1,d,g,a)=>{const s=C.createOscillator();s.type=type;s.frequency.setValueAtTime(f0,t);s.frequency.exponentialRampToValueAtTime(f1,t+d);s.connect(env(C,o,t,d,g,a));s.start(t);s.stop(t+d+.02);return d};
 const ns=(C,o,t,d,g,type,f0,f1,q=1,a)=>{const s=noise(C),b=C.createBiquadFilter();b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+d);s.connect(b);b.connect(env(C,o,t,d,g,a));s.start(t,R()*1.5);s.stop(t+d+.02);return d};
-/* głos jak w kreskówce: brzęczenie przez trzy formanty; sylaba [samogłoska od, do, ton od, ton do, czas, przerwa] */
-const V={a:[760,1250],o:[430,820],e:[500,1750],i:[300,2150],u:[310,680],y:[380,1450],m:[250,900]};
-const voice=(C,o,t,p,g=.5,list=[])=>{let T=t;for(const [v0,v1,f0,f1,d,w=.03] of list){const s=C.createOscillator(),l=C.createOscillator(),lg=C.createGain(),e=C.createGain();s.type='sawtooth';s.frequency.setValueAtTime(f0*p,T);s.frequency.exponentialRampToValueAtTime(f1*p,T+d);l.frequency.value=5.5+R();lg.gain.value=3.5*p;l.connect(lg);lg.connect(s.frequency);
- const m=v0=='m'&&v1=='m',gg=g*(m?.75:1);e.gain.setValueAtTime(0,T);e.gain.linearRampToValueAtTime(gg,T+min(.04,d*.3));e.gain.setValueAtTime(gg*.85,T+d*.65);e.gain.linearRampToValueAtTime(0,T+d);e.connect(o);
- const A=V[v0],B=V[v1];[[0,1,7],[1,m?.05:.55,9]].forEach(([i,k,q])=>{const b=C.createBiquadFilter(),x=C.createGain();b.type='bandpass';b.Q.value=q*.6;b.frequency.setValueAtTime(A[i],T);b.frequency.linearRampToValueAtTime(B[i],T+d);x.gain.value=k*2.2;s.connect(b);b.connect(x);x.connect(e)});
- if(!m){const b=C.createBiquadFilter(),x=C.createGain();b.type='bandpass';b.frequency.value=2700;b.Q.value=5;x.gain.value=.3;s.connect(b);b.connect(x);x.connect(e)}
- s.start(T);l.start(T);s.stop(T+d+.02);l.stop(T+d+.02);T+=d+w}return T-t};
 const rn=(a,b)=>a+(b-a)*R();
-/* p – wysokość głosu: pierwszy ludzik niżej, drugi wyżej */
 const F={
  step:(C,o,t,x={})=>{const r=x.run||0;tone(C,o,t,'sine',rn(125,150),62,.07,.16+.1*r);return ns(C,o,t,.055,.11+.07*r,'bandpass',rn(800,1100),420,.8)},
  wood:(C,o,t,x={})=>{const f=(x.f||1)*rn(.95,1.05);tone(C,o,t,'triangle',330*f,240*f,.09,.3);tone(C,o,t,'sine',820*f,700*f,.04,.12);return ns(C,o,t,.03,.12,'bandpass',1500*f,900,1.5)},
@@ -31,24 +23,13 @@ const F={
  whoosh:(C,o,t)=>ns(C,o,t,.26,.4,'bandpass',500,2200,1.3,.1),
  pop:(C,o,t)=>tone(C,o,t,'sine',420,980,.07,.3),
  zip:(C,o,t)=>{ns(C,o,t,.34,.4,'bandpass',1200,5200,2,.03);tone(C,o,t,'sawtooth',300,1500,.33,.05,.05);ns(C,o,t+.34,.04,.6,'bandpass',2600,1400,1);return .4},
- clap:(C,o,t,x={})=>{const d=x.d||1.7;for(let k=0;k<d;k+=.022+R()*.03){const s=sin(min(1,k/d)*PI);ns(C,o,t+k+R()*.02,.035,.05+.2*s*R(),'bandpass',rn(900,2100),rn(800,1200),1.4,.001)}return d},
- /* głosy bez słów */
- hum:(C,o,t,x={})=>{const S=[0,2,4,7,9,12];let k=2,l=[];for(let i=0;i<9;i++){k=max(0,min(5,k+[-1,1,1,-1,2,-2][R()*6|0]));const f=225*2**(S[k]/12),d=[.24,.24,.36,.5][R()*4|0];l.push(['m','m',f*.96,f,d,i%4==3?.16:.03])}return voice(C,o,t,x.p||1,.55,l)},
- mhm:(C,o,t,x={})=>voice(C,o,t,x.p||1,.6,[['m','m',150,135,.13,.05],['m','m',165,205,.2]]),
- hm:(C,o,t,x={})=>voice(C,o,t,x.p||1,.6,[['m','m',150,245,.32]]),
- oh:(C,o,t,x={})=>voice(C,o,t,x.p||1,.5,[['u','o',190,300,.12,.0],['o','o',300,210,.26]]),
- scold:(C,o,t,x={})=>voice(C,o,t,x.p||1,.6,[['e','a',250,290,.1,.03],['y','e',300,235,.11,.02],['a','o',270,170,.24]]),
- call:(C,o,t,x={})=>voice(C,o,t,x.p||1,.55,[['y','e',190,300,.17,.05],['a','o',300,230,.12,.02],['o','i',235,330,.24]]),
- grunt:(C,o,t,x={})=>{ns(C,o,t+.1,.2,.05,'bandpass',900,500,1,.04);return voice(C,o,t,x.p||1,.5,[['y','u',rn(125,140),rn(95,105),.3]])},
- hah:(C,o,t,x={})=>voice(C,o,t,x.p||1,.6,[['a','a',210,165,.22]]),
- yay:(C,o,t,x={})=>voice(C,o,t,x.p||1,.55,[['i','a',240,350,.16,0],['a','u',350,260,.26]]),
- talk:(C,o,t,x={})=>{const K='aoeiuy',l=[];let k=0;while(k<(x.d||2.8)){const d=rn(.08,.17),f=rn(140,215),w=R()<.18?.2:.02;l.push([K[R()*6|0],K[R()*6|0],f,f*rn(.8,1.25),d,w]);k+=d+w}return voice(C,o,t,x.p||1,.45,l)}};
+ clap:(C,o,t,x={})=>{const d=x.d||1.7;for(let k=0;k<d;k+=.022+R()*.03){const s=sin(min(1,k/d)*PI);ns(C,o,t+k+R()*.02,.035,.05+.2*s*R(),'bandpass',rn(900,2100),rn(800,1200),1.4,.001)}return d}};
 /* wyrównanie głośności */
-const G={step:1.5,creak:3,stretch:2.3,clap:3.2,whoosh:1.5,hum:.42,mhm:.75,hm:.65,oh:.6,scold:.62,call:.55,grunt:.62,hah:.6,yay:.5,talk:.55,tada:.8,ring:.8,beep:.8,shutter:1.2,zip:1.2,thud:.9};
+const G={step:1.5,creak:3,stretch:2.3,clap:3.2,whoosh:1.5,tada:.8,ring:.8,beep:.8,shutter:1.2,zip:1.2,thud:.9};
 /* dźwięki ciągłe: poziom 0–1 podawany w każdej klatce */
 const L={
- wheels:(C,o)=>{const s=noise(C),b=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),lg=C.createGain(),s2=C.createOscillator(),g2=C.createGain();lg.gain.value=0;b.type='bandpass';b.Q.value=.8;s.connect(b);b.connect(g);l.type='square';l.connect(lg);lg.connect(g.gain);g.connect(o);s2.type='sine';s2.connect(g2);g2.connect(o);const q=C.createOscillator(),qg=C.createGain();qg.gain.value=0;q.connect(qg);qg.connect(g2.gain);[s,l,s2,q].forEach(n=>n.start());g.gain.value=g2.gain.value=0;
-  return {set(v,t){b.frequency.setTargetAtTime(170+330*v,t,.05);g.gain.setTargetAtTime(v?.35+.4*v:0,t,.05);lg.gain.setTargetAtTime(v?.16:0,t,.05);l.frequency.setTargetAtTime(4+15*v,t,.05);s2.frequency.setTargetAtTime(1500+500*v,t,.05);q.frequency.setTargetAtTime(1.2+2.2*v,t,.05);qg.gain.setTargetAtTime(v?.018:0,t,.05)},n:[s,l,s2,q]}},
+ wheels:(C,o)=>{const s=noise(C),b=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),lg=C.createGain();lg.gain.value=0;b.type='bandpass';b.Q.value=.8;s.connect(b);b.connect(g);l.type='square';l.connect(lg);lg.connect(g.gain);g.connect(o);[s,l].forEach(n=>n.start());g.gain.value=0;
+  return {set(v,t){b.frequency.setTargetAtTime(170+330*v,t,.05);g.gain.setTargetAtTime(v?.35+.4*v:0,t,.05);lg.gain.setTargetAtTime(v?.16:0,t,.05);l.frequency.setTargetAtTime(4+15*v,t,.05)},n:[s,l]}},
  scrape:(C,o)=>{const s=noise(C),b=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),lg=C.createGain();lg.gain.value=0;b.type='bandpass';b.Q.value=1.1;s.connect(b);b.connect(g);l.connect(lg);lg.connect(g.gain);g.connect(o);g.gain.value=0;[s,l].forEach(n=>n.start());return {set(v,t){b.frequency.setTargetAtTime(240+420*v,t,.06);g.gain.setTargetAtTime(.42*min(1,v*1.6),t,.06);lg.gain.setTargetAtTime(.12*min(1,v*2),t,.06);l.frequency.setTargetAtTime(2+7*v,t,.06)},n:[s,l]}},
  ratchet:(C,o)=>{const s=noise(C),b=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),lg=C.createGain();lg.gain.value=0;b.type='bandpass';b.frequency.value=3000;b.Q.value=1.6;s.connect(b);b.connect(g);l.type='sawtooth';l.connect(lg);lg.connect(g.gain);g.connect(o);g.gain.value=0;[s,l].forEach(n=>n.start());return {set(v,t){g.gain.setTargetAtTime(.1*min(1,v*2),t,.03);lg.gain.setTargetAtTime(.12*min(1,v*2),t,.03);l.frequency.setTargetAtTime(12+26*v,t,.04)},n:[s,l]}}};
 let C=null,out=null,on=true;try{on=localStorage.getItem('bialyas-dzwiek')!=='0'}catch(e){}
