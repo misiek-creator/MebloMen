@@ -38,7 +38,7 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  const ty=h.offsetTop+(h.offsetHeight-19)/2,off=.43*H;let edge=g.xr+D;const m=S.man({x:edge+off,y:g.fl,h:H,phi:180});
  m.tgR=()=>[edge+1,ty-2];m.tgL=()=>[edge+1,ty+4];m.push=1;m.set(()=>({...m.gait(m.v/H)(),gR:1,gL:1}),.01);
  /* drugi ciągnie z przodu, idąc tyłem */
- const wl=g.w.getBoundingClientRect().left,le0=()=>edge-g.xr+g.x,pxx=()=>max(le0()-.47*H,-wl+.2*H),W2=S.man({x:pxx(),y:g.fl,h:H,phi:0,broda:true});W2.back=true;W2.tgR=()=>[le0()+4,ty-1];W2.tgL=()=>[le0()+4,ty+5];
+ const wl=g.w.getBoundingClientRect().left,le0=()=>edge-g.xr+g.x,pxx=()=>max(le0()-.47*H,-wl+.2*H),W2=S.man({x:pxx(),y:g.fl,h:H*.9,phi:0,broda:true});W2.back=true;W2.tgR=()=>[le0()+4,ty-1];W2.tgL=()=>[le0()+4,ty+5];
  W2.set(()=>{const o=W2.gait(W2.v/H)();return {...o,hy:o.hy-.03,le:-17+3*sin(W2.ph*4*PI),hd:12,hx:-.03,gR:1,gL:1}},.01);
  /* wpychany napis też nad górnym paskiem (pasek ma z-index 30) */h.style.position='relative';h.style.zIndex=40;const br=document.getElementById('bar');br.classList.add('pcha');await S.anim(innerWidth<700?4.2:5,u=>{const q=u+.017*sin(u*PI*8),p=1-Math.pow(1-cl(q),1.55),ne=g.xr+D*(1-p),dx=max(0,edge-ne);edge=ne;h.style.transform='translateX('+(edge-g.xr)+'px)';m.x=edge+off;m.v=mix(m.v,dx*60,.15);m.gait(m.v/H);m.ph+=dx/(m.C*H);const nx=pxx(),d2=max(0,W2.x-nx);W2.x=nx;W2.v=mix(W2.v,d2*60,.15);W2.gait(W2.v/H);W2.ph+=d2/(W2.C*H)});
  h.style.transform='';h.style.zIndex='';h.style.position='';br.classList.remove('pcha');m.push=0;m.v=0;W2.v=0;W2.back=false;
@@ -155,7 +155,7 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   hw:58*sin(t*.95),ht:15*sin(t*.95+.25),hd:7+5*sin(t*.6)});
  await a.to(squat,.45,.05); /* siedzi do chwili, aż przyjdzie drugi (podczas trzeciego banera) */
  const left=()=>window.__banEnd?window.__banEnd():0;await a.to(sit,.55,window.__banEnd?1:9.5);while(left()>2*tr+5)await S.wait(.1);
- const b=S.man({x:lw?-30:innerWidth+30,y:y(),h:H,phi:lw?0:180,broda:true}),bx=a.x+.95*H;await b.walk(lw?a.x-.9*H:min(bx,innerWidth-.3*H),{v:V2});
+ const b=S.man({x:lw?-30:innerWidth+30,y:y(),h:H*.9,phi:lw?0:180,broda:true}),bx=a.x+.95*H;await b.walk(lw?a.x-.9*H:min(bx,innerWidth-.3*H),{v:V2});
  a.set(t=>({...sit(t),hw:look,ht:4,hd:0}),.35);
  /* stanowczo: ręka pod bok, druga wyprostowana w prawo – „tędy, idziemy” */
  const hipR={aR:-8,bR:48,cR:-104,eR:6},jab=t=>{const q=cl((t%.85)/.16)*(1-cl(((t%.85)-.5)/.35));return M({...stand(t),...hipR,aL:4,eL:0,bL:mix(58,92,sm(q)),cL:mix(58,0,sm(q)),ls:mix(-1,4,sm(q)),hw:mix(62,-62,sm((t%1.7-.75)*5)),ht:mix(-5,3,sm(q)),rl:.085,ll:.085,hy:.49})};
@@ -172,7 +172,7 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   const x0=nm.offsetLeft,ih=nm.offsetHeight,yf=nm.offsetTop+ih-1.5,sc=ih/42*1.22,xs=x0+16,yb=yf-ih*.25,pts=[];
   /* pociągnięcia: laska P, brzuszek P, „aweł” jednym ciągiem, kreska przy ł; między nimi ołówek w powietrzu */
   const tmp=S.el('path',{fill:'none',stroke:'none'});['M8 -20C7 -13 5 -6 2 0','M1 -14.5C2 -22 12 -25.5 17.5 -21.5C22.5 -17.5 17 -8.6 6 -9.3','M29.4 -8.4C25.5 -11.6 19 -8 19 -3.6C19 1.2 25.6 1.2 29.6 -9.6C28.2 -4.6 28 0 31 0C34 0 35.7 -5 36.6 -9.6C35 -4 35 0 38.5 0C42 0 43.6 -5 44.4 -9.6C43 -4 43 0 46.5 0C50.6 0 52.6 -5 51.6 -9.6C52 -6.4 55 -4.2 58 -5C62.2 -6 64 -10 60.7 -10C56 -10 55.2 0 61 0C68 0 76.6 -12 76.6 -18.5C76.6 -23 72.6 -22.6 72 -16C71.3 -8 71.5 0 75.5 0C78 0 80 -2 82 -4.6','M69.6 -10.4L79.2 -15.4'].forEach((q,n)=>{tmp.setAttribute('d',q);const l=tmp.getTotalLength();if(n){const a=pts[pts.length-1],b=tmp.getPointAtLength(0),B=[xs+(b.x-b.y*.16)*sc,yb+b.y*sc];for(let i=1;i<14;i++){const u=i/14;pts.push([mix(a[0],B[0],u),mix(a[1],B[1],u)-5*sin(u*PI),1])}}for(let t=0;t<=l;t+=.5){const p=tmp.getPointAtLength(t);pts.push([xs+(p.x-p.y*.16)*sc,yb+p.y*sc,0,t==0])}});tmp.remove();const N=pts.length-1;
-  const sq=S.el('path',{fill:'none',stroke:NAVY,'stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round'}),n=S.man({x:S.out(),y:yf,h:H,broda:true}),pn=S.el('g',{'stroke-linecap':'round'}),p1=S.el('path',{stroke:GOLD,'stroke-width':2.4},pn),p2=S.el('path',{stroke:NAVY,'stroke-width':1.6},pn);
+  const sq=S.el('path',{fill:'none',stroke:NAVY,'stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round'}),n=S.man({x:S.out(),y:yf,h:H*.9,broda:true}),pn=S.el('g',{'stroke-linecap':'round'}),p1=S.el('path',{stroke:GOLD,'stroke-width':2.4},pn),p2=S.el('path',{stroke:NAVY,'stroke-width':1.6},pn);
   let k=0,wr=0;const off=.34*H,tip=()=>pts[Math.round(k*N)],hd=()=>{const t=tip();return [t[0]+.16*H,t[1]-.2*H]};n.tgL=hd;
   n.hold=()=>{if(wr==1)sq.setAttribute('d',pts.slice(0,Math.round(k*N)+1).filter(p=>!p[2]).map(p=>(p[3]?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''));
    const h=n.hL,g=n.cur.gL,t=tip();let dx=-.16*H*g-.1*H*(1-g),dy=.2*H*g-.2*H*(1-g);if(wr==1){dx=t[0]-h[0];dy=t[1]-h[1]}const q=(a)=>`${h[0]+dx*a} ${h[1]+dy*a}`;p1.setAttribute('d',`M${q(-.55)}L${q(.82)}`);p2.setAttribute('d',`M${q(.86)}L${q(1)}`)};

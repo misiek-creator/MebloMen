@@ -6,7 +6,7 @@ bar.style.position='relative';let busy=false;
 const run=async()=>{const S=new Stage(bar),br=bar.getBoundingClientRect(),l=bar.querySelector('.pvbl').getBoundingClientRect().right-br.left,r=bar.querySelector('#projBtn').getBoundingClientRect().left-br.left;
  const c=(l+r)/2,fl=bar.offsetHeight-1.5,half=cl((r-l)/2-.2*H,1.05*H,2.7*H);
  try{
- const a=S.man({x:S.out(),y:fl,h:H,phi:180}),b=S.man({x:S.out()+1.1*H,y:fl,h:H,phi:180,broda:true});
+ const a=S.man({x:S.out(),y:fl,h:H,phi:180}),b=S.man({x:S.out()+1.1*H,y:fl,h:H*.9,phi:180,broda:true});
  /* taśma: C – kaseta, E – koniec z zaczepem */
  const tp=S.el('g',{fill:'none'}),t1=S.el('path',{stroke:'#d9b36c','stroke-width':3.2},tp),t2=S.el('path',{stroke:NAVY,'stroke-width':3.2,'stroke-dasharray':'.7 3.3',opacity:.75},tp),hk=S.el('path',{stroke:NAVY,'stroke-width':1.6,'stroke-linecap':'round'},tp);
  const cs=S.el('g');S.el('rect',{x:-4.6,y:-4.2,width:9.2,height:8.4,rx:2.4,fill:GOLD,stroke:NAVY,'stroke-width':1.1},cs);S.el('circle',{r:1.7,fill:NAVY},cs);
