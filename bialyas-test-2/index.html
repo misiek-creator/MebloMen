@@ -541,7 +541,7 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
    <image class="studio" href="logo/nst.png" x="215" y="4" width="395" height="45"/>
    <g><path class="ln" pathLength="1" d="M652 186V12H798V186" style="--d:.9s;animation-delay:1.1s"/><path class="sh" pathLength="1" d="M652 186V12H798V186"/><path class="ln" pathLength="1" d="M670 118H783" style="--d:.4s;animation-delay:1.8s"/><circle class="knob" cx="772.5" cy="36.5" r="6.8" style="animation-delay:2.15s"/></g>
    <g class="cab2"><path class="ln" pathLength="1" d="M977 50V12H835V82H977V152H835V135" style="--d:1.1s;animation-delay:1.35s"/><path class="sh s2" pathLength="1" d="M977 50V12H835V82H977V152H835V135"/><path class="ln" pathLength="1" d="M861 157L846 186" style="--d:.25s;animation-delay:2.4s"/><path class="ln" pathLength="1" d="M955 157L970 186" style="--d:.25s;animation-delay:2.4s"/><circle class="knob" cx="909" cy="48.5" r="6.8" style="animation-delay:2.55s"/><circle class="knob" cx="908.5" cy="115" r="6.8" style="animation-delay:2.7s"/></g>
-  <defs><linearGradient id="gsh2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="msh2" maskUnits="userSpaceOnUse" x="-4" y="-4" width="991" height="199" style="mask-type:alpha"><image href="logo/nB.png" x="0" y="0" width="173" height="180"/><image href="logo/nI.png" x="210" y="63" width="19" height="117"/><image href="logo/nA.png" x="246" y="64" width="131" height="116"/><image href="logo/nL.png" x="373" y="64" width="130" height="116"/><image href="logo/nY.png" x="504" y="64" width="124" height="116"/><image href="logo/nst.png" x="215" y="4" width="395" height="45"/></mask></defs><g mask="url(#msh2)"><g transform="skewX(-18)"><rect class="shim" x="-120" y="-10" width="110" height="210" fill="url(#gsh2)"/></g></g></svg></a><nav class="bn" aria-label="Menu główne"><a href="#oferta">Oferta</a><a href="#galeria">Realizacje</a><a href="#jak">Jak pracujemy</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a><a href="kalkulator.html">Kalkulator</a></nav><a class="btel" href="tel:+48664158218">664 158 218</a><button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="hb" width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#b08a57" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="h1" d="M3 6h24"/><path class="h2" d="M9 12h18"/><path class="h3" d="M3 18h24"/></svg></button></div></header>
+  <defs><linearGradient id="gsh2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="msh2" maskUnits="userSpaceOnUse" x="-4" y="-4" width="991" height="199" style="mask-type:alpha"><image href="logo/nB.png" x="0" y="0" width="173" height="180"/><image href="logo/nI.png" x="210" y="63" width="19" height="117"/><image href="logo/nA.png" x="246" y="64" width="131" height="116"/><image href="logo/nL.png" x="373" y="64" width="130" height="116"/><image href="logo/nY.png" x="504" y="64" width="124" height="116"/><image href="logo/nst.png" x="215" y="4" width="395" height="45"/></mask></defs><g mask="url(#msh2)"><g transform="skewX(-18)"><rect class="shim" x="-120" y="-10" width="110" height="210" fill="url(#gsh2)"/></g></g></svg></a><nav class="bn" aria-label="Menu główne"><a href="#oferta">Oferta</a><a href="#galeria">Realizacje</a><a href="#jak">Jak pracujemy</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a><a href="kalkulator.html">Kalkulator</a></nav><button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="hb" width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#b08a57" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="h1" d="M3 6h24"/><path class="h2" d="M9 12h18"/><path class="h3" d="M3 18h24"/></svg></button></div></header>
 <div class="drawer" id="drawer" aria-hidden="true">
  <div class="dr-bg" id="drbg"></div>
  <nav class="dr-p" aria-label="Menu" tabindex="-1" style="outline:none">
@@ -909,6 +909,10 @@ const scene=(box,top,prep,run,sec)=>{box.style.position='relative';const mk=docu
 const head=id=>{const sec=document.getElementById(id);return sec&&sec.querySelector('h2')};
 const geo=h=>{const w=h.parentElement,r=document.createRange();r.selectNodeContents(h);const tw=r.getBoundingClientRect().width;return {w,tw,x:h.offsetLeft,xr:h.offsetLeft+tw,fl:h.offsetTop+h.offsetHeight-1,H:size(),W:w.clientWidth}};
 const atHead=(id,prep,run)=>{const h=head(id);if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offsetTop+h.offsetHeight,prep&&(()=>prep(h)),()=>run(h),document.getElementById(id))};
+/* szeroki ekran = w górnym pasku widać całe menu: część scen zaczyna się wtedy z lewej */
+const wide=()=>{const m=document.querySelector('#bar .bn a');return !!m&&m.offsetWidth>0};
+/* lustrzane odbicie pozy: zamiana prawej i lewej strony ciała */
+const MIR=o=>{const q={};for(const k in o){const n=/^[abceg][RL]$/.test(k)?k[0]+(k[1]=='R'?'L':'R'):/^[rl][xylp]$/.test(k)?(k[0]=='r'?'l':'r')+k[1]:k;q[n]=k=='ls'||k=='ht'||k=='hw'?-o[k]:o[k]}return q};
 /* pozy */
 const P={
  waveR:t=>({...stand(t),bR:104+5*sin(t*10),cR:62+30*sin(t*10),eR:0,aR:0,ls:-2.5,ht:-5}),
@@ -948,9 +952,9 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
 
 /* O NAS – pierwszy wychyla się zza prawej krawędzi (na szerokim ekranie w poziomie: zza lewej, przy napisie), rozgląda się, puka w szybę; obaj wychodzą na środek, jeden wskazuje drugiego i ten się kłania, potem na odwrót, znikają */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
- const E=S.out()-40,gap=.9*H,c=(innerWidth>=700&&innerWidth>innerHeight?-.5*H:0)+min(max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
+ const E=S.out()-40,gap=.9*H,c=(wide()?-.5*H:0)+min(max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
  /* lustro: lw – zagląda z lewej; F(φ) odbija kierunek, M(poza) zamienia strony ciała, X(d) – odległość za krawędzią */
- const lw=innerWidth>=700&&innerWidth>innerHeight,ed=lw?-g.w.getBoundingClientRect().left:E,sd=lw?-1:1,X=d=>ed+sd*d,F=p=>lw?180-p:p,K1=lw?'L':'R',M=o=>{if(!lw)return o;const q={};for(const k in o){const n=/^[abceg][RL]$/.test(k)?k[0]+(k[1]=='R'?'L':'R'):/^[rl][xylp]$/.test(k)?(k[0]=='r'?'l':'r')+k[1]:k;q[n]=k=='ls'||k=='ht'||k=='hw'?-o[k]:o[k]}return q};
+ const lw=wide(),ed=lw?-g.w.getBoundingClientRect().left:E,sd=lw?-1:1,X=d=>ed+sd*d,F=p=>lw?180-p:p,K1=lw?'L':'R',M=o=>lw?MIR(o):o;
  const a=S.man({x:X(.62*H),y:g.fl,h:H,phi:F(125)});a['tg'+K1]=()=>[X(3),g.fl-.6*H];
  /* wychylenie: tułów w bok zza krawędzi, dłoń na krawędzi, głowa w lewo i w prawo */
  const peek0=(k,look)=>t=>({hy:.485,le:mix(4,16,k),ls:mix(0,36,k),ht:mix(0,-26,k)+3*sin(t*2),hw:look(t),gR:k,rl:.09,ll:.07,bL:14,sh:.004*sin(t*3)}),peek=(k,look)=>t=>M(peek0(k,look)(t));
@@ -1021,41 +1025,42 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
 
 /* KONTAKT – telefon dzwoni, podchodzi, odbiera, rozmawia, odkłada i znika */
 {const h=head('kontakt');if(h){let S,T;const w=h.parentElement;w.style.position='relative';
- const table=()=>{T&&S.end();S=new Stage(w);const g=geo(h),H=g.H,tw=.74*H,th=.47*H,x=min(g.xr+16,g.W-tw-.75*H),y=g.fl,px=x+tw*.5,py=y-th;const t=S.el('g'),st={fill:'none',stroke:NAVY,'stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'};
+ const table=()=>{T&&S.end();S=new Stage(w);const g=geo(h),H=g.H,tw=.74*H,th=.47*H,x=min(g.xr+16+(wide()?.8*H:0),g.W-tw-(wide()?.1:.75)*H),y=g.fl,px=x+tw*.5,py=y-th;const t=S.el('g'),st={fill:'none',stroke:NAVY,'stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'};
   S.el('path',{...st,d:`M${x} ${py}H${x+tw}M${x+5} ${py}V${y}M${x+tw-5} ${py}V${y}M${x+5} ${py+7}H${x+tw-5}`},t);
   const ph=S.el('g',{},t);S.el('path',{d:`M${px-8} ${py-1.5}L${px-5} ${py-9}H${px+5}L${px+8} ${py-1.5}Z`,fill:NAVY,stroke:NAVY,'stroke-width':1.5,'stroke-linejoin':'round'},ph);S.el('circle',{cx:px,cy:py-5,r:1.8,fill:'#fff'},ph);
   const cord=S.el('path',{...st,stroke:GOLD,'stroke-width':1.1}),hs=S.el('path',{d:'M-8 2.6Q-8 -1.6 -4 -1.6H4Q8 -1.6 8 2.6',fill:'none',stroke:GOLD,'stroke-width':3.4,'stroke-linecap':'round'});
   const rn=S.el('path',{...st,stroke:GOLD,'stroke-width':1.8,opacity:0,d:`M${px-13} ${py-14}l-4 -4M${px} ${py-18}v-6M${px+13} ${py-14}l4 -4`});
-  T={g,H,x,tw,px,py,rest:[px,py-12.5],hs,cord,rn,ph,t,k:0};T.put=(a,b,r)=>{hs.setAttribute('transform',`translate(${a} ${b}) rotate(${r}) scale(${1-.22*abs(r)/68})`);T.pos=[a,b];cord.setAttribute('d',T.k?`M${px+7} ${py-3}Q${(px+a)/2+4} ${max(py-1,b+16)} ${a} ${b+5}`:'')};T.put(...T.rest,0)};
+  T={g,H,x,tw,px,py,rest:[px,py-12.5],hs,cord,rn,ph,t,k:0};T.put=(a,b,r)=>{hs.setAttribute('transform',`translate(${a} ${b}) rotate(${r}) scale(${1-.22*abs(r)/68})`);T.pos=[a,b];cord.setAttribute('d',T.k?`M${px+(wide()?-7:7)} ${py-3}Q${(px+a)/2+(wide()?-4:4)} ${max(py-1,b+16)} ${a} ${b+5}`:'')};T.put(...T.rest,0)};
  scene(w,h.offsetTop+h.offsetHeight,()=>{table();S.on=false},async()=>{table();const {H,g,x,tw,px,py,rest,rn,ph}=T;try{
   let ring=true;const rf=()=>{const on=ring&&S.t<.7;const a=on?sin(S.t*75)*5:0;ph.setAttribute('transform',`rotate(${a*.5} ${px} ${py})`);if(ring)T.put(rest[0],rest[1]-(on?abs(sin(S.t*37))*2:0),a);rn.setAttribute('opacity',on?.5+.5*sin(S.t*30):0)};S.fx.add(rf);
-  await S.wait(.8);const m=S.man({x:S.out(),y:g.fl,h:H});await m.walk(x+tw+.2*H);
-  S.svg.append(T.cord,T.hs);let tg=rest;m.tgL=()=>tg;const reach=t=>({...stand(t),gL:1,le:15,hy:.485,rx:.1,lx:-.07,hd:10});await m.to(reach,.35,.05);
-  ring=false;rn.setAttribute('opacity',0);ph.removeAttribute('transform');T.k=1;const ear=()=>[m.hp[0]-.015*H,m.hp[1]+.07*H];
-  let u0=0;m.hold=()=>{const p=m.hL;T.put(p[0]-1*(1-u0),p[1]-3*(1-u0),mix(0,-68,u0))};m.tgL=()=>{const e=ear();return [mix(rest[0],e[0],sm(u0)),mix(rest[1],e[1],sm(u0))]};
-  m.turn(150);m.set(t=>({...stand(t),gL:1,le:3}),.45);await S.anim(.5,u=>u0=u);
-  await m.to(t=>({...stand(t),gL:1,hd:9*max(0,sin(t*5)),ht:4,hx:.012*sin(t*1.6),aR:24+18*sin(t*2.6),eR:62+26*sin(t*2.6+.6),bR:14}),.35,3.1);
-  m.turn(180);m.set(reach,.45);await S.anim(.5,u=>u0=1-u);m.hold=null;T.k=0;T.put(...rest,0);await S.wait(.1);await m.to(stand,.3);
+  await S.wait(.8);const lw=wide(),sd=lw?-1:1,M=o=>lw?MIR(o):o,F=p=>lw?180-p:p,A=lw?'R':'L',x0=lw?-w.getBoundingClientRect().left-30:S.out(),xs=lw?x-.2*H:x+tw+.2*H,m=S.man({x:x0,y:g.fl,h:H,phi:F(180)});await m.walk(xs,{v:cl(abs(x0-xs)/3/H,1.6,4)});
+  S.svg.append(T.cord,T.hs);let tg=rest;m['tg'+A]=()=>tg;const reach=t=>M({...stand(t),gL:1,le:15,hy:.485,rx:.1,lx:-.07,hd:10});await m.to(reach,.35,.05);
+  ring=false;rn.setAttribute('opacity',0);ph.removeAttribute('transform');T.k=1;const ear=()=>[m.hp[0]-sd*.015*H,m.hp[1]+.07*H];
+  let u0=0;m.hold=()=>{const p=m['h'+A];T.put(p[0]-sd*(1-u0),p[1]-3*(1-u0),mix(0,-68*sd,u0))};m['tg'+A]=()=>{const e=ear();return [mix(rest[0],e[0],sm(u0)),mix(rest[1],e[1],sm(u0))]};
+  m.turn(F(150));m.set(t=>M({...stand(t),gL:1,le:3}),.45);await S.anim(.5,u=>u0=u);
+  await m.to(t=>M({...stand(t),gL:1,hd:9*max(0,sin(t*5)),ht:4,hx:.012*sin(t*1.6),aR:24+18*sin(t*2.6),eR:62+26*sin(t*2.6+.6),bR:14}),.35,3.1);
+  m.turn(F(180));m.set(reach,.45);await S.anim(.5,u=>u0=1-u);m.hold=null;T.k=0;T.put(...rest,0);await S.wait(.1);await m.to(stand,.3);
   await S.wait(.3);await S.fade([m,T.t,T.hs,T.cord],.6)}finally{S.end();T=null}},document.getElementById('kontakt'))}}
 
 /* GÓRNY PASEK – siada na krawędzi, rozgląda się, przychodzi drugi i go zabiera */
 {const bar=document.getElementById('bar');if(bar)setTimeout(async()=>{
- const tgt=()=>{const l=bar.querySelector('.bl'),r=[bar.querySelector('.bn'),bar.querySelector('.mb')].find(e=>e&&e.offsetWidth);return ((l?l.getBoundingClientRect().right:0)+(r?r.getBoundingClientRect().left:innerWidth))/2};
+ const of=bar.querySelector('.bn a'),lw=wide()&&!!of&&of.offsetWidth>0; /* szeroki ekran: siada przed „Oferta”, drugi przychodzi z lewej i zabiera go w lewo */
+ const tgt=()=>{if(lw)return of.getBoundingClientRect().left-.42*50;const l=bar.querySelector('.bl'),r=[bar.querySelector('.bn'),bar.querySelector('.mb')].find(e=>e&&e.offsetWidth);return ((l?l.getBoundingClientRect().right:0)+(r?r.getBoundingClientRect().left:innerWidth))/2};
  const S=new Stage(bar,'barlud'),H=50,y=()=>bar.offsetHeight-.5,vis=()=>S.svg.classList.toggle('hid',scrollY>80);vis();addEventListener('scroll',vis,{passive:true});
- try{const a=S.man({x:innerWidth+30,y:y(),h:H});const D=(innerWidth+30-tgt())/H,V=cl(D/3.4,1.7,7.5),tr=D/V+.6;await a.walk(tgt(),{v:V});a.turn(112);await a.to(t=>({...stand(t),hd:18}),.35,.25);
+ try{const a=S.man({x:innerWidth+30,y:y(),h:H});const D=(innerWidth+30-tgt())/H,V=cl(D/3.4,1.7,7.5),DL=(tgt()+30)/H,V2=lw?cl(DL/3,1.7,7.5):V,tr=(lw?DL:D)/V2+.6,M=o=>lw?MIR(o):o,look=lw?62:-95;await a.walk(tgt(),{v:V});a.turn(112);await a.to(t=>({...stand(t),hd:18}),.35,.25);
  const squat=()=>({hy:.2,le:30,hd:-6,rx:.05,lx:.02,rl:.09,ll:.09,aR:22,aL:22,bR:20,bL:20,eR:4,eL:4});
  const sit=t=>({hy:.045,le:1+1.2*sin(t*1.3),hx:-.02,rx:.15+.075*sin(t*3.1),lx:.15-.075*sin(t*3.1),ry:-.375+.02*abs(sin(t*3.1)),ly:-.375+.02*abs(cos(t*3.1)),rl:.095,ll:.095,rp:-12,lp:-12,aR:-4,aL:-4,bR:24,bL:24,eR:3,eL:3,cR:-6,cL:-6,
   hw:58*sin(t*.95),ht:15*sin(t*.95+.25),hd:7+5*sin(t*.6)});
  await a.to(squat,.45,.05); /* siedzi do chwili, aż przyjdzie drugi (podczas trzeciego banera) */
  const left=()=>window.__banEnd?window.__banEnd():0;await a.to(sit,.55,window.__banEnd?1:9.5);while(left()>2*tr+5)await S.wait(.1);
- const b=S.man({x:innerWidth+30,y:y(),h:H}),bx=a.x+.95*H;await b.walk(min(bx,innerWidth-.3*H),{v:V});
- a.set(t=>({...sit(t),hw:-95,ht:4,hd:0}),.35);
+ const b=S.man({x:lw?-30:innerWidth+30,y:y(),h:H,phi:lw?0:180}),bx=a.x+.95*H;await b.walk(lw?a.x-.9*H:min(bx,innerWidth-.3*H),{v:V2});
+ a.set(t=>({...sit(t),hw:look,ht:4,hd:0}),.35);
  /* stanowczo: ręka pod bok, druga wyprostowana w prawo – „tędy, idziemy” */
- const hipR={aR:-8,bR:48,cR:-104,eR:6},jab=t=>{const q=cl((t%.85)/.16)*(1-cl(((t%.85)-.5)/.35));return {...stand(t),...hipR,aL:4,eL:0,bL:mix(58,92,sm(q)),cL:mix(58,0,sm(q)),ls:mix(-1,4,sm(q)),hw:mix(62,-62,sm((t%1.7-.75)*5)),ht:mix(-5,3,sm(q)),rl:.085,ll:.085,hy:.49}};
+ const hipR={aR:-8,bR:48,cR:-104,eR:6},jab=t=>{const q=cl((t%.85)/.16)*(1-cl(((t%.85)-.5)/.35));return M({...stand(t),...hipR,aL:4,eL:0,bL:mix(58,92,sm(q)),cL:mix(58,0,sm(q)),ls:mix(-1,4,sm(q)),hw:mix(62,-62,sm((t%1.7-.75)*5)),ht:mix(-5,3,sm(q)),rl:.085,ll:.085,hy:.49})};
  /* wskazuje dokładnie dwa razy, siedzący przytakuje, wstaje i wychodzą */
- b.turn(98);b.set(jab,.3);await S.wait(.95);a.set(t=>({...sit(t),hw:-95,hd:16*max(0,sin(t*9))}),.2);await S.wait(.72);
- b.set(t=>({...stand(t),...hipR,hw:50,rl:.085,ll:.085}),.25);await a.to(squat,.45,.05);a.turn(0);await a.to(stand,.35);b.turn(0);
- const q=b.walk(S.out(),{acc:.5,v:V});await S.wait(.15);await Promise.all([q,a.walk(S.out(),{acc:.5,v:V})])}finally{removeEventListener('scroll',vis);S.end()}},innerWidth>1000?600:1600)}
+ b.turn(lw?82:98);b.set(jab,.3);await S.wait(.95);a.set(t=>({...sit(t),hw:look,hd:16*max(0,sin(t*9))}),.2);await S.wait(.72);
+ b.set(t=>M({...stand(t),...hipR,hw:50,rl:.085,ll:.085}),.25);await a.to(squat,.45,.05);a.turn(lw?180:0);await a.to(stand,.35);b.turn(lw?180:0);
+ const ex=lw?-40:S.out(),q=b.walk(ex,{acc:.5,v:V2});await S.wait(.15);await Promise.all([q,a.walk(ex,{acc:.5,v:V2})])}finally{removeEventListener('scroll',vis);S.end()}},innerWidth>1000?600:1600)}
 
 /* FORMULARZ – jeden z drabiną wchodzi na „Wyślij” i dwa razy pokazuje w dół; w tym samym czasie drugi pisze w polu „Imię” ręcznie „Paweł” */
 {const bt=document.getElementById('sb');if(bt){const f=bt.parentElement;f.style.position='relative';scene(f,bt.offsetTop+bt.offsetHeight*.7,null,async()=>{
