@@ -898,12 +898,16 @@ return {Stage,Man,stand,el,mix,cl,sm,rad,Z}})();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
 const {Stage,stand,mix,cl,sm}=LUD,{sin,cos,abs,min,max,PI}=Math,GOLD='#b08a57',NAVY='#00154e';
 const size=()=>innerWidth<700?52:64;
-/* scena rusza, gdy znacznik wejdzie na ekran; od nowa po każdym powrocie */
-const scene=(box,top,prep,run)=>{box.style.position='relative';const mk=document.createElement('i');mk.style.cssText='position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:'+top+'px';mk.setAttribute('aria-hidden','true');box.append(mk);
- let busy=false,vis=false;prep&&prep();new IntersectionObserver(async es=>{vis=es[es.length-1].isIntersecting;if(vis&&!busy){busy=true;try{await run()}catch(e){console.error(e)}busy=false;if(!vis&&prep)prep()}else if(!vis&&!busy&&prep)prep()},{rootMargin:'-9% 0px -14% 0px'}).observe(mk)};
+/* scena rusza, gdy sekcja jest odsłonięta w co najmniej 2/3 (wyższa niż ekran: gdy zajmuje 2/3 ekranu) i widać jej nagłówek; od nowa po każdym powrocie */
+const scene=(box,top,prep,run,sec)=>{box.style.position='relative';const mk=document.createElement('i');mk.style.cssText='position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:'+top+'px';mk.setAttribute('aria-hidden','true');box.append(mk);
+ let busy=false,vis=false,armed=true;prep&&prep();
+ const shown=()=>{if(!sec)return true;const r=sec.getBoundingClientRect(),v=innerHeight;return min(r.bottom,v)-max(r.top,0)>=min(r.height,v)*2/3-1};
+ const check=async()=>{if(!vis||!armed||busy||!shown())return;busy=true;armed=false;try{await run()}catch(e){console.error(e)}busy=false;armed=!vis;if(!vis&&prep)prep()};
+ new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(!vis){armed=true;if(!busy&&prep)prep()}else check()},{rootMargin:'-9% 0px -14% 0px'}).observe(mk);
+ if(sec){let q=0;const f=()=>{if(!q&&vis&&armed)q=requestAnimationFrame(()=>{q=0;check()})};addEventListener('scroll',f,{passive:true});addEventListener('resize',f)}};
 const head=id=>{const sec=document.getElementById(id);return sec&&sec.querySelector('h2')};
 const geo=h=>{const w=h.parentElement,r=document.createRange();r.selectNodeContents(h);const tw=r.getBoundingClientRect().width;return {w,tw,x:h.offsetLeft,xr:h.offsetLeft+tw,fl:h.offsetTop+h.offsetHeight-1,H:size(),W:w.clientWidth}};
-const atHead=(id,prep,run)=>{const h=head(id);if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offsetTop+h.offsetHeight,prep&&(()=>prep(h)),()=>run(h))};
+const atHead=(id,prep,run)=>{const h=head(id);if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offsetTop+h.offsetHeight,prep&&(()=>prep(h)),()=>run(h),document.getElementById(id))};
 /* pozy */
 const P={
  waveR:t=>({...stand(t),bR:104+5*sin(t*10),cR:62+30*sin(t*10),eR:0,aR:0,ls:-2.5,ht:-5}),
@@ -940,7 +944,7 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  m.set(t=>{fR=fL=.25+.75*fx(t);return {...wide,bR:mix(80,92,fR),bL:mix(80,92,fL),cR:mix(52,102,fR),cL:mix(52,102,fL),sh:.012*fR,hy:mix(.48,.492,fR),hd:mix(4,-6,fR)}},.35);await S.wait(T*2+.05);
  m.set(t=>{const q=.25+.75*fx(t);fL=q;fR=max(0,fR-.05);return {...wide,bL:mix(78,90,q),cL:mix(50,105,q),bR:44,cR:-88,ls:mix(-2,-9,q),ht:mix(4,13,q),hw:-42,hd:6,rl:.12,ll:.08,sh:.008*q}},.35);await S.wait(T*2-.1);
  S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});m.set(t=>({...stand(t),hd:9*max(0,sin(t*9))}),.35);await S.wait(.5);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
- await m.to(stand,.3,.25);await Promise.all([m.leave(),pd])}finally{h.style.transform='';S.end()}})}
+ await m.to(stand,.3,.25);await Promise.all([m.leave(),pd])}finally{h.style.transform='';S.end()}},document.getElementById('jak'))}
 
 /* O NAS – pierwszy wychyla się zza prawej krawędzi, rozgląda się, wychodzi, przywołuje drugiego; razem na środek, ukłon, wychodzą */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
@@ -1030,7 +1034,7 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   await m.to(t=>({...stand(t),gL:1,hd:9*max(0,sin(t*5)),ht:4,hx:.012*sin(t*1.6),aR:24+18*sin(t*2.6),eR:62+26*sin(t*2.6+.6),bR:14}),.35,3.1);
   m.turn(180);m.set(reach,.45);await S.anim(.5,u=>u0=1-u);m.hold=null;T.k=0;T.put(...rest,0);await S.wait(.1);await m.to(stand,.3);
   m.turn(80);const tb=S.el('path',{stroke:'#18306a','stroke-width':.055*H,'stroke-linecap':'round'});m.hold=()=>tb.setAttribute('d',m.cur.bL>38?`M${m.hL[0]} ${m.hL[1]}v${-.085*H}`:'');
-  await m.to(P.thumb,.35,1.25);m.set(stand,.3);await S.wait(.3);tb.remove();m.hold=null;await m.leave();await S.fade([T.t,T.hs,T.cord],.6)}finally{S.end();T=null}})}}
+  await m.to(P.thumb,.35,1.25);m.set(stand,.3);await S.wait(.3);tb.remove();m.hold=null;await m.leave();await S.fade([T.t,T.hs,T.cord],.6)}finally{S.end();T=null}},document.getElementById('kontakt'))}}
 
 /* GÓRNY PASEK – siada na krawędzi, rozgląda się, przychodzi drugi i go zabiera */
 {const bar=document.getElementById('bar');if(bar)setTimeout(async()=>{
