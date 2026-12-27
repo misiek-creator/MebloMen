@@ -50,7 +50,7 @@ class Man{
    if(left-dx<.4){this.x=X;this.v=0;this.mv=null;this.back=false;this.push=0;this.set(stand,.26);r()}}})}
  leave(){return this.walk(this.S.out(),{acc:.5}).then(()=>this.remove())}
  remove(){this.g.remove();this.S.men.delete(this)}
- tick(dt){this.pt+=dt;this.mv&&this.mv(dt);const dp=this.phT-this.phi;this.phi+=abs(dp)<.5?dp:Math.sign(dp)*min(abs(dp),dt*620);
+ tick(dt){this.pt+=dt;this.mv&&this.mv(dt);{const k=Math.floor(this.ph*2);if(k!==this.sk){if(this.sk!==undefined&&this.v>8&&!this.mute)this.S.snd('step',{run:cl(this.v/this.h/4)});this.sk=k}}const dp=this.phT-this.phi;this.phi+=abs(dp)<.5?dp:Math.sign(dp)*min(abs(dp),dt*620);
   const T={...Z,...this.pose(this.pt)};if(this.bl<1){this.bl=min(1,this.bl+dt/this.bd);const u=sm(this.bl);for(const k of KEYS)this.cur[k]=mix(this.from[k],T[k],u)}else this.cur=T;this.draw()}
  draw(){const c=this.cur,H=this.h,ph=this.phi*rad,Fx=cos(ph),Fz=sin(ph);
   const pr=([f,r,u])=>[this.x+H*(f*Fx-r*Fz),this.y-H*u+H*(f*Fz+r*Fx)*PIT,f*Fz+r*Fx];
@@ -79,13 +79,15 @@ class Man{
 class Stage{
  constructor(box,cls=''){this.box=box;this.men=new Set;this.w8=[];this.t=0;this.fx=new Set;this.svg=el('svg',{class:'lud '+cls,width:1,height:1,'aria-hidden':'true'});box.append(this.svg);this.on=true;
   let last=performance.now();const f=now=>{if(!this.on)return;const dt=min(.05,max(0,(now-last)/1000));last=now;this.step(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
- step(dt){this.t+=dt;for(const f of [...this.fx])f(dt);for(const m of [...this.men])m.tick(dt);const d=this.w8.filter(w=>w[0]<=this.t);if(d.length){this.w8=this.w8.filter(w=>w[0]>this.t);d.forEach(w=>w[1]())}}
+ snd(n,x){return SND.play(this,n,x)}
+ loop(n){return SND.loop(this,n)}
+ step(dt){this.t+=dt;SND.tick(this);for(const f of [...this.fx])f(dt);for(const m of [...this.men])m.tick(dt);const d=this.w8.filter(w=>w[0]<=this.t);if(d.length){this.w8=this.w8.filter(w=>w[0]>this.t);d.forEach(w=>w[1]())}}
  wait(s){return new Promise(r=>this.w8.push([this.t+s,r]))}
  anim(s,f){return new Promise(r=>{let u=0;const g=dt=>{u=min(1,u+dt/s);f(u);if(u>=1){this.fx.delete(g);r()}};this.fx.add(g)})}
  out(){const b=this.box.getBoundingClientRect();return max(this.box.clientWidth,innerWidth-b.left)+40}
  man(o){return new Man(this,o)}
  el(n,a,p){return el(n,a,p||this.svg)}
  fade(nodes,s=.5){return this.anim(s,u=>nodes.forEach(n=>{n.op!==undefined&&n.g?n.op=1-u:n.style.opacity=1-u}))}
- end(){this.on=false;this.svg.remove()}
+ end(){this.on=false;SND.close(this);this.svg.remove()}
 }
 return {Stage,Man,stand,el,mix,cl,sm,rad,Z}})();
