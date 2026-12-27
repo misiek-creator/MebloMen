@@ -1,9 +1,9 @@
 /* PASEK W KALKULATORZE – we dwóch mierzą taśmą: długość po podłodze, potem wysokość; uścisk dłoni, „a je to”, rozchodzą się */
-{const bar=document.querySelector('.babar'),pv=document.getElementById('projView');
+{const bar=document.querySelector('.babar,.sbar'),pv=document.getElementById('projView')||(bar&&bar.matches('.sbar')?Object.assign(document.createElement('i'),{hidden:true}):null)/* przykładowy projekt 2D: pasek .sbar, bez widoku projektów */;
 if(bar&&pv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const {Stage,stand,mix,cl,sm}=LUD,{sin,cos,abs,min,max,PI}=Math,GOLD='#b08a57',NAVY='#00154e',H=48;
-bar.style.position='relative';let busy=false;
-const run=async()=>{const S=new Stage(bar),br=bar.getBoundingClientRect(),l=bar.querySelector('.pvbl').getBoundingClientRect().right-br.left,r=bar.querySelector('#projBtn').getBoundingClientRect().left-br.left;
+if(getComputedStyle(bar).position=='static')bar.style.position='relative';let busy=false;
+const run=async()=>{const S=new Stage(bar),br=bar.getBoundingClientRect(),l=bar.querySelector('.pvbl,.sbl').getBoundingClientRect().right-br.left,r=(bar.querySelector('#projBtn')||[...bar.children].filter(e=>!e.matches('.sbl,.lud')&&e.offsetWidth).pop()||{getBoundingClientRect:()=>({left:br.right-14})}).getBoundingClientRect().left-br.left;
  const c=(l+r)/2,fl=bar.offsetHeight-1.5,half=cl((r-l)/2-.2*H,1.05*H,2.7*H);
  try{
  const a=S.man({x:S.out(),y:fl,h:H,phi:180}),b=S.man({x:S.out()+1.1*H,y:fl,h:H*.9,phi:180,broda:true});
