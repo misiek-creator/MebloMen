@@ -55,7 +55,7 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
 
 /* O NAS – pierwszy wychyla się zza prawej krawędzi (na szerokim ekranie w poziomie: zza lewej, przy napisie), rozgląda się, puka w szybę; obaj wychodzą na środek, jeden wskazuje drugiego i ten się kłania, potem na odwrót, znikają */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
- const E=S.out()-40,gap=.9*H,c=(wide()?-.5*H:0)+min(max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
+ const E=S.out()-40,gap=.9*H,c=min(wide()?g.xr+.6*H+gap/2:max(g.xr+.45*H+gap/2,E/2+g.w.getBoundingClientRect().left*-.5),E-gap/2-.35*H);
  /* lustro: lw – zagląda z lewej; F(φ) odbija kierunek, M(poza) zamienia strony ciała, X(d) – odległość za krawędzią */
  const lw=wide(),ed=lw?-g.w.getBoundingClientRect().left:E,sd=lw?-1:1,X=d=>ed+sd*d,F=p=>lw?180-p:p,K1=lw?'L':'R',M=o=>lw?MIR(o):o;
  const a=S.man({x:X(.62*H),y:g.fl,h:H,phi:F(125)});a['tg'+K1]=()=>[X(3),g.fl-.6*H];
