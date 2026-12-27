@@ -968,9 +968,11 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  m.tgR=()=>[edge+1,ty-2];m.tgL=()=>[edge+1,ty+4];m.push=1;m.set(()=>({...m.gait(m.v/H)(),gR:1,gL:1}),.01);
  /* drugi ciągnie z przodu, idąc tyłem */
  const wl=g.w.getBoundingClientRect().left,le0=()=>edge-g.xr+g.x,pxx=()=>max(le0()-.47*H,-wl+.2*H),W2=S.man({x:pxx(),y:g.fl,h:H*.9,phi:0,broda:true});W2.back=true;W2.tgR=()=>[le0()+4,ty-1];W2.tgL=()=>[le0()+4,ty+5];
+ /* na wąskim ekranie napis staje trochę wcześniej, żeby brodaty zmieścił się przy lewej krawędzi; po zniknięciu ludzików dojeżdża na miejsce */
+ const E0=max(0,min(.9*H-wl-g.x,innerWidth-wl-g.xr-.85*H));
  W2.set(()=>{const o=W2.gait(W2.v/H)();return {...o,hy:o.hy-.03,le:-17+3*sin(W2.ph*4*PI),hd:12,hx:-.03,gR:1,gL:1}},.01);
- /* wpychany napis też nad górnym paskiem (pasek ma z-index 30) */h.style.position='relative';h.style.zIndex=40;const br=document.getElementById('bar');br.classList.add('pcha');await S.anim(innerWidth<700?4.2:5,u=>{const q=u+.017*sin(u*PI*8),p=1-Math.pow(1-cl(q),1.55),ne=g.xr+D*(1-p),dx=max(0,edge-ne);edge=ne;h.style.transform='translateX('+(edge-g.xr)+'px)';m.x=edge+off;m.v=mix(m.v,dx*60,.15);m.gait(m.v/H);m.ph+=dx/(m.C*H);const nx=pxx(),d2=max(0,W2.x-nx);W2.x=nx;W2.v=mix(W2.v,d2*60,.15);W2.gait(W2.v/H);W2.ph+=d2/(W2.C*H)});
- h.style.transform='';h.style.zIndex='';h.style.position='';br.classList.remove('pcha');m.push=0;m.v=0;W2.v=0;W2.back=false;
+ /* wpychany napis też nad górnym paskiem (pasek ma z-index 30) */h.style.position='relative';h.style.zIndex=40;const br=document.getElementById('bar');br.classList.add('pcha');await S.anim(innerWidth<700?4.2:5,u=>{const q=u+.017*sin(u*PI*8),p=1-Math.pow(1-cl(q),1.55),ne=g.xr+E0+(D-E0)*(1-p),dx=max(0,edge-ne);edge=ne;h.style.transform='translateX('+(edge-g.xr)+'px)';m.x=edge+off;m.v=mix(m.v,dx*60,.15);m.gait(m.v/H);m.ph+=dx/(m.C*H);const nx=pxx(),d2=max(0,W2.x-nx);W2.x=nx;W2.v=mix(W2.v,d2*60,.15);W2.gait(W2.v/H);W2.ph+=d2/(W2.C*H)});
+ h.style.transform=E0?'translateX('+E0+'px)':'';h.style.zIndex='';h.style.position='';br.classList.remove('pcha');m.push=0;m.v=0;W2.v=0;W2.back=false;
  const pd=(async()=>{await W2.to(()=>({hy:.455,le:-12,rx:.13,lx:-.1,gR:1,gL:1}),.2,.15);await W2.to(t=>({...stand(t),aR:30,aL:24,eR:20,eL:20}),.3,.25);await W2.to(t=>({...stand(t),hd:15*max(0,sin(t*8))}),.25,.8);await S.fade([W2],.5);W2.remove()})();
  await m.to(()=>({hy:.47,le:24,rx:.12,lx:-.16,lp:-14,aR:62,aL:58,eR:14,eL:18}),.25,.12);
  /* prostuje się i pręży bicepsy jak na siłowni: oba naraz, dwa razy, i znika */
@@ -980,7 +982,7 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  const T=.95,fx=t=>{const u=(t%T)/T;return u<.35?sm(u/.35):u<.75?1:1-sm((u-.75)/.25)},wide={rl:.1,ll:.1,hy:.485,aR:0,aL:0,eR:0,eL:0};
  m.set(t=>{fR=fL=.25+.75*fx(t);return {...wide,bR:mix(80,92,fR),bL:mix(80,92,fL),cR:mix(52,102,fR),cL:mix(52,102,fL),sh:.012*fR,hy:mix(.48,.492,fR),hd:mix(4,-6,fR)}},.35);await S.wait(T*2+.05);
  S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});await m.to(stand,.35,.05);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
- await S.wait(.1);await Promise.all([S.fade([m],.5),pd])}finally{h.style.transform=h.style.zIndex=h.style.position='';document.getElementById('bar').classList.remove('pcha');S.end()}},document.getElementById('jak'))}
+ await S.wait(.1);await Promise.all([S.fade([m],.5),pd]);if(E0)await S.anim(.6,u=>h.style.transform='translateX('+E0*(1-sm(u))+'px)')}finally{h.style.transform=h.style.zIndex=h.style.position='';document.getElementById('bar').classList.remove('pcha');S.end()}},document.getElementById('jak'))}
 
 /* O NAS – pierwszy wychyla się zza prawej krawędzi (na szerokim ekranie w poziomie: zza lewej, przy napisie), rozgląda się, puka w szybę; obaj wychodzą na środek, jeden wskazuje drugiego i ten się kłania, potem na odwrót, znikają */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
