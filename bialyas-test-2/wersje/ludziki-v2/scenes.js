@@ -155,7 +155,7 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   hw:58*sin(t*.95),ht:15*sin(t*.95+.25),hd:7+5*sin(t*.6)});
  await a.to(squat,.45,.05); /* siedzi do chwili, aż przyjdzie drugi (podczas trzeciego banera) */
  const left=()=>window.__banEnd?window.__banEnd():0;await a.to(sit,.55,window.__banEnd?1:9.5);while(left()>2*tr+5)await S.wait(.1);
- const b=S.man({x:lw?-30:innerWidth+30,y:y(),h:H,phi:lw?0:180,bia:true}),bx=a.x+.95*H;await b.walk(lw?a.x-.9*H:min(bx,innerWidth-.3*H),{v:V2});
+ const b=S.man({x:lw?-30:innerWidth+30,y:y(),h:H,phi:lw?0:180,bia:true,broda:true}),bx=a.x+.95*H;await b.walk(lw?a.x-.9*H:min(bx,innerWidth-.3*H),{v:V2});
  a.set(t=>({...sit(t),hw:look,ht:4,hd:0}),.35);
  /* stanowczo: ręka pod bok, druga wyprostowana w prawo – „tędy, idziemy” */
  const hipR={aR:-8,bR:48,cR:-104,eR:6},jab=t=>{const q=cl((t%.85)/.16)*(1-cl(((t%.85)-.5)/.35));return M({...stand(t),...hipR,aL:4,eL:0,bL:mix(58,92,sm(q)),cL:mix(58,0,sm(q)),ls:mix(-1,4,sm(q)),hw:mix(62,-62,sm((t%1.7-.75)*5)),ht:mix(-5,3,sm(q)),rl:.085,ll:.085,hy:.49})};
