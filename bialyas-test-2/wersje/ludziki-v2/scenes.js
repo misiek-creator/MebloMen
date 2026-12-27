@@ -58,9 +58,15 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const x0=a.x,x1=E+.01*H,sl=(f,t,T)=>S.anim(T,u=>a.x=mix(f,t,sm(u)));
  a.set(peek(.75,()=>30),.35);await sl(x0,x1+.13*H,.55);await S.wait(.3);
  a.set(peek(1,()=>55),.35);await sl(a.x,x1,.3);await S.wait(.6);
- a.set(peek(1,()=>-95),.4);await S.wait(1.05);a.set(peek(1,()=>50),.35);await S.wait(.8);
+ a.set(peek(1,()=>-95),.4);await S.wait(1.05);
+ /* patrzy na nas i puka w szybę ekranu: pięść „podchodzi” do szkła, od uderzenia rozchodzą się kółka */
+ let kn=0,op=0;const fist=S.el('circle',{fill:'#18306a',stroke:'#f2eee7','stroke-width':.8,opacity:0}),rg=[0,1].map(()=>S.el('circle',{fill:'none',stroke:GOLD,'stroke-width':1.6,opacity:0}));let hit=-9,hp=[0,0];
+ a.hold=()=>{const [x,y]=a.hR,k=(S.t-hit)/.42;fist.setAttribute('cx',x);fist.setAttribute('cy',y);fist.setAttribute('r',H*(.05+.075*kn));fist.setAttribute('opacity',op);fist.setAttribute('stroke-width',.8*kn);rg.forEach((r,i)=>{const u=k-i*.22;r.setAttribute('cx',hp[0]);r.setAttribute('cy',hp[1]);r.setAttribute('r',H*(.13+.2*cl(u)));r.setAttribute('opacity',u>0&&u<1?.9*(1-u):0)})};
+ a.turn(100);a.set(t=>({...peek(1,()=>4)(t),gR:0,aR:mix(34,52,kn),bR:mix(62,56,kn),eR:mix(62,44,kn),cR:mix(38,22,kn),hd:3+4*kn}),.35);await S.anim(.4,u=>op=u);await S.wait(.15);
+ for(let i=0;i<3;i++){await S.anim(.1,u=>kn=u*u);S.snd('glass');hit=S.t;hp=[...a.hR];await S.anim(.17,u=>kn=1-sm(u))}
+ await S.wait(.55);await S.anim(.15,u=>op=1-u);a.turn(125);
  /* chowa się i wychodzi cały */
- a.set(peek(0,()=>0),.3);await sl(a.x,x0,.35);await S.wait(.3);
+ a.set(peek(0,()=>0),.3);await sl(a.x,x0,.35);a.hold=null;fist.remove();rg.forEach(r=>r.remove());await S.wait(.3);
  await a.walk(E-1.5*H,{v:1.6});a.turn(60);await a.to(t=>({...stand(t),hw:-45}),.3,.3);
  /* przywołuje: „chodź!” */
  const come=t=>{const q=.5-.5*cos(t*8.5);return {...stand(t),aR:mix(82,70,q),bR:10,eR:mix(2,98,q),cR:-4,aL:-4,le:mix(4,-3,q),hd:mix(2,-9,q),hw:-40,ls:-2}};
@@ -71,7 +77,7 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  /* jak w teatrze: jeden wskazuje drugiego – ten się kłania; potem na odwrót */
  const show=K=>t=>{const O=K=='L'?'R':'L',q=sm(t*2.2),d=K=='L'?1:-1;return {...stand(t),['a'+K]:12,['e'+K]:6,['b'+K]:mix(40,80,q)+2*sin(t*4),['c'+K]:mix(40,4,q),['a'+O]:-6,['b'+O]:12,ls:-3*d,ht:7*d,hw:-58*d,hd:4,rl:.075,ll:.075}};
  const bow2=K=>()=>{const O=K=='L'?'R':'L';return {le:52,hd:24,hx:-.08,hy:.482,rx:.05,lx:-.05,['a'+K]:34,['e'+K]:88,['b'+K]:4,['c'+K]:-30,['a'+O]:-34,['e'+O]:12,['b'+O]:22}};
- const act=async(p,k,K)=>{/* p wskazuje, k się kłania */p.set(show(K),.35);await S.wait(.65);k.turn(K=='L'?128:52);await S.wait(.15);S.snd('clap',{d:1.7});await k.to(bow2(K),.5,.6);await k.to(stand,.45);k.turn(K=='L'?80:100);p.set(stand,.35);await S.wait(.4)};
+ const act=async(p,k,K)=>{/* p wskazuje, k się kłania */p.set(show(K),.35);await S.wait(.65);k.turn(K=='L'?128:52);await S.wait(.15);await k.to(bow2(K),.5,.6);await k.to(stand,.45);k.turn(K=='L'?80:100);p.set(stand,.35);await S.wait(.4)};
  await act(a,b,'L');await act(b,a,'R');await S.wait(.15);
  /* na koniec odwracają się: na plecach białe litery A i S */
  [[a,'A'],[b,'S']].forEach(([m,l])=>{const x=S.el('text',{fill:'#fff','font-family':'Jost,sans-serif','font-weight':600,'font-size':.245*H,'text-anchor':'middle'});x.textContent=l;m.hold=()=>{const k=-sin(m.phi*PI/180);x.style.display=k>.4?'':'none';const n=m.aQ.aR[0],o=m.aQ.aL[0];x.setAttribute('transform',`translate(${(n[0]+o[0])/2} ${(n[1]+o[1])/2+.182*H}) scale(${max(.01,k)} 1)`)}});
@@ -128,7 +134,7 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
   const rn=S.el('path',{...st,stroke:GOLD,'stroke-width':1.8,opacity:0,d:`M${px-13} ${py-14}l-4 -4M${px} ${py-18}v-6M${px+13} ${py-14}l4 -4`});
   T={g,H,x,tw,px,py,rest:[px,py-12.5],hs,cord,rn,ph,t,k:0};T.put=(a,b,r)=>{hs.setAttribute('transform',`translate(${a} ${b}) rotate(${r}) scale(${1-.22*abs(r)/68})`);T.pos=[a,b];cord.setAttribute('d',T.k?`M${px+7} ${py-3}Q${(px+a)/2+4} ${max(py-1,b+16)} ${a} ${b+5}`:'')};T.put(...T.rest,0)};
  scene(w,h.offsetTop+h.offsetHeight,()=>{table();S.on=false},async()=>{table();let rs=null;const {H,g,x,tw,px,py,rest,rn,ph}=T;try{
-  let ring=true,wr=false;const rf=()=>{const on=ring&&(S.t%1.1)<.7;if(on&&!wr)rs=S.snd('ring');wr=on;const a=on?sin(S.t*75)*5:0;ph.setAttribute('transform',`rotate(${a*.5} ${px} ${py})`);if(ring)T.put(rest[0],rest[1]-(on?abs(sin(S.t*37))*2:0),a);rn.setAttribute('opacity',on?.5+.5*sin(S.t*30):0)};S.fx.add(rf);
+  let ring=true,wr=false;const rf=()=>{const on=ring&&S.t<.7;if(on&&!wr)rs=S.snd('ring');wr=on;const a=on?sin(S.t*75)*5:0;ph.setAttribute('transform',`rotate(${a*.5} ${px} ${py})`);if(ring)T.put(rest[0],rest[1]-(on?abs(sin(S.t*37))*2:0),a);rn.setAttribute('opacity',on?.5+.5*sin(S.t*30):0)};S.fx.add(rf);
   await S.wait(.8);const m=S.man({x:S.out(),y:g.fl,h:H});await m.walk(x+tw+.2*H);
   S.svg.append(T.cord,T.hs);let tg=rest;m.tgL=()=>tg;const reach=t=>({...stand(t),gL:1,le:15,hy:.485,rx:.1,lx:-.07,hd:10});await m.to(reach,.35,.05);
   ring=false;rs&&rs.stop();S.snd('click');rn.setAttribute('opacity',0);ph.removeAttribute('transform');T.k=1;const ear=()=>[m.hp[0]-.015*H,m.hp[1]+.07*H];
