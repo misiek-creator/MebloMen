@@ -24,12 +24,16 @@ const drops=(S,p,fl)=>{for(let i=0;i<5;i++){const c=S.el('ellipse',{rx:1.5,ry:2,
 
 /* JAK PRACUJEMY – wpycha napis, pręży bicepsy, wychodzi */
 {let D=0;const h=[...document.querySelectorAll('#jak h2')].find(e=>/Jak pracujemy/.test(e.textContent));
-if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offsetTop+h.offsetHeight,()=>{D=innerWidth-h.parentElement.getBoundingClientRect().left-h.offsetLeft+20;h.style.transform='translateX('+D+'px)'},async()=>{
+if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offsetTop+h.offsetHeight,()=>{D=innerWidth-h.parentElement.getBoundingClientRect().left-h.offsetLeft+75;h.style.transform='translateX('+D+'px)'},async()=>{
  const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const ty=h.offsetTop+(h.offsetHeight-19)/2,off=.43*H;let edge=g.xr+D;const m=S.man({x:edge+off,y:g.fl,h:H,phi:180});
  m.tgR=()=>[edge+1,ty-2];m.tgL=()=>[edge+1,ty+4];m.push=1;m.set(()=>({...m.gait(m.v/H)(),gR:1,gL:1}),.01);
- await S.anim(innerWidth<700?4.2:5,u=>{const q=u+.017*sin(u*PI*8),p=1-Math.pow(1-cl(q),1.55),ne=g.xr+D*(1-p),dx=max(0,edge-ne);edge=ne;h.style.transform='translateX('+(edge-g.xr)+'px)';m.x=edge+off;m.v=mix(m.v,dx*60,.15);m.gait(m.v/H);m.ph+=dx/(m.C*H)});
- h.style.transform='';m.push=0;m.v=0;
+ /* drugi ciągnie z przodu, idąc tyłem */
+ const wl=g.w.getBoundingClientRect().left,le0=()=>edge-g.xr+g.x,pxx=()=>max(le0()-.47*H,-wl+.2*H),W2=S.man({x:pxx(),y:g.fl,h:H,phi:0});W2.back=true;W2.tgR=()=>[le0()+4,ty-1];W2.tgL=()=>[le0()+4,ty+5];
+ W2.set(()=>{const o=W2.gait(W2.v/H)();return {...o,hy:o.hy-.03,le:-17+3*sin(W2.ph*4*PI),hd:12,hx:-.03,gR:1,gL:1}},.01);
+ await S.anim(innerWidth<700?4.2:5,u=>{const q=u+.017*sin(u*PI*8),p=1-Math.pow(1-cl(q),1.55),ne=g.xr+D*(1-p),dx=max(0,edge-ne);edge=ne;h.style.transform='translateX('+(edge-g.xr)+'px)';m.x=edge+off;m.v=mix(m.v,dx*60,.15);m.gait(m.v/H);m.ph+=dx/(m.C*H);const nx=pxx(),d2=max(0,W2.x-nx);W2.x=nx;W2.v=mix(W2.v,d2*60,.15);W2.gait(W2.v/H);W2.ph+=d2/(W2.C*H)});
+ h.style.transform='';m.push=0;m.v=0;W2.v=0;W2.back=false;
+ const pd=(async()=>{await W2.to(()=>({hy:.455,le:-12,rx:.13,lx:-.1,gR:1,gL:1}),.2,.15);await W2.to(t=>({...stand(t),aR:30,aL:24,eR:20,eL:20}),.3,.25);await W2.to(t=>({...stand(t),hd:15*max(0,sin(t*8))}),.25,.8);await W2.walk(-wl-50,{v:1.7});W2.remove()})();
  await m.to(()=>({hy:.47,le:24,rx:.12,lx:-.16,lp:-14,aR:62,aL:58,eR:14,eL:18}),.25,.12);
  /* prostuje się i pręży bicepsy jak na siłowni: oba naraz, potem jeden – i spogląda na niego */
  m.turn(92);await m.to(t=>({...stand(t),sh:.012,rl:.085,ll:.085}),.35,.25);
@@ -39,7 +43,7 @@ if(h)h.parentElement.style.position='relative';if(h)scene(h.parentElement,h.offs
  m.set(t=>{fR=fL=.25+.75*fx(t);return {...wide,bR:mix(80,92,fR),bL:mix(80,92,fL),cR:mix(52,102,fR),cL:mix(52,102,fL),sh:.012*fR,hy:mix(.48,.492,fR),hd:mix(4,-6,fR)}},.35);await S.wait(T*2+.05);
  m.set(t=>{const q=.25+.75*fx(t);fL=q;fR=max(0,fR-.05);return {...wide,bL:mix(78,90,q),cL:mix(50,105,q),bR:44,cR:-88,ls:mix(-2,-9,q),ht:mix(4,13,q),hw:-42,hd:6,rl:.12,ll:.08,sh:.008*q}},.35);await S.wait(T*2-.1);
  S.anim(.25,u=>{fL=min(fL,1-u);fR=min(fR,1-u)});m.set(t=>({...stand(t),hd:9*max(0,sin(t*9))}),.35);await S.wait(.5);m.hold=null;bc.concat(fs).forEach(n=>n.remove());
- await m.to(stand,.3,.25);await m.leave()}finally{h.style.transform='';S.end()}})}
+ await m.to(stand,.3,.25);await Promise.all([m.leave(),pd])}finally{h.style.transform='';S.end()}})}
 
 /* O NAS – pierwszy wychyla się zza prawej krawędzi, rozgląda się, wychodzi, przywołuje drugiego; razem na środek, ukłon, wychodzą */
 atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
@@ -65,6 +69,12 @@ atHead('o-nas',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const bow2=K=>()=>{const O=K=='L'?'R':'L';return {le:52,hd:24,hx:-.08,hy:.482,rx:.05,lx:-.05,['a'+K]:34,['e'+K]:88,['b'+K]:4,['c'+K]:-30,['a'+O]:-34,['e'+O]:12,['b'+O]:22}};
  const act=async(p,k,K)=>{/* p wskazuje, k się kłania */p.set(show(K),.35);await S.wait(.65);k.turn(K=='L'?128:52);await S.wait(.15);await k.to(bow2(K),.5,.6);await k.to(stand,.45);k.turn(K=='L'?80:100);p.set(stand,.35);await S.wait(.4)};
  await act(a,b,'L');await act(b,a,'R');await S.wait(.15);
+ /* na koniec odwracają się: na plecach białe litery A i S */
+ [[a,'A'],[b,'S']].forEach(([m,l])=>{const x=S.el('text',{fill:'#fff','font-family':'Jost,sans-serif','font-weight':600,'font-size':.245*H,'text-anchor':'middle'});x.textContent=l;m.hold=()=>{const k=-sin(m.phi*PI/180);x.style.display=k>.4?'':'none';const n=m.aQ.aR[0],o=m.aQ.aL[0];x.setAttribute('transform',`translate(${(n[0]+o[0])/2} ${(n[1]+o[1])/2+.182*H}) scale(${max(.01,k)} 1)`)}});
+ const back=t=>({...stand(t),bR:17,bL:17,eR:6,eL:6,le:0,rl:.075,ll:.075});a.set(back,.4);b.set(back,.4);a.turn(270);b.turn(-90);await S.wait(.95);
+ /* obiema rękami pokazują na plecy: „tu, zobaczcie!” */
+ const here=d=>t=>{const q=.5+.5*sin(t*9+d),b1=mix(70,80,q),b2=mix(-34,-58,q);return {...back(t),aR:-14,aL:-14,eR:0,eL:0,bR:b1,bL:b1,cR:b2-b1,cL:b2-b1,ht:7*sin(t*4.5+d)}};
+ a.set(here(0),.35);b.set(here(.6),.35);await S.wait(2.5);a.set(back,.3);b.set(back,.3);await S.wait(.45);a.phi-=360;
  const q=b.leave();await S.wait(.25);await Promise.all([q,a.leave()])}finally{S.end()}});
 
 /* REALIZACJE – fotograf: dwa zdjęcia w lewo, dwa w prawo */
