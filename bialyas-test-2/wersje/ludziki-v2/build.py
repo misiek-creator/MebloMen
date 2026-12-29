@@ -1,7 +1,7 @@
 import re
 src=open('/home/claude/mb2/bialyas-test-2/wersje/index-ludziki-v1.html').read()
 i=src.find("window.__rp=("); j=src.rfind('</script>')
-s=src[:i]+open('/home/claude/lud/engine.js').read()+open('/home/claude/lud/scenes.js').read()+src[j:]
+s=src[:i]+'</script>\n<!--LUDZIKI--><script>'+open('/home/claude/lud/engine.js').read()+open('/home/claude/lud/scenes.js').read()+'</script><!--/LUDZIKI-->'+src[j+9:]
 L=s.split('\n'); out=[]
 drop=('#jak{overflow-x:clip}','.pullman .wvh{','#o-nas{overflow-x:clip}#o-nas .w','#galeria{overflow-x:clip}','.duomen .shk{','#kontakt{overflow-x:clip}',':is(.pullman,','.szafka .ico2{','.stol svg{','.duomen .wvh{','#bar{overflow:visible}','.barman .lk{','.pullman .wp{','.climb{')
 n=0

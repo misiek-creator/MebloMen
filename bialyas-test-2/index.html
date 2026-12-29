@@ -807,7 +807,8 @@ main section#kontakt{padding-bottom:clamp(28px,3.5vw,48px)!important}
 
 {const tb=document.querySelector('.totop');if(tb){let ht,hv=false;const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-40;const hide=()=>{if(!hv&&!atEnd())tb.classList.remove('on')};const u=()=>{const s=scrollY>innerHeight*.6;tb.classList.toggle('on',s);clearTimeout(ht);if(s)ht=setTimeout(hide,2000)};addEventListener('scroll',u,{passive:true});tb.addEventListener('mouseenter',()=>{hv=true});tb.addEventListener('mouseleave',()=>{hv=false;clearTimeout(ht);ht=setTimeout(hide,1200)});tb.addEventListener('touchend',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});tb.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))}}
 
-/* LUDZIKI 2 – szkielet z kolanami i łokciami; wersja 1: bialyas-test-2/wersje/index-ludziki-v1.html */
+</script>
+<!--LUDZIKI--><script>/* LUDZIKI 2 – szkielet z kolanami i łokciami; wersja 1: bialyas-test-2/wersje/index-ludziki-v1.html */
 const LUD=(()=>{
 const NS='http://www.w3.org/2000/svg',rad=Math.PI/180,{sin,cos,sqrt,abs,min,max,PI}=Math;
 const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
@@ -1226,6 +1227,6 @@ atHead('oferta',null,async h=>{const g=geo(h),H=g.H,S=new Stage(g.w);try{
  const go=()=>start().catch(e=>{if(e!==OBR)console.error(e)}),chk=()=>{if(pp.hidden){if(cur){cur.end();cur=null}}else if(!cur)go()};
  new MutationObserver(chk).observe(pp,{attributes:true,attributeFilter:['hidden']});znowu.push(()=>{if(cur)go()});chk()}}
 }
-</script>
+</script><!--/LUDZIKI-->
 </body>
 </html>

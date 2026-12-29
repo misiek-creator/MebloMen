@@ -1,0 +1,1 @@
+Pierwsza wersja strony (/bialyas-test/ i /kalkulator/) sprzed zastąpienia 29.12.2026. Commit wtyczki kasidomek: d0eeef2
