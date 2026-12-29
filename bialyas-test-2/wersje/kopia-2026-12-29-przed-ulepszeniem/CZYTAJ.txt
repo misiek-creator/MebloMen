@@ -1,0 +1,1 @@
+Stan z serwera z 29.12.2026 przed ulepszeniem animacji. Pliki *2.html to szablony wtyczki (kasidomek/templates), reszta to kasidomek/bialyas. Commit wtyczki: ff1e94f, wersja 1.79.0.

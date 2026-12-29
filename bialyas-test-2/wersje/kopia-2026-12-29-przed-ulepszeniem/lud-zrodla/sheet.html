@@ -1,0 +1,7 @@
+<body style="margin:0;background:#fff"><div id=b style="position:relative;width:1200px;height:760px"></div><style>.lud{position:absolute;left:0;top:0;overflow:visible}</style><script src="engine.js"></script><script>
+const S=new LUD.Stage(document.getElementById('b'));S.on=false;
+const row=(y,v,phi,n,o={})=>{for(let i=0;i<n;i++){const m=S.man({x:70+i*110,y,h:110,phi});m.gait(v);m.ph=i/n;m.push=o.push||0;m.pose=m.gait(v);m.bl=1;m.tick(.0001)}};
+row(140,1.6,180,10);row(290,3.9,0,10);row(440,2,180,10,{push:1});
+[180,150,120,90,60,30,0].forEach((p,i)=>{const m=S.man({x:70+i*110,y:590,h:110,phi:p});m.tick(0.0001)});
+for(let i=0;i<14;i++){const m=S.man({x:40+i*80,y:700,h:54,phi:180});m.ph=i/14;m.pose=m.gait(1.8);m.tick(.0001)}
+</script>
