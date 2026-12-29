@@ -1,0 +1,1 @@
+Wersja po ulepszeniu animacji, wgrana na serwer 29.12.2026. Commit wtyczki kasidomek: d0eeef2

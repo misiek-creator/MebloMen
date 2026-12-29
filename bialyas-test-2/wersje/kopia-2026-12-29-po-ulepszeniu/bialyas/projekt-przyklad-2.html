@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przykładowy projekt kuchni 2D – Studio Mebli BiałyAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Układ: biały arkusz z rysunkiem na szarym tle, pod nim legenda, założenia i lista punktów do potwierdzenia. */
+:root{
+  --bg:#e9edf0;
+  --panel:#ffffff;
+  --ink:#1b2430;
+  --muted:#586474;
+  --line:#c8d0d8;
+  --accent:#1f5f9e;
+  --flag:#c62828;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12171c; --panel:#1b222a; --ink:#e7ebf0; --muted:#a2adba; --line:#33404d; --accent:#7db4ea; --flag:#ff8a80;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12171c; --panel:#1b222a; --ink:#e7ebf0; --muted:#a2adba; --line:#33404d; --accent:#7db4ea; --flag:#ff8a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:10px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.tabs{display:flex;gap:8px}
+.note{margin:0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--panel);border-radius:4px;font-size:.92rem;max-width:70ch}
+.note:empty{display:none}
+.tab{font:inherit;font-size:.9rem;padding:6px 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{margin:0;font-size:1.35rem;font-weight:600;text-wrap:balance}
+.sub{margin:0;color:var(--muted);font-size:.9rem}
+.bar{display:flex;align-items:center;gap:10px;font-size:.9rem}
+.bar input{width:18px;height:18px;accent-color:var(--flag)}
+.bar input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* arkusz rysunku zawsze biały, jak papier */
+.sheet{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.sheet svg{display:block;width:100%;height:auto}
+.wall{fill:none;stroke:#1b2430;stroke-width:20;stroke-linejoin:miter}
+.cab{fill:#eef1f4;stroke:#1b2430;stroke-width:8;stroke-linejoin:round}
+.cdash{fill:none;stroke:#1b2430;stroke-width:5;stroke-dasharray:26 16}
+.bl{fill:url(#hatch);stroke:#1b2430;stroke-width:5}
+.front{fill:#3b4756}
+.col{fill:#cfd8e0;stroke:#1b2430;stroke-width:8}
+.thin{fill:none;stroke:#1b2430;stroke-width:5}
+.dash{fill:none;stroke:#586474;stroke-width:5;stroke-dasharray:30 20}
+.win{fill:#fff;stroke:#1b2430;stroke-width:5}
+.dim{stroke:#1f5f9e;stroke-width:5}
+.red .dim,.red .ext{stroke:#c62828}
+.red .dimt{fill:#c62828}
+.ext{stroke:#1f5f9e;stroke-width:3}
+.dimt{fill:#1f5f9e;font:500 58px 'IBM Plex Mono',ui-monospace,monospace}
+.t{fill:#1b2430;font:500 50px 'IBM Plex Sans',system-ui,sans-serif}
+.ts{fill:#586474;font:400 42px 'IBM Plex Sans',system-ui,sans-serif}
+.tsr{fill:#c62828;font:600 40px 'IBM Plex Sans',system-ui,sans-serif}
+.tb{fill:#1b2430;font:600 64px 'IBM Plex Sans',system-ui,sans-serif}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:14;stroke-linejoin:round}
+.water{fill:none;stroke:#1f5f9e;stroke-width:8}
+.waterf{fill:#1f5f9e}
+.fl circle{fill:#fff;stroke:#c62828;stroke-width:7}
+.fl text{fill:#c62828;font:600 54px 'IBM Plex Sans',system-ui,sans-serif}
+
+section.open{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+section.open h2{margin:0 0 4px;font-size:1.05rem;font-weight:600}
+section.open p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+#cut{margin-bottom:12px}
+ul.p{margin:0;padding-left:20px;font-size:.92rem}
+ul.p li{margin:4px 0}
+ol.q{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:q}
+ol.q li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.95rem}
+ol.q li::before{counter-increment:q;content:counter(q);width:26px;height:26px;border-radius:50%;border:2px solid var(--flag);color:var(--flag);font-weight:600;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+ol.q b,ul.p b{font-weight:600}
+ul.p{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{width:34px;height:20px;flex:none}
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0;font-size:.92rem}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0;font-family:var(--font-mono);font-size:.88rem}
+@media (max-width:520px){ .spec{grid-template-columns:1fr} .spec dd{margin-bottom:6px} }
+
+table.w{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 14px}
+table.w th,table.w td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.w th{font-weight:600;background:#f3f5f7}
+table.w td.n,table.w th.n{text-align:right;white-space:nowrap}
+table.w tr.tot td{font-weight:600;background:#f3f5f7}
+section.open h3{margin:16px 0 4px;font-size:.98rem;font-weight:600}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap">
+<style>.babar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:10px max(4vw,14px);background:#1d1d1b;color:#fff;font:600 15px Archivo,system-ui,sans-serif}
+.babar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}.babar a:hover{color:#b08a57}
+.babar .tel{background:#b08a57;border-radius:4px;padding:0 14px}.babar .tel:hover{color:#fff}
+.bainfo{max-width:1100px;margin:14px auto 0;padding:0 max(4vw,14px);font:15px/1.5 Archivo,system-ui,sans-serif;color:#5a5f6b}.bainfo b{color:#1d1d1b}
+/* przykład: tylko sam rzut */
+header .ctl,#note,main>section{display:none!important}
+/* tło i tytuł jak w przykładzie wizualizacji */
+html,body{background:#fbfaf7!important}
+header h1{font-family:Archivo,system-ui,sans-serif!important;font-stretch:112%;font-weight:800!important;font-size:clamp(26px,4vw,40px)!important;line-height:1.1;color:#1d1d1b!important;margin:6px 0 18px!important}
+header h1 span{font-stretch:100%;font-size:.7em;white-space:nowrap}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap">
+<style>/* styl jak strona BiałyAS test 2 */
+body{background:#fbfaf7!important;color:#1d1d1b!important;font-family:Jost,system-ui,sans-serif!important}
+.babar{background:#1d1d1b!important;font:500 13px Jost,system-ui,sans-serif!important;letter-spacing:.16em;text-transform:uppercase}
+.babar a:hover{color:#d9bf94!important}
+.babar .tel{background:#b08a57!important;border-radius:0!important}
+h1{font-family:Jost,system-ui,sans-serif!important;font-stretch:100%!important;font-weight:400!important;letter-spacing:.12em;text-transform:uppercase;color:#1d1d1b!important}
+h1 span{color:#6b6a66!important;letter-spacing:.06em}
+h1:after{content:"";display:block;width:56px;height:1px;background:#b08a57;margin-top:16px}
+.g img{border-radius:0!important;box-shadow:none!important}
+
+.sbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:#f2eee7;border-bottom:1px solid #e3dccf}
+.sbl{display:block;line-height:0}
+.sbar .logo{width:clamp(130px,17vw,200px);height:auto;display:block;overflow:visible}
+.smb{width:46px;height:46px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}.hb path{transform-box:fill-box;animation:hbw 2.4s ease-in-out infinite}.hb .h1{transform-origin:left center}.hb .h2{transform-origin:right center;animation-delay:.12s}.hb .h3{transform-origin:left center;animation-delay:.24s}@keyframes hbw{0%,45%,100%{transform:none}15%{transform:scaleX(.72)}30%{transform:scaleX(1.06)}}@media(prefers-reduced-motion:reduce){.hb path{animation:none}}
+.sdr{position:fixed;inset:0;z-index:60;visibility:hidden}
+.sdr.open{visibility:visible}
+.sdr-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s}
+.sdr.open .sdr-bg{opacity:1}
+.sdr-p{position:absolute;top:0;bottom:0;left:0;width:min(343px,88vw);background:#fff;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;transform:translateX(-100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);padding-top:20px}
+.sdr.open .sdr-p{transform:none}
+.smi{display:block;padding:20px 32px;border-top:1px solid #dde2ee;font:400 17px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#00154e;background:linear-gradient(110deg,currentColor 0 42%,#e8cf9e 50%,currentColor 58% 100%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.smi:hover{color:#b08a57}
+.sdr.open .smi{animation:tsh3 3s ease-in-out infinite;animation-delay:calc(.55s + var(--i,0)*.12s)}
+.sbtn{display:block;margin:22px 32px 8px;padding:14px;text-align:center;background:#b08a57;color:#fff;text-decoration:none;font:500 14px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.sdr-p small{margin:0 32px 24px;color:#6b6a66;font:14px Jost,sans-serif}
+@keyframes tsh3{0%{background-position:100% 0}50%,100%{background-position:0 0}}
+h1,h1 span,h2,h3{color:#00154e!important}
+@media(prefers-reduced-motion:reduce){.sdr.open .smi{animation:none}}
+.pvl .ltr{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:lu .8s cubic-bezier(.2,.8,.2,1.15) forwards}
+.pvl .studio{opacity:0;animation:sl .7s ease-out 1s forwards}
+.pvl .ln{fill:none;stroke:#b08a57;stroke-width:8.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--d,.6s) ease forwards}
+.pvl .knob{fill:#b08a57;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .45s cubic-bezier(.3,1.8,.5,1) forwards}
+.pvl .cab2{animation:settle .5s ease-out 2.35s}
+.pvl .sh{fill:none;stroke:#fff3d6;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:.07 1.2;stroke-dashoffset:.07;opacity:0}
+.pvl.live .sh{opacity:.95;animation:sweep 7s ease-in-out infinite}
+.pvl.live .sh.s2{animation-delay:.9s}
+.pvl.live .knob{transform:scale(1);animation:wink 7s ease-in-out infinite!important;animation-delay:var(--w,0s)!important}
+.pvl.live .cab2{animation:hop 7s ease-in-out 3.2s infinite}
+.pvl.live .ltr{animation:none;opacity:1}
+.pvl .shim{animation:shim 5s ease-in-out 1s infinite}
+@keyframes lu{from{opacity:0;transform:translateY(40px) scaleY(.6)}to{opacity:1;transform:none}}
+@keyframes sl{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes settle{40%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes sweep{0%{stroke-dashoffset:.07}35%,100%{stroke-dashoffset:-1.13}}
+@keyframes wink{0%,60%,100%{transform:scale(1)}66%{transform:scale(1.7)}72%{transform:scale(.9)}78%{transform:scale(1)}}
+@keyframes hop{0%,84%,100%{transform:none}88%{transform:translateY(-7px) rotate(-1.5deg)}92%{transform:none}95%{transform:translateY(-2px)}}
+@keyframes shim{0%{transform:translateX(0)}45%,100%{transform:translateX(860px)}}
+@media(prefers-reduced-motion:reduce){.pvl .ltr,.pvl .studio{opacity:1;animation:none}.pvl .ln{stroke-dashoffset:0;animation:none}.pvl .knob{transform:none;animation:none}.pvl .shim{animation:none;opacity:0}}
+header.sbar{flex-direction:row!important;gap:12px!important}
+header h1,header h1 span,main h1,main h1 span{color:#00154e!important}
+header h1{font-weight:400!important}
+main h1,header h1{font-size:clamp(14px,2.3vw,28px)!important;white-space:nowrap;letter-spacing:.1em!important;line-height:1.3!important}
+main h1 span,header h1 span{font-size:.75em!important}
+@media(max-width:700px){main h1,header h1{white-space:normal;font-size:3.6vw!important;letter-spacing:.05em!important}main h1 span,header h1 span{display:block;font-size:.85em!important;margin-top:4px}}
+main h1,header h1{width:fit-content!important;max-width:100%}
+main h1:after,header h1:after{width:calc(100% - .1em)!important}
+main h1:after,header h1:after{background:#b08a57!important;height:1px!important}
+.dct{display:flex;flex-direction:column;padding:22px 32px 28px;border-top:1px solid #dde2ee}
+.dct .dcl{font:500 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#00154e;opacity:.7;margin-top:12px}
+.dct .dcl:first-child{margin-top:0}
+.dct a{font:400 17px Jost,sans-serif;color:#00154e;text-decoration:none;margin-top:3px;letter-spacing:.03em}
+.dct a:hover{color:#b08a57}
+@media(max-width:700px){.mi,.smi{padding:14px 24px;font-size:14px}.mst{top:3px;right:10px;width:40px;height:40px}.msub{padding:0 24px 8px 36px}.msub a{padding:6px 0;font-size:12px}.dct{padding:14px 24px 18px}.dct a{font-size:15px}.dct .dcl{font-size:10px;margin-top:9px}}
+/*fs-1-mobile*/@media(max-width:700px){.note{font-size:calc(0.92rem - 1px)!important}.tab{font-size:calc(0.9rem - 1px)!important}h1{font-size:calc(1.35rem - 1px)!important}.sub{font-size:calc(0.9rem - 1px)!important}.bar{font-size:calc(0.9rem - 1px)!important}.dimt{font-size:calc(58px - 1px)!important}.t{font-size:calc(50px - 1px)!important}.ts{font-size:calc(42px - 1px)!important}.tsr{font-size:calc(40px - 1px)!important}.tb{font-size:calc(64px - 1px)!important}.fl text{font-size:calc(54px - 1px)!important}section.open h2{font-size:calc(1.05rem - 1px)!important}section.open p{font-size:calc(0.9rem - 1px)!important}ul.p{font-size:calc(0.92rem - 1px)!important}ol.q li{font-size:calc(0.95rem - 1px)!important}ol.q li::before{font-size:calc(0.85rem - 1px)!important}ul.p{font-size:calc(0.95rem - 1px)!important}.legend{font-size:calc(0.9rem - 1px)!important}.spec{font-size:calc(0.92rem - 1px)!important}.spec dd{font-size:calc(0.88rem - 1px)!important}table.w{font-size:calc(0.9rem - 1px)!important}section.open h3{font-size:calc(0.98rem - 1px)!important}.babar{font-size:calc(15px - 1px)!important}.bainfo{font-size:calc(15px - 1px)!important}header h1{font-size:calc(clamp(26px, 4vw, 40px) - 1px)!important}.babar{font-size:calc(13px - 1px)!important}.smi{font-size:calc(17px - 1px)!important}.sbtn{font-size:calc(14px - 1px)!important}.sdr-p small{font-size:calc(14px - 1px)!important}main h1, header h1{font-size:calc(clamp(14px, 2.3vw, 28px) - 1px)!important}@media (max-width: 700px){main h1, header h1{font-size:calc(3.6vw - 1px)!important}}.dct .dcl{font-size:calc(11px - 1px)!important}.dct a{font-size:calc(17px - 1px)!important}@media (max-width: 700px){.mi, .smi{font-size:calc(14px - 1px)!important}}@media (max-width: 700px){.msub a{font-size:calc(12px - 1px)!important}}@media (max-width: 700px){.dct a{font-size:calc(15px - 1px)!important}}@media (max-width: 700px){.dct .dcl{font-size:calc(10px - 1px)!important}}}
+</style>
+</head>
+<body>
+<header class="sbar"><a class="sbl" href="/bialyas-test-2/" aria-label="Studio Mebli BiałyAS – strona główna"><svg class="logo pvl" viewBox="-4 -4 991 199" role="img" aria-label="Studio Mebli BiałyAS">
+   <image class="ltr" href="logo/nB.png" x="0" y="0" width="173" height="180" style="animation-delay:0s"/>
+   <image class="ltr" href="logo/nI.png" x="210" y="63" width="19" height="117" style="animation-delay:.15s"/>
+   <image class="ltr" href="logo/nA.png" x="246" y="64" width="131" height="116" style="animation-delay:.27s"/>
+   <image class="ltr" href="logo/nL.png" x="373" y="64" width="130" height="116" style="animation-delay:.39s"/>
+   <image class="ltr" href="logo/nY.png" x="504" y="64" width="124" height="116" style="animation-delay:.51s"/>
+   <image class="studio" href="logo/nst.png" x="215" y="4" width="395" height="45"/>
+   <g><path class="ln" pathLength="1" d="M652 186V12H798V186" style="--d:.9s;animation-delay:1.1s"/><path class="sh" pathLength="1" d="M652 186V12H798V186"/><path class="ln" pathLength="1" d="M670 118H783" style="--d:.4s;animation-delay:1.8s"/><circle class="knob" cx="772.5" cy="36.5" r="6.8" style="animation-delay:2.15s"/></g>
+   <g class="cab2"><path class="ln" pathLength="1" d="M977 50V12H835V82H977V152H835V135" style="--d:1.1s;animation-delay:1.35s"/><path class="sh s2" pathLength="1" d="M977 50V12H835V82H977V152H835V135"/><path class="ln" pathLength="1" d="M861 157L846 186" style="--d:.25s;animation-delay:2.4s"/><path class="ln" pathLength="1" d="M955 157L970 186" style="--d:.25s;animation-delay:2.4s"/><circle class="knob" cx="909" cy="48.5" r="6.8" style="animation-delay:2.55s"/><circle class="knob" cx="908.5" cy="115" r="6.8" style="animation-delay:2.7s"/></g>
+  <defs><linearGradient id="gsh3" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="msh3" maskUnits="userSpaceOnUse" x="-4" y="-4" width="991" height="199" style="mask-type:alpha"><image href="logo/nB.png" x="0" y="0" width="173" height="180"/><image href="logo/nI.png" x="210" y="63" width="19" height="117"/><image href="logo/nA.png" x="246" y="64" width="131" height="116"/><image href="logo/nL.png" x="373" y="64" width="130" height="116"/><image href="logo/nY.png" x="504" y="64" width="124" height="116"/><image href="logo/nst.png" x="215" y="4" width="395" height="45"/></mask></defs><g mask="url(#msh3)"><g transform="skewX(-18)"><rect class="shim" x="-120" y="-10" width="110" height="210" fill="url(#gsh3)"/></g></g></svg></a><button class="smb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sdr"><svg class="hb" width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#b08a57" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="h1" d="M3 6h24"/><path class="h2" d="M9 12h18"/><path class="h3" d="M3 18h24"/></svg></button></header>
+<div class="sdr" id="sdr" aria-hidden="true"><div class="sdr-bg"></div><nav class="sdr-p" aria-label="Menu"><a class="smi" href="/bialyas-test-2/#start" style="--i:0">Strona główna</a><a class="smi" href="/bialyas-test-2/#oferta" style="--i:1">Oferta</a><a class="smi" href="/bialyas-test-2/#galeria" style="--i:2">Galeria</a><a class="smi" href="/bialyas-test-2/#jak" style="--i:3">Jak pracujemy</a><a class="smi" href="/bialyas-test-2/#o-nas" style="--i:4">O nas</a><a class="smi" href="/bialyas-test-2/#kontakt" style="--i:5">Kontakt</a><a class="smi" href="/kalkulator-2/" style="--i:6">Kalkulator szaf pod skos</a><div class="dct"><span class="dcl">Telefon</span><a href="tel:+48664158218">+48 664 158 218</a><span class="dcl">E-mail</span><a href="mailto:meble@bialyas.pl">meble@bialyas.pl</a></div></nav></div>
+<main>
+  <header>
+    <h1>Przykładowy projekt kuchni 2D <span style="font-weight:400">(koszt 50 zł)</span></h1>
+    <div class="ctl">
+      <label class="bar"><input type="checkbox" id="toggle"> Otwórz zmywarkę</label>
+      <div class="tabs" role="group" aria-label="Wersja rysunku">
+        <button type="button" class="tab" id="tab1" aria-pressed="true">Wersja 1</button>
+        <button type="button" class="tab" id="tab2" aria-pressed="false">Wersja 2</button>
+      </div>
+    </div>
+    <p class="note" id="note"></p>
+  </header>
+
+  <div class="sheet" id="plan" role="img" aria-label="Rzut kuchni Kuchnia z zabudową: blaty o głębokości 600 w kształcie litery C, prawy ciąg z lodówką w zabudowie, płytą indukcyjną, ciąg pod ścianą z wodą ze zlewem i szafką narożną, wyspa ze zmywarką"></div>
+
+  <section class="open">
+    <h2>Legenda</h2>
+    <div class="legend">
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="32" height="18" fill="#dfe5ea" stroke="#1b2430" stroke-width="1.5"/></svg>blat 600</span>
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="32" height="18" fill="none" stroke="#1b2430" stroke-width="1.5" stroke-dasharray="4 3"/></svg>korpus 560 pod blatem</span>
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="7" width="32" height="6" fill="#3b4756"/></svg>front 20</span>
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><defs><pattern id="lh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#586474" stroke-width="1.2"/></pattern></defs><rect x="1" y="1" width="32" height="18" fill="url(#lh)" stroke="#1b2430" stroke-width="1.5"/></svg>blenda lub narożnik zamknięty</span>
+      <span><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="32" height="18" fill="#cfd8e0" stroke="#1b2430" stroke-width="2"/></svg>słupek do sufitu</span>
+    </div>
+  </section>
+
+  <section class="open">
+    <h2>Rozkrój blatu</h2>
+    <p id="cutinfo"></p>
+    <div class="sheet" id="cut"></div>
+    <ul class="p" id="cutlist"></ul>
+  </section>
+
+</main>
+
+<script>
+/* Dane rysunku w mm. Układ jak na szkicu: oś X w prawo, oś Y w dół,
+   ściana z wodą na Y = 0, jej początek (róg ze ścianą na północ) w punkcie 0,0. */
+const PLAN_V1 = {
+  width: 2215,                                   // długość ściany z wodą
+  depth: 600,                                    // głębokość wszystkich blatów (litera C)
+  carcass: 560, front: 20,                       // korpus 560 + front 20 + uchwyt 20 = blat 600
+  northWall: { length: 640 },                    // ściana w górę z początku ściany z wodą, długość do ustalenia
+  island: { x: -200, len: 1350, overhang: 200, radius: 150, extra: 320 }, // extra: blat wysunięty 20 w stronę salonu (płyta 18 za zmywarką) // wyspa: 200 za ścianą na północ, 200 za ścianą z wodą
+  niche: { x: 1615, w: 600, h: 385 },            // prostokąt nad linią ściany
+  window: { y: 2160, x0: 60, cornerToWindow: 1097 }, // 2160 = długość prawej ściany, 1097 = od rogu przy lodówce do okna
+  water: { from: 0, offset: 800 },               // 800 liczone od ściany na północ
+
+  /* Zabudowa: długości elementów w mm wzdłuż każdego ciągu, suma musi dać długość ciągu. */
+  rightRun: [                                    // od ściany z wodą (Y = 0) w stronę okna
+    { t: 'corner', len: 560 },                   // koniec szafki narożnej z ciągu pod ścianą
+    { t: 'blenda', len: 50 },
+    { t: 'cab',    len: 614, label: 'płyta indukcyjna 614', hob: true },
+    { t: 'cab',    len: 300, label: 'szafka szuflady 300', drawers: true },
+    { t: 'blenda', len: 18, tall: true },
+    { t: 'fridge', len: 600 },
+    { t: 'blenda', len: 18, tall: true } ],
+  bar: [                                         // pod ścianą z wodą, od frontu wyspy (X rośnie)
+    { t: 'blenda', len: 50 },                        // blenda przy narożniku zamkniętym wyspy (tylko na froncie)
+    { t: 'cab',    len: 597.5, label: '' },          // front szafki lewej
+    { t: 'blind',  len: 597.5 },                     // front szafki narożnej ślepej (taki sam)
+    { t: 'blenda', len: 50 },                        // blenda przy płycie indukcyjnej
+    { t: 'dead',   len: 560 } ],                     // ślepa część szafki w rogu
+  left:  { kind: 'nerka', len: 1000 },             // szafka lewa: narożna ślepa 1000 z nerką, wchodzi w narożnik zamknięty wyspy
+  right: { kind: 'sink' },                          // szafka narożna przy płycie: zlew (komora po lewej, ociekacz po prawej)
+  dishwasher: { model: 'Bosch SMV24AX02E', depthOpen: 1150, depth: 550, door: 580 },  // front nieruchomy na drzwiach (zwykły zawias, nie Vario); 1150 przy 90° od tyłu urządzenia; urządzenie cofnięte 10 od lica frontów → wysięg od lica 1150 − 570 = 580
+  islandRun: [                                   // wyspa, od ściany z wodą (Y rośnie)
+    { t: 'dead',   len: 560 },
+    { t: 'blenda', len: 50 },
+    { t: 'cab',    len: 600, label: 'zmywarka 600' },
+    { t: 'blenda', len: 18 },                    // od strony wejścia do kuchni
+    { t: 'free',   len: 122 } ]                  // nawis blatu za ostatnią blendą, bez korpusu
+};
+
+PLAN_V1.panels = true;                                   // obudowa płytą 18 od salonu
+const PLAN_V2 = JSON.parse(JSON.stringify(PLAN_V1));   // wersja 2: kopia wersji 1, zmywarka przy ścianie z wodą, nerka na wyspie
+PLAN_V2.mode = 'dwwall';
+PLAN_V2.left = null;
+PLAN_V2.bar = [ {t:'blenda',len:50}, {t:'cab',len:600,label:'płyta indukcyjna 600',hob:true}, {t:'cab',len:595,label:'szuflady 595'}, {t:'blenda',len:50,blf:true}, {t:'dead',len:560} ];   // sum 1855
+PLAN_V2.rightRun = [ {t:'corner',len:560}, {t:'blenda',len:50}, {t:'cab',len:464,label:'zlew',sinkc:true}, {t:'cab',len:450,label:'zmywarka 450',dw:true},
+                     {t:'blenda',len:18,tall:true}, {t:'fridge',len:600}, {t:'blenda',len:18,tall:true} ];   // sum 2160
+PLAN_V1.mode = 'dwbar';
+PLAN_V1.left = null;
+PLAN_V1.bar = [ {t:'blenda',len:18}, {t:'cab',len:600,label:'zmywarka 600',dw:true}, {t:'blind',len:627}, {t:'blenda',len:50}, {t:'dead',len:560} ];   // sum 1855
+PLAN_V1.islandRun = [ {t:'dead',len:560}, {t:'blenda',len:50}, {t:'nfront',len:597.5}, {t:'blenda',len:18}, {t:'free',len:124.5} ];   // sum 1350
+PLAN_V2.dishwasher = { model:'zmywarka 45 cm', depthOpen:1150, depth:550, door:580 };
+PLAN_V2.islandRun = [ {t:'dead',len:560}, {t:'blenda',len:50}, {t:'nfront',len:597.5}, {t:'blenda',len:18}, {t:'free',len:124.5} ];   // sum 1350
+                                   // obudowa płytą 18 od salonu: tył zmywarki i pustego narożnika, boki                              // blat wyspy wysunięty na salon: 220 → 520 za ścianą, korpusy i fronty bez zmian
+
+function build(P, ver){
+  let s = '';
+  const add = x => { s += x; };
+  const L = (x1,y1,x2,y2,c) => add(`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
+  const T = (x,y,t,c,rot) => add(`<text class="${c||'t'}" x="${x}" y="${y}" text-anchor="middle"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`);
+  const R = (x,y,w,h,c) => add(`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`);
+
+  // wymiar równoległy do odcinka p1-p2, linia wymiarowa przesunięta o off (dodatni = w górę / w prawo)
+  function dim(p1,p2,off,label){
+    const dx=p2[0]-p1[0], dy=p2[1]-p1[1], len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len;
+    const nx=uy, ny=-ux, sg=off>=0?1:-1;
+    const a=[p1[0]+nx*off,p1[1]+ny*off], b=[p2[0]+nx*off,p2[1]+ny*off];
+    [[p1,a],[p2,b]].forEach(([p,q])=>{
+      L(p[0]+nx*sg*25,p[1]+ny*sg*25,q[0]+nx*sg*40,q[1]+ny*sg*40,'ext');
+    });
+    L(a[0]-ux*30,a[1]-uy*30,b[0]+ux*30,b[1]+uy*30,'dim');
+    let ang=Math.atan2(dy,dx)*180/Math.PI; if(ang>89||ang<-91) ang-=180;
+    [a,b].forEach(p=>add(`<line class="dim" x1="${p[0]-28}" y1="${p[1]+28}" x2="${p[0]+28}" y2="${p[1]-28}" transform="rotate(${ang} ${p[0]} ${p[1]})"/>`));
+    const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+    add(`<text class="dimt halo" x="${mx}" y="${my-18}" text-anchor="middle" transform="rotate(${ang} ${mx} ${my})">${label}</text>`);
+  }
+
+  const WW=P.mode==='dwwall';
+  const W=P.width, D=P.depth, I=P.island, cs=P.carcass, ft=P.front;
+  const xr=W, wy=P.window.y;
+  const rx0=xr-D;                                       // lewa krawędź blatu prawego ciągu
+  const ix0=I.x, ix1=I.x+D, iTop=-I.overhang, iBot=I.len, r=I.radius, wx0=ix0-(I.extra||0);   // wx0: krawędź blatu wyspy od salonu
+  const waterX=P.water.from+P.water.offset;
+  const aisle=rx0-ix1;
+  const wx1=xr-P.window.cornerToWindow;
+  const fpR=xr-cs, fpI=ix0+cs;                          // płaszczyzny frontów: prawy ciąg (X) i wyspa (X); ciąg pod ścianą ma Y = cs
+
+  // kontrola sum: każdy ciąg musi mieć dokładnie swoją długość
+  const sum = a => a.reduce((t,g)=>t+g.len,0);
+  if (sum(P.rightRun)!==wy)      throw new Error('Prawy ciąg: '+sum(P.rightRun)+' zamiast '+wy);
+  if (sum(P.bar)!==xr-fpI)       throw new Error('Ciąg pod ścianą: '+sum(P.bar)+' zamiast '+(xr-fpI));
+  if (sum(P.islandRun)!==iBot)   throw new Error('Wyspa: '+sum(P.islandRun)+' zamiast '+iBot);
+  const tallLen = P.rightRun.filter(g=>g.t==='fridge'||g.tall).reduce((t,g)=>t+g.len,0);
+  const yT = wy-tallLen;                                // koniec blatu prawego ciągu (początek słupka)
+
+  add('<defs><pattern id="hatch" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="40" stroke="#586474" stroke-width="5"/></pattern></defs>');
+
+  /* --- blaty: jedna bryła w kształcie litery C (wyspa + blat pod ścianą z wodą + prawy ciąg) --- */
+  add(`<rect class="dash" x="${P.niche.x}" y="${-P.niche.h}" width="${P.niche.w}" height="${P.niche.h}"/>`);
+  add(`<path class="cab" d="M${wx0},${iBot-r} L${wx0},${iTop+r} Q${wx0},${iTop} ${wx0+r},${iTop} L0,${iTop} L0,0 L${xr},0 L${xr},${yT} L${rx0},${yT} L${rx0},${D} L${ix1},${D} L${ix1},${iBot} L${wx0+r},${iBot} Q${wx0},${iBot} ${wx0},${iBot-r} Z"/>`);
+
+  /* --- szafki pod blatem --- */
+  // prawy ciąg: fronty od strony zachodniej
+  if(WW){ const sl=P.rightRun.find(e=>e.sinkc), bl=P.rightRun.slice(0,P.rightRun.indexOf(sl)+1).reduce((t,e)=>t+e.len,0);
+    add(`<rect x="${fpR}" y="0" width="${cs}" height="${bl}" style="fill:#eef1f4;stroke:#1b2430;stroke-width:7"/>`); }
+  let y=0;
+  P.rightRun.forEach(g=>{
+    const y1=y+g.len, cy=(y+y1)/2;
+    if(g.t==='cab'){
+      R(fpR,y,cs,g.len,'cdash'); R(fpR-ft,y+3,ft,g.len-6,'front');
+      if(g.hob){   // płyta indukcyjna z góry: 4 pola grzewcze
+        const hx0=fpR+25, hx1=xr-35, hL=580, hy0=cy-hL/2;
+        add(`<rect x="${hx0}" y="${hy0}" width="${hx1-hx0}" height="${hL}" rx="14" style="fill:#2b3440;stroke:#1b2430;stroke-width:5"/>`);
+        const cxA=hx0+(hx1-hx0)*0.27, cxB=hx0+(hx1-hx0)*0.73;
+        [[cxA,hy0+115,85],[cxB,hy0+115,70],[cxA,hy0+hL-115,70],[cxB,hy0+hL-115,85]].forEach(([x,yy,rr])=>
+          add(`<circle cx="${x}" cy="${yy}" r="${rr}" style="fill:none;stroke:#e6ebf0;stroke-width:6"/>`));
+        add(`<text x="${(hx0+hx1)/2}" y="${cy-8}" text-anchor="middle" style="fill:#fff;font:500 44px 'IBM Plex Sans',sans-serif">płyta indukcyjna</text>`);
+        add(`<text x="${(hx0+hx1)/2}" y="${cy+48}" text-anchor="middle" style="fill:#fff;font:500 44px 'IBM Plex Sans',sans-serif">${g.len}</text>`);
+      } else if(g.drawers){ T(xr-cs/2-12,cy,'szafka','t',-90); T(xr-cs/2+50,cy,'szuflady '+g.len,'ts',-90); }
+      else T(xr-cs/2+19,cy,g.label,'t',-90);
+    } else if(g.t==='blenda' && !g.tall){
+      R(fpR,y,cs,g.len,'bl'); R(fpR-ft,y+3,ft,g.len-6,'front');
+    } else if(g.t==='blenda'){
+      R(fpR-ft,y,cs+ft,g.len,'bl');
+    } else if(g.t==='fridge'){
+      R(fpR-ft,y,cs+ft,g.len,'col');
+      T(xr-cs/2-45+19,cy,'lodówka 600','t',-90);
+      T(xr-cs/2+45+15,cy,'w zabudowie, do sufitu','ts',-90);
+    }
+    y=y1;
+  });
+  // ciąg pod ścianą z wodą: fronty od strony południowej
+  let x=fpI, deadCx=0;
+  P.bar.forEach((g,i)=>{
+    const x1=x+g.len, cx=(x+x1)/2;
+    const inBlind = i>0 && P.bar.slice(0,i).some(e=>e.t==='blind');   // blenda i część ślepa należą do szafki narożnej
+    if(g.t==='blenda' && (inBlind||g.blf)){ R(x,cs,g.len,ft,'bl'); }                // blenda tylko na froncie, bez linii w głąb szafki
+    else if(g.t==='blenda' && P.left && i===0){ R(x,cs,g.len,ft,'bl'); }
+    else if(g.t==='blenda'){ R(x,0,g.len,cs,'bl'); R(x+3,cs,g.len-6,ft,'front'); }
+    else if(g.t==='cab'){ if(!(P.left && i===1)) R(x,0,g.len,cs,'cdash'); R(x+3,cs,g.len-6,ft,'front');
+      if(g.hob){ const hx0=x+10, hx1=x1-10, hy0=30, hy1=530, hw=hx1-hx0;
+        add(`<rect x="${hx0}" y="${hy0}" width="${hw}" height="${hy1-hy0}" rx="14" style="fill:#2b3440;stroke:#1b2430;stroke-width:5"/>`);
+        [[hx0+hw*0.25,hy0+105,70],[hx0+hw*0.75,hy0+105,60],[hx0+hw*0.25,hy1-105,60],[hx0+hw*0.75,hy1-105,70]].forEach(([cx2,cy2,rr])=>add(`<circle cx="${cx2}" cy="${cy2}" r="${rr}" style="fill:none;stroke:#e6ebf0;stroke-width:6"/>`));
+        add(`<text x="${(hx0+hx1)/2}" y="272" text-anchor="middle" style="fill:#fff;font:500 44px 'IBM Plex Sans',sans-serif">płyta indukcyjna</text>`);
+        add(`<text x="${(hx0+hx1)/2}" y="326" text-anchor="middle" style="fill:#fff;font:500 44px 'IBM Plex Sans',sans-serif">${g.len}</text>`);
+      } else if(g.label) T(cx,300,g.label,'t'); }
+    else if(g.t==='blind'){ const span=P.bar.slice(i).reduce((t,e)=>t+e.len,0); R(x,0,span,cs,'cdash'); R(x+3,cs,g.len-6,ft,'front'); }
+    else if(g.t==='dead'){ deadCx=cx; }
+    x=x1;
+  });
+  // wyspa: fronty od strony wschodniej
+  let yi=0;
+  P.islandRun.forEach(g=>{
+    const y1=yi+g.len, cy=(yi+y1)/2;
+    if(g.t==='dead'){ R(ix0,yi,cs,g.len,'bl'); if(!P.mode) T(ix0+cs/2+19,cy,'narożnik zamknięty','t halo',-90); }
+    else if(g.t==='blenda'){ R(ix0,yi,cs,g.len,'bl'); R(fpI,yi+3,ft,g.len-6,'front'); }
+    else if(g.t==='cab'){ R(ix0,yi,cs,g.len,'cdash'); R(fpI,yi+3,ft,g.len-6,'front'); T(ix0+cs/2+19,cy,g.label,'t',-90); }
+    else if(g.t==='nfront'){ R(fpI,yi+3,ft,g.len-6,'front'); }
+    else if(g.t==='free'){ T(ix0+cs/2+15,cy,'nawis','ts',-90); }
+    yi=y1;
+  });
+
+  if(P.left || P.mode){
+    const kidney=(cx,top,bot,w)=>{ const H=bot-top, x0=cx-w/2, x1=cx+w/2, yM=top+H*0.5, dY=top+H*0.7;
+      return `M${x0},${yM} C${x0},${top-H*0.1} ${x1},${top-H*0.1} ${x1},${yM} C${x1},${bot+H*0.18} ${cx+w*0.3},${bot-H*0.02} ${cx+w*0.12},${dY+H*0.02} C${cx+w*0.05},${dY-H*0.02} ${cx-w*0.05},${dY-H*0.02} ${cx-w*0.12},${dY+H*0.02} C${cx-w*0.3},${bot-H*0.02} ${x0},${bot+H*0.18} ${x0},${yM} Z`; };
+    const sy0=70, sy1=530;
+    const drainer=(d0,d1)=>{ add(`<rect x="${d0}" y="${sy0}" width="${d1-d0}" height="${sy1-sy0}" rx="12" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      for(let i=1;i<=6;i++){ const gy=sy0+i*(sy1-sy0)/7; add(`<line x1="${d0+22}" y1="${gy}" x2="${d1-22}" y2="${gy}" style="stroke:#8a96a3;stroke-width:4"/>`); }
+      T((d0+d1)/2+16,(sy0+sy1)/2,'ociekacz','ts',-90); };
+    const bowl=(f0,fl)=>{ const bw=440, b0=f0+(fl-bw)/2;
+      add(`<rect x="${b0}" y="${sy0}" width="${bw}" height="${sy1-sy0}" rx="40" style="fill:#e3edf6;stroke:#1b2430;stroke-width:5"/>`);
+      add(`<circle cx="${b0+bw/2}" cy="${(sy0+sy1)/2+60}" r="26" style="fill:#fff;stroke:#1b2430;stroke-width:4"/>`);
+      T(b0+bw/2,(sy0+sy1)/2-60,'komora','t'); return [b0,b0+bw]; };
+    // nerka narożna (jak Rejs Corner Optima): półka tylna wzdłuż ściany + półka na drzwiach, cień po otwarciu (wysuw o 85°)
+    // kształty w mm, oś X od otwieranego końca szafki w głąb (ujemne), oś Y od ściany
+    const NR=[[-943,377],[-926,265],[-851,140],[-739,70],[-614,61],[-488,98],[-405,78],[-321,50],[-195,61],[-98,112],[-50,195],[-56,293],[-112,307],[-195,265],[-307,237],[-432,237],[-530,279],[-586,363],[-614,424],[-725,441],[-865,435],[-926,413]], NC=[[-567,511],[-590,469],[-575,423],[-525,350],[-461,287],[-395,250],[-337,264],[-283,297],[-246,294],[-190,283],[-138,303],[-70,360],[-32,426],[-20,495],[-42,535],[-79,538],[-145,506],[-223,487],[-311,482],[-406,484],[-480,503],[-531,518]], NO=[[-572,391],[-544,321],[-474,293],[-335,279],[-195,293],[-84,335],[-42,419],[-28,516],[14,558],[84,614],[112,698],[112,837],[70,949],[0,1032],[-70,1046],[-112,1004],[-139,893],[-195,781],[-279,670],[-377,558],[-474,488],[-544,441]];
+    const spath=pts=>{ const n=pts.length; let d=`M${pts[0][0]},${pts[0][1]}`;
+      for(let i=0;i<n;i++){ const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+        d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(0)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(0)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(0)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(0)} ${p2[0]},${p2[1]}`; }
+      return d+'Z'; };
+    const nerka=(ox,dir)=>{ const m=pts=>pts.map(([u,v])=>[ox+dir*u,v]);
+      add(`<path d="${spath(m(NO))}" style="fill:rgba(31,95,158,.12);stroke:#1f5f9e;stroke-width:6;stroke-dasharray:24 14"/>`);
+      add(`<path d="${spath(m(NR))}" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      add(`<path d="${spath(m(NC))}" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      T(ox+dir*(-650),250,'nerka','t');
+      T(ox+dir*40,900,'nerka po otwarciu','ts'); };
+
+    // szafka lewa: wchodzi w narożnik zamknięty wyspy, wyraźny korpus
+    if(P.left){
+    const L0=P.left.len, fz0=fpI+P.bar[0].len, fl=P.bar[1].len, sx1=fz0+fl, sx0=sx1-L0;
+    add(`<rect x="${sx0}" y="0" width="${L0}" height="${cs}" style="fill:#eef1f4;stroke:#1b2430;stroke-width:7"/>`);
+    R(fz0+3,cs,fl-6,ft,'front'); R(fpI,cs,P.bar[0].len,ft,'bl');
+    dim([sx0,0],[sx1,0],190,String(L0));
+    if(P.left.kind==='sink'){
+      T((sx0+sx1)/2,52,'szafka zlew '+L0,'ts');
+      drainer(sx0+14,fpI-12); bowl(fz0,fl);
+    } else {
+      T((sx0+sx1)/2,52,'szafka narożna ślepa '+L0,'ts');
+      nerka(sx1,1);
+    }
+
+    // szafka prawa: narożna ślepa przy płycie
+    const rf0=sx1, rfl=P.bar[2].len, rf1=rf0+rfl;
+    const rightLen=P.bar.slice(2).reduce((t,e)=>t+e.len,0);
+    if(P.right.kind==='nerka'){
+      T(rf0+rfl/2,52,'szafka narożna ślepa','ts');
+      nerka(rf0,-1);
+    } else {
+      T(rf0+rightLen/2,52,'szafka ze zlewem '+String(rightLen).replace('.',','),'ts');
+      const [,b1]=bowl(rf0,rfl); drainer(b1+20,b1+420);
+    }
+    }
+    if(P.mode==='dwbar'){
+      const bi=P.bar.findIndex(e=>e.t==='blind'), rf0=fpI+sum(P.bar.slice(0,bi)), rfl=P.bar[bi].len, rtl=rfl+P.bar[bi+1].len+P.bar[bi+2].len;
+      T(rf0+rtl/2,52,'szafka ze zlewem '+rtl,'ts');
+      const [,b1]=bowl(rf0,rfl); drainer(b1+20,b1+420);
+    }
+    if(P.mode){
+      if(WW){
+      // zlew w narożnej szafce na prawym ciągu (obrót: wzdłuż ciągu = Y, głębokość od ściany = w lewo od xr)
+      const sl=P.rightRun.find(e=>e.sinkc), si=P.rightRun.indexOf(sl), f0=sum(P.rightRun.slice(0,si)), fl=sl.len;
+      add(`<g transform="matrix(0,1,-1,0,${xr},0)">`);
+      const [b0,b1]=bowl(f0,fl); drainer(b0-420,b0-20);
+      add('</g>');
+      T(xr-30,(f0+fl)/2,'szafka ze zlewem '+(f0+fl),'ts',-90);
+      }
+      const oy=sum(P.islandRun.slice(0,3)), L0=1000, oy0=oy-L0;
+      add(`<rect x="${ix0}" y="${oy0}" width="${cs}" height="${L0}" style="fill:#eef1f4;stroke:#1b2430;stroke-width:7"/>`);
+      const mI=pts=>pts.map(([u,v])=>[ix0+v,oy+u]);
+      add(`<path d="${spath(mI(NO))}" style="fill:rgba(31,95,158,.12);stroke:#1f5f9e;stroke-width:6;stroke-dasharray:24 14"/>`);
+      add(`<path d="${spath(mI(NR))}" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      add(`<path d="${spath(mI(NC))}" style="fill:#fff;stroke:#1b2430;stroke-width:5"/>`);
+      T(ix0+250,oy-650,'nerka','t');
+      T(ix0+30,(oy0+oy)/2,'szafka narożna ślepa '+L0,'ts',-90);
+      T(ix0+520,oy+150,'nerka po otwarciu','ts');
+      if(P.mode) T(ix0+cs/2+19,oy0/2,'narożnik','ts',-90);
+      dim([wx0,oy0],[wx0,oy],-390,String(L0));
+    }
+  }
+
+  /* --- obudowa wyspy płytą 18 od strony salonu (tył, bok przy ścianie, bok zmywarki od wejścia) --- */
+  if(P.panels){
+    const pt=18;
+    let yEnd=0, lastB=0; for(const g of P.islandRun){ yEnd+=g.len; if(g.t==='blenda' && yEnd>cs+100){ lastB=g.len; break; } }   // koniec boku od wejścia
+    const yb0=yEnd-lastB;
+    R(ix0-pt,-pt,pt,yEnd+pt,'front');                   // tył: za narożnikiem zamkniętym i zmywarką
+    R(ix0-pt,-pt,-(ix0-pt),pt,'front');                 // bok przy ścianie z wodą (od salonu do ściany)
+    R(ix0,yb0,cs,yEnd-yb0,'front');                     // bok zmywarki od strony wejścia
+    T(ix0-pt-40,(yEnd)/2,'obudowa płytą 18 od salonu','ts',-90);
+  }
+
+  /* --- szafki górne: od lewej ściany z wodą wzdłuż ściany, skręt o 90° w prawy ciąg, do boku słupka lodówki --- */
+  { const UD=300;
+    add(`<path d="M0,0 L${xr},0 L${xr},${yT} L${xr-UD},${yT} L${xr-UD},${UD} L0,${UD} Z" style="fill:none;stroke:#7a4e00;stroke-width:8;stroke-dasharray:50 26"/>`);
+    T(1000,-45,'szafki górne, głębokość '+UD,'ts'); }
+  /* --- łączenia blatu --- */
+  if(WW){
+    add(`<path d="M${ix1},0 L${ix1},${D} M${rx0},0 L${rx0},${D}" style="stroke:#c62828;stroke-width:9;stroke-dasharray:40 22;fill:none"/>`);
+    T(ix1+25,D+150,'łączenie 1','tsr',-90); T(rx0-28,430,'łączenie 2','tsr',-90);
+  } else {
+  add(`<path d="M${ix1},0 L${ix1},${D} M${rx0},${D} L${xr},${D}" style="stroke:#c62828;stroke-width:9;stroke-dasharray:40 22;fill:none"/>`);
+  T(ix1+25,D+150,'łączenie 1','tsr',-90); T(rx0+300,D+46,'łączenie 2','tsr');
+  }
+
+  /* --- ściany: ściana na północ łączy się ze ścianą z wodą w punkcie 0,0 --- */
+  add(`<path class="wall" d="M0,${-P.northWall.length} L0,0 L${xr},0 L${xr},${wy} L${ix0-200},${wy}"/>`);
+  add(`<line class="wall" x1="${xr}" y1="${-P.niche.h}" x2="${xr}" y2="0" style="stroke-dasharray:50 30;stroke-width:8"/>`);
+  T(-70,-P.northWall.length+130,'ściana, dł. ?','ts',-90);
+
+
+  // okno
+  const wyW=P.window.y;
+  add(`<rect class="win" x="${P.window.x0}" y="${wyW-18}" width="${wx1-P.window.x0}" height="36"/>`);
+  L(P.window.x0,wyW,wx1,wyW,'thin');
+  T((P.window.x0+wx1)/2,wyW+95,'okno','t');
+
+  // woda
+  add(`<path class="water" d="M${waterX},220 L${waterX},40"/>`);
+  add(`<path class="waterf" d="M${waterX},10 L${waterX-26},60 L${waterX+26},60 Z"/>`);
+  T(waterX+((P.left&&P.left.kind==='sink')||P.mode?-95:110),150,'woda','t');
+
+  /* --- wymiary ogólne --- */
+  dim([0,0],[W,0],520,String(W));                                  // ściana z wodą
+  dim([0,0],[waterX,0],300,String(P.water.offset));                // woda od ściany na północ
+  // nowe podejście wody: na osi komory zlewu
+  if(P.left || P.mode){
+    const b1=fpI+P.bar[0].len; let bowlX;
+    if(WW){ bowlX=xr-cs/2; } else if(P.mode){ const bi=P.bar.findIndex(e=>e.t==='blind'); bowlX=fpI+sum(P.bar.slice(0,bi))+P.bar[bi].len/2; }
+    else bowlX = P.left.kind==='sink' ? b1+P.bar[1].len/2 : b1+P.bar[1].len+P.bar[2].len/2;
+    const nx=Math.round(bowlX);
+    if(Math.abs(nx-waterX)>20){
+      add(`<path d="M${nx},220 L${nx},40" style="stroke:#c62828;stroke-width:9;fill:none"/>`);
+      add(`<path d="M${nx},10 L${nx-26},60 L${nx+26},60 Z" style="fill:#c62828"/>`);
+      T(nx-130,150,'woda – nowe','tsr');
+      add('<g class="red">'); dim([0,0],[nx,0],410,String(nx)); add('</g>');
+    }
+  }
+  dim([wx0,iTop],[0,iTop],100,String(-wx0));                              // wyspa za ścianą na północ (w lewo)
+  dim([wx0,iTop],[wx0,0],-110,'200');                              // wyspa za ścianą z wodą (w górę)
+  dim([wx0,0],[wx0,iBot],-260,String(I.len));                      // długość wyspy
+  dim([xr,0],[xr,wy],310,String(wy));                              // prawa ściana
+  dim([wx1,wyW],[xr,wyW],-200,String(P.window.cornerToWindow));    // róg przy lodówce do okna
+  dim([ix1,iBot+20],[rx0,iBot+20],-130,String(aisle));             // przejście między wyspą a prawym ciągiem
+  dim([rx0,592],[xr,592],0,String(D));                             // głębokość blatu, prawy ciąg
+  dim([wx0,1305],[ix1,1305],0,String(ix1-wx0));                          // głębokość blatu, wyspa
+  if(!P.right) dim([1180,0],[1180,D],0,String(D));                              // głębokość blatu pod ścianą z wodą
+
+  /* --- wymiary zabudowy --- */
+  let ya=0;  P.rightRun.forEach(g=>{ dim([xr,ya],[xr,ya+g.len],130,String(g.len)); ya+=g.len; });
+  let yb=0;  P.islandRun.forEach(g=>{ dim([wx0,yb],[wx0,yb+g.len],-110,String(g.len)); yb+=g.len; });
+  let xb=fpI; P.bar.filter(g=>g.t!=='dead').forEach(g=>{ dim([xb,D],[xb+g.len,D],-160,String(g.len)); xb+=g.len; });
+
+  /* --- szczegół: korpus, front i uchwyt w głębokości blatu --- */
+  const sx=-640, sy=1760;
+  T(sx+300,sy-40,'Szczegół: głębokość blatu','ts');
+  R(sx,sy,cs,120,'cab');
+  R(sx+cs+3,sy,ft-3,120,'front');
+  add(`<rect class="cdash" x="${sx+cs+ft}" y="${sy}" width="${ft}" height="120"/>`);
+  T(sx+cs/2,sy+78,'korpus 560','t');
+  dim([sx,sy+120],[sx+D,sy+120],-110,String(D));
+  T(sx+300,sy+290,'front 20 · uchwyt 20','ts');
+
+  /* --- otwarta zmywarka: front opuszczony poziomo, widoczny po włączeniu przycisku --- */
+  add('<g id="dw">');
+  if(P.mode==='dwbar'){
+    const di=P.bar.findIndex(e=>e.dw), dx0=fpI+sum(P.bar.slice(0,di)), dl=P.bar[di].len, dx1=dx0+dl, y0=cs+ft, y1=y0+P.dishwasher.door, clr=wy-y1;
+    add(`<rect x="${dx0}" y="${y0}" width="${dl}" height="${P.dishwasher.door}" style="fill:rgba(31,95,158,.16);stroke:#1f5f9e;stroke-width:6"/>`);
+    add(`<path d="M${(dx0+dx1)/2},${y0+60} L${(dx0+dx1)/2},${y1-60}" style="stroke:#1f5f9e;stroke-width:5;stroke-dasharray:30 20;fill:none"/>`);
+    T((dx0+dx1)/2-60,(y0+y1)/2,'front zmywarki','t',-90);
+    T((dx0+dx1)/2+10,(y0+y1)/2,'otwarty 90°, front stały','ts',-90);
+    dim([dx1,y0],[dx1,y1],150,String(P.dishwasher.door));
+    dim([dx1,y1],[dx1,wy],150,String(clr));
+    T(dx1+330,y1+(clr)/2,'wolne przejście do ściany z oknem','ts',-90);
+    add('</g>');
+  } else if(WW){
+    const di=P.rightRun.findIndex(e=>e.dw), dy0=sum(P.rightRun.slice(0,di)), dl=P.rightRun[di].len, dy1=dy0+dl, x1=fpR-ft, x0=x1-P.dishwasher.door, clr=x0-ix1;
+    add(`<rect x="${x0}" y="${dy0}" width="${P.dishwasher.door}" height="${dl}" style="fill:rgba(31,95,158,.16);stroke:#1f5f9e;stroke-width:6"/>`);
+    add(`<path d="M${x1-60},${(dy0+dy1)/2} L${x0+60},${(dy0+dy1)/2}" style="stroke:#1f5f9e;stroke-width:5;stroke-dasharray:30 20;fill:none"/>`);
+    T((x0+x1)/2,(dy0+dy1)/2-30,'front zmywarki','t');
+    T((x0+x1)/2,(dy0+dy1)/2+60,'otwarty 90°, front stały','ts');
+    dim([x0,dy1],[x1,dy1],-130,String(P.dishwasher.door));
+    dim([ix1,1200],[x0,1200],0,String(clr));
+    T((ix1+x0)/2,1110,'wolne przejście','ts');
+    add('</g>');
+  } else {
+  const dwY0=P.islandRun.slice(0,2).reduce((t,g)=>t+g.len,0), dwLen=P.islandRun[2].len, dwY1=dwY0+dwLen;
+  const doorX0=fpI+ft, doorX1=doorX0+P.dishwasher.door, oppX=fpR-ft, clear=oppX-doorX1;
+  add(`<rect x="${doorX0}" y="${dwY0}" width="${P.dishwasher.door}" height="${dwLen}" style="fill:rgba(31,95,158,.16);stroke:#1f5f9e;stroke-width:6"/>`);
+  add(`<path d="M${doorX0+P.dishwasher.door*0.18},${dwY0+dwLen*0.5} L${doorX1-60},${dwY0+dwLen*0.5}" style="stroke:#1f5f9e;stroke-width:5;stroke-dasharray:30 20;fill:none"/>`);
+  T((doorX0+doorX1)/2,dwY0+dwLen*0.5-40,'front zmywarki','t');
+  T((doorX0+doorX1)/2,dwY0+dwLen*0.5+90,'otwarty 90°, front stały','ts');
+  T((doorX0+doorX1)/2,dwY0+dwLen*0.5+150,P.dishwasher.model,'ts');
+  dim([doorX0,dwY1],[doorX1,dwY1],-200,String(P.dishwasher.door));
+  dim([doorX1,dwY1],[oppX,dwY1],-200,String(clear));
+  T((doorX1+oppX)/2,dwY0+dwLen*0.5+330,'wolne przejście','ts');
+  add('</g>');
+  }
+
+  const VL=Math.min(-700,wx0-560), VW=3400+(-700-VL);
+  return `<svg viewBox="${VL} -750 ${VW} 3230" xmlns="http://www.w3.org/2000/svg"><rect x="${VL}" y="-750" width="${VW}" height="3230" fill="#fff"/>${s}</svg>`;
+}
+
+/* --- rozkrój blatu: elementy z rzutu, płyty Swiss Krono D3806 OW 4100 × 1200 i 4100 × 600, grubość 38 --- */
+function cutPlan(P){
+  const WW=P.mode==='dwwall';
+  const D=P.depth, I=P.island, cs=P.carcass, W=P.width;
+  const wx0=I.x-(I.extra||0), ix1=I.x+D, xr=W;
+  const tall=P.rightRun.filter(g=>g.t==='fridge'||g.tall).reduce((t,g)=>t+g.len,0), yT=P.window.y-tall;
+  const pcs=[
+    { id:'A', name:'wyspa (z narożnikiem nad szafką narożną)', L:I.len+I.overhang, W:ix1-wx0, note:'2 narożniki R150 od salonu' },
+    { id:'B', name:WW?'pod ścianą z wodą (nad płytą indukcyjną i szufladami)':(P.mode==='dwbar'?'pod ścianą z wodą (nad zmywarką i szafką ze zlewem)':'pod ścianą z wodą (nad szafką z nerką i szafką ze zlewem)'), L:WW?(xr-D)-ix1:xr-ix1, W:D, note:'' },
+    { id:'C', name:WW?'narożnik i prawy ciąg, nad szafką ze zlewem i zmywarką (do słupka z lodówką)':'przy płycie indukcyjnej (do słupka z lodówką)', L:WW?yT:yT-D, W:D, note:'' } ];
+  const kerf=4, boardL=4100;
+  const wide = pcs[0].W>600;              // wyspa głębsza niż 600 → potrzebny blat 1200
+  // płyta 1: A i B wzdłuż długości (usłojenie wzdłuż elementów)
+  const b1={ w: wide?1200:600, items:[ {p:pcs[0],x:0,y:0}, {p:pcs[1],x:pcs[0].L+kerf,y:0} ] };
+  // płyta 2: C z blatu 600, wystarczy odcinek ok. 1 m
+  const cNeed=Math.ceil((pcs[2].L+40)/100)*100;
+  const b2={ w:600, L:cNeed, items:[ {p:pcs[2],x:0,y:0} ] };
+  const used1=pcs[0].L+kerf+pcs[1].L;
+  return {pcs,b1,b2,used1,boardL,kerf,wide};
+}
+function cutSVG(c){
+  const sc=1, gap=500, H=c.b1.w+gap+c.b2.w+300;
+  let s='';
+  const board=(y,w,L,lab)=>{ s+=`<rect x="0" y="${y}" width="${L}" height="${w}" style="fill:#f4f1ec;stroke:#1b2430;stroke-width:6"/>`;
+    s+=`<text x="0" y="${y-40}" style="font:500 95px 'IBM Plex Sans',sans-serif;fill:#1b2430">${lab}</text>`; };
+  const piece=(it,y0,col)=>{ const p=it.p, x=it.x, y=y0+it.y;
+    s+=`<rect x="${x}" y="${y}" width="${p.L}" height="${p.W}" style="fill:${col};stroke:#1b2430;stroke-width:6"/>`;
+    s+=`<text x="${x+p.L/2}" y="${y+p.W/2-20}" text-anchor="middle" style="font:600 170px 'IBM Plex Sans',sans-serif;fill:#1b2430">${p.id}</text>`;
+    s+=`<text x="${x+p.L/2}" y="${y+p.W/2+120}" text-anchor="middle" style="font:400 95px 'IBM Plex Sans',sans-serif;fill:#1b2430">${p.L} × ${p.W}</text>`; };
+  board(140,c.b1.w,c.boardL,`Blat 1: ${c.boardL} × ${c.b1.w} × 38 (cały)`);
+  c.b1.items.forEach(it=>piece(it,140,'#dbe6f0'));
+  const y2=140+c.b1.w+gap;
+  board(y2,c.b2.w,c.b2.L,`Blat 2: ${c.b2.L} × ${c.b2.w} × 38 (odcinek z blatu 600)`);
+  c.b2.items.forEach(it=>piece(it,y2,'#dbe6f0'));
+  return `<svg viewBox="-60 -20 ${c.boardL+120} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+function renderCut(P){
+  const WW=P.mode==='dwwall';
+  const c=cutPlan(P);
+  document.getElementById('cut').innerHTML=cutSVG(c);
+  const rest1=c.boardL-c.used1;
+  document.getElementById('cutinfo').textContent=`Blat Swiss Krono D3806 OW Buk Bordeaux, grubość 38, długość ${c.boardL}, szerokości 600 i 1200. Elementy liczone z rzutu, bez zapasu na docinanie, rzaz piły ${c.kerf} mm.`;
+  const li=[];
+  c.pcs.forEach(p=>li.push(`<li><b>${p.id}</b> – ${p.name}: ${p.L} × ${p.W}${p.note?' ('+p.note+')':''}</li>`));
+  li.push(WW ? `<li><b>Zmywarka:</b> 45 cm, w pełni zintegrowana, front stały na drzwiach, stoi przy lodówce. Model do wyboru; wysięg przy otwartych drzwiach ${P.dishwasher.door} jak dla 60 cm, do sprawdzenia po wyborze modelu.</li>` : `<li><b>Zmywarka:</b> ${P.dishwasher.model}, 60 cm, w pełni zintegrowana, zwykły zawias (front meblowy przykręcony na stałe do drzwi). Wnęka 820 (cokół 100 + szafka 720), producent dopuszcza 815–875. Głębokość przy drzwiach otwartych 90°: ${P.dishwasher.depthOpen}, czyli front wystaje ${P.dishwasher.door} od lica frontów.</li>`);
+  li.push(WW ? `<li><b>Łączenie 1</b> idzie po krawędzi wyspy od strony kuchni, wzdłuż boku płyty indukcyjnej przy ścianie z wodą (koniec B dochodzi do boku A). Nerka stoi w narożniku wyspy, pod blatem A.</li>` : `<li><b>Łączenie 1</b> idzie po krawędzi wyspy od strony kuchni, wzdłuż boku zmywarki przy ścianie z wodą (koniec B dochodzi do boku A). Nerka stoi w narożniku wyspy, pod blatem A.</li>`);
+  li.push(WW ? `<li><b>Łączenie 2</b> idzie wzdłuż szafki ze zlewem, obok szuflad 595 (koniec B dochodzi do boku C).</li>` : `<li><b>Łączenie 2</b> idzie wzdłuż szafki ze zlewem, przy płycie indukcyjnej (koniec C dochodzi do frontowej krawędzi B).</li>`);
+  document.getElementById('cutlist').innerHTML=li.join('');
+}
+
+if (typeof document !== 'undefined') {
+  const plans = {1: PLAN_V1, 2: PLAN_V2};
+  const notes = {1: '<b>Uwaga:</b><br>Blat wychodzi bardziej na salon, aby można było swobodnie przy nim siedzieć. <br><span style="color:#c62828"><b>Nowe podejście wody wypada 1292 mm od lewej ściany.</b> To środek komory zlewu, licząc od lewej ściany.</span>', 2: '<b>Uwaga:</b><br>Blat wychodzi bardziej na salon, aby można było swobodnie przy nim siedzieć. <br><span style="color:#c62828"><b>Nowe podejście wody wypada 1935 mm od lewej ściany.</b> To środek komory zlewu, licząc od lewej ściany.</span>'};
+  const tg = document.getElementById('toggle');
+  const tabs = {1: document.getElementById('tab1'), 2: document.getElementById('tab2')};
+  let cur = 1;
+  const apply = () => { const g = document.getElementById('dw'); if (g) g.style.display = tg.checked ? '' : 'none'; };
+  const show = v => {
+    cur = v;
+    document.getElementById('plan').innerHTML = build(plans[v], v);
+    Object.keys(tabs).forEach(k => tabs[k].setAttribute('aria-pressed', String(+k === v)));
+    apply();
+    renderCut(plans[v]);
+    document.getElementById('note').innerHTML = notes[v] || '';
+  };
+  tg.addEventListener('change', apply);
+  tabs[1].addEventListener('click', () => show(1));
+  tabs[2].addEventListener('click', () => show(2));
+  show(1);
+}
+</script>
+<script>(function(){var d=document.getElementById('sdr'),b=document.querySelector('.smb');function s(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+b.addEventListener('click',function(){s(true)});d.querySelector('.sdr-bg').addEventListener('click',function(){s(false)});d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){s(false)})});addEventListener('keydown',function(e){if(e.key==='Escape')s(false)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(function(){document.querySelectorAll('.pvl').forEach(function(l){l.classList.add('live');l.querySelectorAll('.knob').forEach(function(k,i){k.style.setProperty('--w',(i*.35)+'s')})})},3400)})();</script>
+<!--LUDZIKI--><style>.lud{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:3}@media print{.lud{display:none}}</style><script>/* LUDZIKI 2 – szkielet z kolanami i łokciami; wersja 1: bialyas-test-2/wersje/index-ludziki-v1.html */
+const LUD=(()=>{
+const NS='http://www.w3.org/2000/svg',rad=Math.PI/180,{sin,cos,sqrt,abs,min,max,PI}=Math;
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const cl=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>{t=cl(t);return t*t*(3-2*t)};
+/* wymiary w ułamkach wzrostu */
+const TH=.235,SH=.235,AK=.035,TO=.275,NK=.135,HR=.086,UA=.15,FA=.155,PIT=.15;
+/* pozycja spoczynkowa: hy biodra, hx przesunięcie, le pochylenie, ls przechył, hd kiwnięcie, ht przechył głowy, hw skręt głowy,
+   r. l. stopy (x przód, y góra, l rozstaw, p palce), a/b/e/c ramię: przód, bok, łokieć przód, łokieć bok, g chwyt */
+const Z={hy:.498,hx:0,le:2,ls:0,hd:0,ht:0,hw:0,sh:0,j:0,rx:.01,ry:0,rl:.06,rp:0,lx:-.02,ly:0,ll:.06,lp:0,
+ aR:2,bR:9,eR:14,cR:-4,gR:0,aL:-2,bL:9,eL:16,cL:-4,gL:0,tw:0};
+const KEYS=Object.keys(Z);
+/* stoi, ale żyje: oddycha, lekko przenosi ciężar, rozgląda się */
+const stand=t=>({hy:.497+.0025*sin(t*2.2),le:2+.8*sin(t*2.2),ls:.9*sin(t*.83),hw:5*sin(t*.53),ht:1.3*sin(t*.61+1),sh:.004*sin(t*2.2),eR:14+2*sin(t*1.7),eL:16+2*sin(t*1.7+1)});
+/* 3D: dwie kości, kolano/łokieć w kierunku podpowiedzi */
+const ik=(A,B,l1,l2,hint)=>{let v=B.map((b,i)=>b-A[i]),d=Math.hypot(...v)||1e-6;const L=(l1+l2)*.999;
+ if(d>L){v=v.map(x=>x*L/d);B=A.map((a,i)=>a+v[i]);d=L}const n=v.map(x=>x/d),a=(l1*l1-l2*l2+d*d)/(2*d),h=sqrt(max(0,l1*l1-a*a));
+ const k=hint[0]*n[0]+hint[1]*n[1]+hint[2]*n[2];let p=hint.map((x,i)=>x-k*n[i]);const pl=Math.hypot(...p)||1;
+ return [A.map((x,i)=>x+n[i]*a+p[i]/pl*h),B]};
+const CIALO='#f2eee7',CIALO2='#d9d3c8',TSH='#24407f',TSH2='#1b3065',OGR='#b08a57',OGR2='#8f6f45',GR='#00154e';/* ciało: beż górnego paska, granat T-shirtu, ogrodniczki w kolorze czapki; 2 = strona dalsza od patrzącego */
+/* atrybut zapisywany tylko wtedy, gdy się zmienił */
+const sa=(e,k,v)=>{const c=e._a||(e._a={});v=''+v;if(c[k]!==v){c[k]=v;e.setAttribute(k,v)}};
+/* części ciała nie ruszają się naraz: głowa i tułów pierwsze, potem ramię, na końcu przedramię; [opóźnienie, dobieg za cel] */
+const LAG={hd:[0,.06],ht:[0,.06],hw:[0,.05],le:[0,.05],ls:[0,.05],aR:[.05,.07],aL:[.05,.07],bR:[.05,.07],bL:[.05,.07],eR:[.17,.1],eL:[.17,.1],cR:[.17,.1],cL:[.17,.1]};
+const dob=(t,o)=>t<.7?(1+o)*sm(t/.7):1+o*(1-sm((t-.7)/.3));
+class Man{
+ constructor(S,{x=0,y=0,h=50,phi=180,broda=false}={}){Object.assign(this,{S,x,y,h,phi,phT:phi,ph:Math.random()*.2,pose:stand,pt:0,cur:{...Z},from:null,bl:1,bd:.25,v:0,tgR:null,tgL:null,hold:null,op:1,pv:0,vs:0,bk:1+Math.random()*3,cien:1});
+  const g=this.g=el('g',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},S.svg),p=(w,c,G,o={})=>el('path',{stroke:c,'stroke-width':+(w*h).toFixed(2),...o},G),bt={'stroke-linecap':'butt'};
+  this.sh=el('ellipse',{fill:`url(#${S.cien()})`,ry:+(h*.05).toFixed(2)},g);
+  const P=this.P={};
+  for(const k of['lR','lL']){const q=P[k]=el('g',{},g);q.o=p(.092,GR,q);q.i=p(.066,OGR,q);q.h=p(.017,'#e6cc9b',q,{opacity:.6});q.c=p(.074,'#c7a16b',q,bt);q.bo=p(.092,GR,q);q.b=p(.058,'#1d3873',q);q.bs=p(.018,'#cdb48a',q);q.bl=p(.013,'#fff',q,{opacity:.45})}
+  for(const k of['aR','aL']){const q=P[k]=el('g',{},g);q.o=p(.08,GR,q);q.i=p(.05,CIALO,q);q.d=p(.013,'#b9ad99',q,{opacity:.55});q.so=p(.092,GR,q,bt);q.sc=el('circle',{r:+(h*.044).toFixed(2),fill:GR},q);q.si=p(.066,TSH,q,bt);q.sd=el('circle',{r:+(h*.033).toFixed(2),fill:TSH},q);q.h=p(.014,'#7f9ad2',q,{opacity:.6});q.e=el('circle',{r:+(h*.034).toFixed(2),stroke:GR,'stroke-width':+(h*.015).toFixed(2)},q);q.t2=p(.038,GR,q);q.t1=p(.02,CIALO,q)}
+  /* tułów: T-shirt, ogrodniczki z karczkiem, szelkami, guzikami i kieszonką, światło z lewej, cień z prawej */
+  const t=P.to=el('g',{},g);t.o=p(.126,GR,t,{fill:GR});t.i=p(.094,TSH,t,{fill:TSH});t.hl=p(.022,'#7f9ad2',t,{opacity:.45});t.wa=p(.1,OGR,t,{fill:OGR});t.s2=p(.034,'#7c5c30',t);t.st=p(.022,OGR,t);t.b2=p(.032,'#7c5c30',t,{fill:'#7c5c30'});t.bi=p(.018,OGR,t,{fill:OGR});t.bh=p(.012,'#e6cc9b',t,{opacity:.7});t.kp=p(.011,'#7c5c30',t);t.gu=[0,1].map(()=>el('circle',{r:+(h*.0125).toFixed(2),fill:'#f3dca6',stroke:'#7c5c30','stroke-width':+(h*.006).toFixed(2)},t));t.cn=p(.04,'#000a28',t,{opacity:.17});
+  P.hd=el('g',{},g);const b=P.be=el('g',{},g);b.p=p(.04,GR,b,bt);b.k=p(.03,'#e8cf9e',b,bt);
+  this.nk=p(.058,CIALO2,P.hd,bt);const G=this.hg=el('g',{},P.hd),R=this.R=HR*h*.95,r=HR*h*1.06,f=v=>+(v*R).toFixed(2),Pt=a=>a.map(v=>typeof v=='number'?f(v):v).join(' '),W=broda?['#6c4a33','#4f3524']:['#5b4636','#43332a'];
+  /* włosy z tyłu spod czapki, głowa ze światłem i ciemniejszym brzegiem, ucho */
+  this.hb=el('ellipse',{rx:f(1.04),ry:f(.93),cy:f(.02),fill:W[0],stroke:W[1],'stroke-width':f(.1)},G);
+  el('circle',{r:R,fill:CIALO,stroke:GR,'stroke-width':+(h*.018).toFixed(2)},G);el('path',{d:Pt(['M',-.62,.66,'Q',0,1.14,.84,.36,'Q',.66,1,0,.93,'Q',-.42,.9,-.62,.66,'Z']),fill:'#c9b795',opacity:.5},G);el('ellipse',{cx:f(-.3),cy:f(-.05),rx:f(.42),ry:f(.4),fill:'#fff',opacity:.55},G);
+  this.ea=el('ellipse',{rx:f(.14),ry:f(.21),cy:f(.2),fill:'#e6dccb',stroke:'#a79a83','stroke-width':f(.08)},G);
+  if(broda)this.jw=el('path',{d:Pt(['M',-1.02,.08,'Q',-1.0,.98,0,1.1,'Q',1.0,.98,1.02,.08,'L',.84,.12,'Q',.8,.56,.42,.66,'Q',0,.76,-.42,.66,'Q',-.8,.56,-.84,.12,'Z']),fill:W[0],stroke:W[1],'stroke-width':f(.08)},G);
+  this.eR=el('ellipse',{fill:GR},G);this.eL=el('ellipse',{fill:GR},G);this.wR=el('circle',{r:f(.05),fill:'#fff'},G);this.wL=el('circle',{r:f(.05),fill:'#fff'},G);
+  this.ch=el('g',{fill:'#e0a58c',opacity:.45},G);for(const d of[-1,1])el('circle',{cx:f(d*.56),cy:f(.6),r:f(.15)},this.ch);
+  if(broda){const m=this.wa=el('g',{},G);el('path',{d:Pt(['M',-.47,.6,'Q',-.42,.33,-.12,.33,'Q',0,.39,.12,.33,'Q',.42,.33,.47,.6,'Q',.5,.86,.34,1,'L',-.34,1,'Q',-.5,.86,-.47,.6,'Z']),fill:W[0]},m);el('path',{d:Pt(['M',-.25,.57,'Q',0,.62,.25,.57,'Q',0,.88,-.25,.57,'Z']),fill:'#fff'},m)}
+  else this.mo=el('path',{stroke:GR,'stroke-width':f(.13)},G);
+  this.ns=el('path',{fill:'#e3d6c1',stroke:'#7d7467','stroke-width':f(.07)},G);
+  /* włosy widać całe dopiero po zdjęciu czapki: brodaty ma pełne, drugi zakola */
+  this.fu=broda;this.ha=el('path',{fill:W[0],stroke:W[1],'stroke-width':h*.008},G);this.ha.style.display='none';
+  /* czapka: daszek i jego cień na czole, kopuła ze szwem, światłem i guzikiem */
+  const q=v=>+(v*r).toFixed(2);this.bs=el('ellipse',{fill:'#000a28',opacity:.16},G);this.br=el('ellipse',{fill:'#8c6a3a',stroke:'#6d5028','stroke-width':q(.07)},G);
+  const c=this.cap=el('g',{},G),dome=`M${-r} ${q(-.12)}A${r} ${r} 0 0 1 ${r} ${q(-.12)}Q0 ${q(-.42)} ${-r} ${q(-.12)}Z`;el('path',{d:dome,fill:OGR,stroke:'#7c5c30','stroke-width':q(.12)},c);el('path',{d:`M${q(.3)} ${q(-1.02)}Q${q(.98)} ${q(-.75)} ${q(.98)} ${q(-.16)}Q${q(.8)} ${q(-.24)} ${q(.62)} ${q(-.27)}Q${q(.68)} ${q(-.75)} ${q(.3)} ${q(-1.02)}Z`,fill:'#7c5c30',opacity:.4},c);el('path',{d:`M${q(-.78)} ${q(-.45)}Q${q(-.62)} ${q(-.82)} ${q(-.28)} ${q(-.93)}`,stroke:'#f0dcb0','stroke-width':q(.13),opacity:.75},c);this.sz=el('path',{stroke:'#7c5c30','stroke-width':q(.06),opacity:.7},c);el('ellipse',{cy:q(-1.1),rx:q(.15),ry:q(.09),fill:'#c7a16b',stroke:'#7c5c30','stroke-width':q(.06)},c);
+  S.men.add(this);this.draw()}
+ set(pose,bd=.28){this.from={...this.cur};this.bl=0;this.bd=bd;this.pose=pose;this.pt=0;return this}
+ to(pose,bd=.28,hold=0){this.set(pose,bd);return this.S.wait(bd+hold)}
+ turn(p){this.phT=p;return this}
+ gait(v){/* v: wzrosty/s; chód -> bieg; stopa podporowa stoi w miejscu */
+  const run=sm((v-2.1)/1.5),m=sm(v/.9),C=mix(.34,mix(.84,1.42,run),m),d=mix(.6,.37,run),S=C*d;this.C=C;
+  const back=this.back?-1:1,psh=this.push||0;
+  return ()=>{const o={},f=(p,k)=>{p=((p%1)+1)%1;let x,y,t;
+    if(p<d){const u=p/d;x=S/2-u*S;const q=cl((u-.68)/.32);y=.045*q*q;t=mix(-34*q*q,0,0)+(u<.12?12*(1-u/.12)*(1-run)*m:0)}
+    else{const u=(p-d)/(1-d);x=-S/2+S*sm(u);y=mix(.055,.21,run)*m*sin(PI*min(1,u*.9+.1))*(1-.25*u)+.045*(1-u)*(1-u);t=mix(-48,14,sm(u*1.15))}
+    o[k+'x']=x*back;o[k+'y']=max(0,y);o[k+'p']=t};
+   const p=this.ph;f(p,'r');f(p+.5,'l');const c=cos(2*PI*(p-.02)),s2=cos(4*PI*(p-d*.45));
+   const A=mix(20,42,run)*m;o.aR=-A*c-mix(0,8,run);o.aL=A*c-mix(0,8,run);
+   /* przedramiona wleką się chwilę za ramionami */const cq=cos(2*PI*(p-.1));o.eR=mix(14,82,run)+mix(18,16,run)*(1-cq)/2;o.eL=mix(14,82,run)+mix(18,16,run)*(1+cq)/2;
+   o.bR=o.bL=mix(6,10,run);o.rl=o.ll=mix(.05,.03,run);
+   o.tw=c*mix(.8,1.2,run)*m;o.hy=mix(.482,.452,run)+mix(.010,.022,run)*s2*m-psh*.05;o.le=mix(5,15,run)*m+psh*30;o.hd=-mix(2,8,run)*m-psh*18;o.hx=-psh*.02;return o}}
+ walk(X,{v,back=false,push=0,arms=null,acc=.35}={}){/* idzie do X */
+  const D=abs(X-this.x),dir=X<this.x?-1:1;this.back=back;this.push=push;
+  const V=(v||cl(D/3.1/this.h,1.75,4.4))*this.h;if(!back)this.turn(dir<0?180:0);
+  this.set(()=>({...this.gait(this.v/this.h)(),...(arms?arms():{})}),.22);
+  return this.S.p(r=>{this.mv=dt=>{const left=abs(X-this.x),br=sqrt(2*left*this.h*6)+4;this.v=min(V,this.v+V/acc*dt,br);
+   const dx=min(left,this.v*dt);this.x+=dir*dx;this.gait(this.v/this.h);this.ph+=dx/(this.C*this.h);
+   if(left-dx<.4){this.x=X;this.v=0;this.mv=null;this.back=false;this.push=0;this.set(stand,.26);r()}}})}
+ leave(){return this.walk(this.S.out(),{acc:.5}).then(()=>this.remove())}
+ remove(){this.g.remove();this.S.men.delete(this)}
+ tick(dt){this.pt+=dt;this.mv&&this.mv(dt);
+  /* obrót z rozpędem i miękkim wyhamowaniem; przy większym obrocie drobne przestąpienie z nogi na nogę */
+  for(let n=dt>.03?2:1,h=dt/n,i=0;i<n;i++){this.pv+=(289*(this.phT-this.phi)-34*this.pv)*h;this.phi+=this.pv*h}if(abs(this.phT-this.phi)<.3&&abs(this.pv)<4){this.phi=this.phT;this.pv=0}
+  const T={...Z,...this.pose(this.pt)};if(this.bl<1){this.bl=min(1,this.bl+dt/this.bd);const u=sm(this.bl);for(const k of KEYS){const l=LAG[k];this.cur[k]=mix(this.from[k],T[k],this.bl>=1?1:l?dob(cl((this.bl-l[0])/(1-l[0])),l[1]):u)}}else this.cur=T;
+  const c=this.cur,H=this.h;
+  /* przyspiesza: pochyla się w przód, hamuje: odchyla się w tył */
+  this.vs+=(this.v-this.vs)*min(1,dt/.16);if(!this.back&&!this.push){const a=cl((this.v-this.vs)/H*7,-8,8);c.le+=a;c.hd-=a*.5}
+  if(!this.mv&&c.hy>.44&&this.cien){const q=cl(abs(this.pv)/420)*.05,w=this.pt*21;c.ry+=q*max(0,sin(w));c.ly+=q*max(0,-sin(w))}
+  /* mruganie co kilka sekund */this.bk-=dt;if(this.bk<-.13)this.bk=1.6+Math.random()*3.6;
+  this.draw()}
+ draw(){const c=this.cur,H=this.h,ph=this.phi*rad,Fx=cos(ph),Fz=sin(ph);
+  const pr=([f,r,u])=>[this.x+H*(f*Fx-r*Fz),this.y-H*u+H*(f*Fz+r*Fx)*PIT,f*Fz+r*Fx];
+  const hip=[c.hx,0,c.hy+c.j],le=c.le*rad,ls=c.ls*rad;
+  const up=[sin(le)*cos(ls),sin(ls),cos(le)*cos(ls)],at=(o,k)=>o.map((x,i)=>x+up[i]*k);
+  const neck=at(hip,TO+c.sh),n2=(c.le*.75+c.hd)*rad,hl=(c.ht*.6)*rad+ls,head=[neck[0]+NK*sin(n2),neck[1]+NK*sin(hl),neck[2]+NK*cos(n2)*cos(hl)];
+  const leg=(s,k)=>{const h=[hip[0]+s*.026*c.tw,s*.04,hip[2]],a=[c[k+'x'],s*c[k+'l'],c[k+'y']+AK+c.j],[kn,an]=ik(h,a,TH,SH,[1,s*.22,.12]),p=c[k+'p']*rad;
+   return [h,kn,an,[an[0]+.07*cos(p),an[1]+s*.012,an[2]-.018+.07*sin(p)]]};
+  const arm=(s,K)=>{const sho=[neck[0]-s*.03*c.tw,s*.078,neck[2]-.012],a=c['a'+K]*rad,b=c['b'+K]*rad,a2=a+c['e'+K]*rad,b2=b+c['c'+K]*rad;
+   let e=[sho[0]+UA*sin(a)*cos(b),sho[1]+s*UA*sin(b),sho[2]-UA*cos(a)*cos(b)],w=[e[0]+FA*sin(a2)*cos(b2),e[1]+s*FA*sin(b2),e[2]-FA*cos(a2)*cos(b2)];
+   const g=c['g'+K],tg=this['tg'+K];if(g>0&&tg){const [tx,ty]=tg(),fx=abs(Fx)<.3?.3*(Fx<0?-1:1):Fx,t=[(tx-this.x)/H/fx,s*.05,(this.y-ty)/H],[e2,w2]=ik(sho,t,UA,FA,[-.35,s*.35,-1]);
+    e=e.map((x,i)=>mix(x,e2[i],g));w=w.map((x,i)=>mix(x,w2[i],g))}return [sho,e,w]};
+  const J={lR:leg(1,'r'),lL:leg(-1,'l'),aR:arm(1,'R'),aL:arm(-1,'L')},n=x=>x.toFixed(2),Q={},P=this.P,ord=[];
+  const pt=(a,b,t)=>n(mix(a[0],b[0],t))+' '+n(mix(a[1],b[1],t)),far=k=>abs(Fx)>.35&&(k[1]=='R'?Fx:-Fx)<0;
+  for(const k in J){const p=Q[k]=J[k].map(pr),lg=k[0]=='l',z=lg?(p[0][2]+p[1][2])/2:p[2][2]*.6+p[1][2]*.4,q=P[k],d='M'+n(p[0][0])+' '+n(p[0][1])+'L'+n(p[1][0])+' '+n(p[1][1])+'L',fr=far(k);
+   if(lg){const A=p[2],B=p[3],y=.026*H;sa(q.o,'d',d+pt(p[1],A,1));sa(q.i,'d',d+pt(p[1],A,.86));sa(q.i,'stroke',fr?OGR2:OGR);sa(q.h,'d',d+pt(p[1],A,.72));sa(q.h,'transform',`translate(${n(-.017*H)} 0)`);sa(q.h,'opacity',fr?.18:.6);sa(q.c,'d',`M${pt(p[1],A,.8)}L${pt(p[1],A,.92)}`);sa(q.c,'stroke',fr?'#a28151':'#c7a16b');
+    const bd=`M${n(A[0])} ${n(A[1])}L${n(B[0])} ${n(B[1])}`;sa(q.bo,'d',bd);sa(q.b,'d',bd);sa(q.b,'stroke',fr?'#132a5c':'#1d3873');const bk=abs(Fx)>.35?1:0;sa(q.bs,'d',`M${n(A[0]-Fx*.02*H)} ${n(A[1]+y)}L${n(B[0]+Fx*.012*H)} ${n(B[1]+y)}`);sa(q.bs,'opacity',bk*(fr?.55:1));sa(q.bl,'d',`M${n(A[0])} ${n(A[1]-.012*H)}L${pt([A[0],A[1]-.012*H],[B[0],B[1]-.012*H],.75)}`)}
+   else{sa(q.o,'d',d+pt(p[1],p[2],1));sa(q.i,'d',d+pt(p[1],p[2],1));sa(q.i,'stroke',fr?CIALO2:CIALO);sa(q.d,'d',`M${pt(p[1],p[2],0)}L${pt(p[1],p[2],.85)}`);sa(q.d,'transform',`translate(${n(.013*H)} ${n(.006*H)})`);
+    sa(q.so,'d',`M${pt(p[0],p[1],-.02)}L${pt(p[0],p[1],.76)}`);sa(q.si,'d',`M${pt(p[0],p[1],-.04)}L${pt(p[0],p[1],.69)}`);const sc=fr?TSH2:TSH;sa(q.si,'stroke',sc);sa(q.sd,'fill',sc);for(const e of[q.sc,q.sd]){sa(e,'cx',n(p[0][0]));sa(e,'cy',n(p[0][1]))}sa(q.h,'d',`M${pt(p[0],p[1],.02)}L${pt(p[0],p[1],.56)}`);sa(q.h,'transform',`translate(${n(-.016*H)} ${n(-.004*H)})`);sa(q.h,'opacity',fr?.2:.6);
+    /* dłoń z kciukiem */
+    const ux=p[2][0]-p[1][0],uy=p[2][1]-p[1][1],l=Math.hypot(ux,uy)||1,a=ux/l,e=uy/l,sd=(k=='aR'?1:-1)*(abs(Fx)>.5?(Fx>0?-1:1)*(k=='aR'?1:-1):1-2*sm((e-.45)/.4)),hx=p[2][0]+a*.008*H,hy=p[2][1]+e*.008*H,td=`M${n(hx-e*sd*.016*H)} ${n(hy+a*sd*.016*H)}L${n(hx-e*sd*.038*H+a*.022*H)} ${n(hy+a*sd*.038*H+e*.022*H)}`;
+    sa(q.e,'cx',n(hx));sa(q.e,'cy',n(hy));sa(q.e,'fill',fr?CIALO2:CIALO);sa(q.t1,'stroke',fr?CIALO2:CIALO);sa(q.t1,'d',td);sa(q.t2,'d',td)}
+   ord.push([z,k])}
+  const T=[[neck,.05,-.012],[neck,-.05,-.012],[hip,-.022,.01],[hip,.022,.01]].map(([o,r,u])=>pr([o[0],o[1]+r,o[2]+u])),t=P.to,L=p=>'M'+p.map(q=>n(q[0])+' '+n(q[1])).join('L'),B=(k,f,r)=>pr([mix(hip[0],neck[0],k)+f,mix(hip[1],neck[1],k)+r,mix(hip[2],neck[2],k)]);
+  const td=L(T)+'Z';sa(t.o,'d',td);sa(t.i,'d',td);
+  {const xs=T.slice(0,2).map(q=>q[0]),xh=T.slice(2).map(q=>q[0]),ys=(T[0][1]+T[1][1])/2,yh=(T[2][1]+T[3][1])/2,e=.032*H;sa(t.hl,'d',`M${n(min(...xs)-e)} ${n(ys+.01*H)}L${n(mix(min(...xs),min(...xh),.55)-e)} ${n(mix(ys,yh,.55))}`);sa(t.cn,'d',`M${n(max(...xs)+e*.95)} ${n(ys+.02*H)}L${n(max(...xh)+e*.95)} ${n(yh)}`)}
+  sa(t.wa,'d',L([B(-.02,0,.012),B(.3,0,.012),B(.3,0,-.012),B(-.02,0,-.012)])+'Z');
+  const fr=Fz>-.2,f=fr?.052:-.052,bb=L([B(.34,f,.04),B(.68,f,.034),B(.68,f,-.034),B(.34,f,-.04)])+'Z',ss=fr?L([B(.66,f,.034),B(1.03,.012,.05)])+L([B(.66,f,-.034),B(1.03,.012,-.05)]):L([B(.34,f,.04),B(1.03,-.012,-.05)])+L([B(.34,f,-.04),B(1.03,-.012,.05)]);
+  for(const e of[t.bi,t.b2]){sa(e,'d',bb);sa(e,'opacity',fr?1:0)}sa(t.st,'d',ss);sa(t.s2,'d',ss);
+  const ft=fr&&Fz>.5;sa(t.kp,'d',ft?L([B(.57,f,.018),B(.43,f,.018),B(.43,f,-.018),B(.57,f,-.018)])+'Z'+L([B(.535,f,.018),B(.535,f,-.018)]):'M0 0');sa(t.kp,'opacity',ft?1:0);sa(t.bh,'d',L([B(.655,f,.03),B(.655,f,-.03)]));sa(t.bh,'opacity',ft?.7:0);[.034,-.034].forEach((r,i)=>{const q=B(.68,f+.004,r);sa(t.gu[i],'cx',n(q[0]));sa(t.gu[i],'cy',n(q[1]));sa(t.gu[i],'opacity',fr&&(Fz>.3||r*Fx>0)?1:0)});
+  const hp=pr(head),np=pr(neck);sa(this.nk,'d',`M${n(np[0])} ${n(np[1]+.02*H)}L${n(hp[0])} ${n(hp[1])}`);
+  const hr=(c.le*.4+c.hd)*Fx+c.ht;sa(this.hg,'transform',`translate(${n(hp[0])} ${n(hp[1])}) rotate(${n(hr)})`);
+  const R=this.R,r=HR*H*1.06,y=ph+c.hw*rad,bx=cos(y),bz=sin(y),az=abs(bz),bald=this.ha.style.display!='none';
+  sa(this.br,'cx',n(bx*r*.85));sa(this.br,'cy',n(-r*.13+bz*r*.1));sa(this.br,'rx',n(r*(.62+.3*az)));sa(this.br,'ry',n(r*(.13+.1*az)));sa(this.sz,'d',`M0 ${n(-r*1.04)}Q${n(bx*r*.75)} ${n(-r*.8)} ${n(bx*r*.72)} ${n(-r*.3)}`);sa(this.sz,'opacity',bz>-.3?.7:0);
+  sa(this.hb,'cx',n(-bx*R*.3));sa(this.ea,'cx',n(-bx*R*.2));sa(this.ea,'opacity',abs(bx)>.5?1:0);
+  /* twarz: po stronie, w którą patrzy; z boku jedno oko i nos, z tyłu nic; w ukłonie chowa się */
+  {const pt=bald?cl(((c.le*.75+c.hd)-8)/50)*max(0,bz):0,v=cl((bz+.35)/.2)*(1-cl(pt*1.6)),p=cl((abs(bx)-.45)*2.2),dir=bx<0?-1:1,BL=this.bk<0?sin(-this.bk/.13*PI):0;
+   [[this.eR,this.wR,-1],[this.eL,this.wL,1]].forEach(([e,w,q])=>{const x=bx*R*.5+q*R*.34*max(.15,az),o=n(p<.8||q*dir>0?v:0);sa(e,'cx',n(x));sa(e,'cy',n(R*.33));sa(e,'rx',n(R*mix(.135,.11,p)));sa(e,'ry',n(R*.17*(1-.88*BL)));sa(e,'opacity',o);sa(w,'cx',n(x+R*.045));sa(w,'cy',n(R*.27));sa(w,'opacity',BL<.4?o:0)});
+   const M=`translate(${n(bx*R*.52)} 0) scale(${n(max(.4,az))} 1)`;sa(this.ch,'transform',M);sa(this.ch,'opacity',n(v*.4));
+   if(this.mo){const w=R*(.2+.13*az),mx=bx*R*.5,my=R*.64;sa(this.mo,'d',`M${n(mx-w)} ${n(my)}Q${n(mx)} ${n(my+R*.27)} ${n(mx+w)} ${n(my)}`);sa(this.mo,'opacity',n(v))}
+   {const x=bx*R*mix(.55,.94,p),y=R*.44,k=mix(.1,.17,p);sa(this.ns,'d',p>.5?`M${n(x-dir*R*.03)} ${n(y-R*.17)}Q${n(x+dir*R*(k+.1))} ${n(y+R*.03)} ${n(x+dir*R*.01)} ${n(y+R*.12)}Z`:`M${n(x-R*.09)} ${n(y+R*.05)}Q${n(x)} ${n(y-R*.18)} ${n(x+R*.09)} ${n(y+R*.05)}Q${n(x)} ${n(y+R*.13)} ${n(x-R*.09)} ${n(y+R*.05)}Z`);sa(this.ns,'opacity',n(v))}
+   sa(this.bs,'cx',n(bx*r*.55));sa(this.bs,'cy',n(-r*.04+bz*r*.13));sa(this.bs,'rx',n(r*(.45+.36*az)));sa(this.bs,'ry',n(r*.19));sa(this.bs,'opacity',bald||bz<-.2?0:.16);
+   if(bald){const r=R*1.05,L=this.fu?[[-.8,-.08],[-.5,-.36],[0,-.44],[.5,-.36],[.8,-.08]]:[[-.86,.02],[-.74,-.3],[-.5,-.84],[-.24,-.66],[0,-.52],[.24,-.66],[.5,-.84],[.74,-.3],[.86,.02]],q=L.map(([a,b])=>{let X=a+bx*.3,Y=b+pt*(this.fu?1.05:.6);const l=Math.hypot(X,Y);if(l>.97){X*=.97/l;Y*=.97/l}return n(X*R)+' '+n(Y*R)}),yy=(.2+pt*.35)*R,xx=sqrt(r*r-yy*yy);sa(this.ha,'d',`M${n(-xx)} ${n(yy)}L${q.join('L')}L${n(xx)} ${n(yy)}A${n(r)} ${n(r)} 0 1 0 ${n(-xx)} ${n(yy)}Z`)}
+   if(this.wa){sa(this.jw,'opacity',n(v));sa(this.wa,'opacity',n(v));sa(this.wa,'transform',`translate(${n(bx*R*.5)} ${n(R*.15)}) scale(${n(max(.5,az))} .85)`)}}
+  ord.sort((a,b)=>a[0]-b[0]);let seq=[...ord.filter(o=>o[0]<=.006).map(o=>o[1]),'to','hd',...ord.filter(o=>o[0]>.006).map(o=>o[1])];
+  /* pasek w talii: odcina tułów od nóg, leży na nogach, a pod przednimi rękami */
+  {const i=seq.indexOf('hd'),f=seq.slice(i+1);seq=[...seq.slice(0,i+1),...f.filter(k=>k[0]=='l'),'be',...f.filter(k=>k[0]!='l')];
+   const m=T[2].map((v,i)=>mix((v+T[3][i])/2,(T[0][i]+T[1][i])/2,.2)),a=[np[0]-m[0],np[1]-m[1]],l=Math.hypot(a[0],a[1])||1,q=(.063+.026*abs(Fz))*H,u=[-a[1]/l,a[0]/l],L=(e,x=0)=>`M${n(m[0]-u[0]*e+x)} ${n(m[1]-u[1]*e)}L${n(m[0]+u[0]*e+x)} ${n(m[1]+u[1]*e)}`;
+   sa(P.be.p,'d',L(q));sa(P.be.k,'d',L(.017*H,Fx*.03*H));sa(P.be.k,'opacity',Fz>.3?1:0)}
+  /* cień na podłodze: rozciąga się pod stopami, przy skoku blednie */
+  {const fx=(Q.lR[2][0]+Q.lL[2][0])/2+Fx*.03*H,w=abs(Q.lR[2][0]-Q.lL[2][0]),lo=min(c.ry,c.ly)+c.j;sa(this.sh,'cx',n(fx));sa(this.sh,'cy',n(this.y+H*.008));sa(this.sh,'rx',n(H*.2+w*.5));sa(this.sh,'opacity',n(this.cien*(lo<-.08?0:1-cl(lo/.22)*.75)))}
+  const key=seq.join();if(key!==this.key){this.key=key;seq.forEach(k=>this.g.append(P[k]))}
+  this.hR=Q.aR[2];this.hL=Q.aL[2];this.aQ=Q;this.hp=hp;this.fR=Q.lR[2];this.fL=Q.lL[2];if(this._op!==this.op)this.g.style.opacity=this._op=this.op;this.hold&&this.hold(this)}
+}
+const live=new Set,OBR={obrot:1};addEventListener('unhandledrejection',e=>{if(e.reason===OBR)e.preventDefault()});
+/* obrót ekranu: przerywa grające sceny, a gdy układ strony się uspokoi, woła start; samo pojawienie się klawiatury się nie liczy */
+const obrot=start=>{const D=document.documentElement,q=matchMedia('(orientation:portrait)'),dot=navigator.maxTouchPoints>0;let p=q.matches,W=D.clientWidth,tm=0;const o={trwa:false};
+ /* iPad zgłasza obrót, zanim zmieni szerokość strony, dlatego liczy się prawdziwa szerokość układu, sprawdzana też chwilę po zdarzeniu */
+ const spr=()=>{const w=D.clientWidth;if(abs(w-W)<=40)return;if(!dot&&!o.trwa&&q.matches===p)return;p=q.matches;W=w;o.trwa=true;[...live].forEach(s=>s.kill());clearTimeout(tm);tm=setTimeout(()=>{o.trwa=false;start()},500)};
+ const kilka=()=>{spr();for(const t of[60,200,450,900,1500])setTimeout(spr,t)};
+ addEventListener('resize',kilka);addEventListener('orientationchange',kilka);q.addEventListener&&q.addEventListener('change',kilka);if('ResizeObserver' in window)new ResizeObserver(spr).observe(D);return o};
+class Stage{
+ constructor(box,cls=''){this.box=box;this.rj=new Set;live.add(this);this.men=new Set;this.w8=[];this.t=0;this.fx=new Set;this.svg=el('svg',{class:'lud '+cls,width:1,height:1,'aria-hidden':'true'});box.append(this.svg);this.on=true;
+  let last=performance.now();const f=now=>{if(!this.on)return;const dt=min(.05,max(0,(now-last)/1000));last=now;this.step(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
+ step(dt){this.t+=dt;for(const f of [...this.fx])f(dt);for(const m of [...this.men])m.tick(dt);const d=this.w8.filter(w=>w[0]<=this.t);if(d.length){this.w8=this.w8.filter(w=>w[0]>this.t);d.forEach(w=>w[1]())}}
+ /* p: obietnica, którą kill() przerywa (obrót tabletu); potem finally w scenie sprząta */
+ p(f){return new Promise((r,j)=>{if(this.dead)return j(OBR);this.rj.add(j);f(v=>{this.rj.delete(j);r(v)})})}
+ kill(){this.dead=true;this.end();const q=[...this.rj];this.rj.clear();q.forEach(j=>j(OBR))}
+ wait(s){return this.p(r=>this.w8.push([this.t+s,r]))}
+ anim(s,f){return this.p(r=>{let u=0;const g=dt=>{u=min(1,u+dt/s);f(u);if(u>=1){this.fx.delete(g);r()}};this.fx.add(g)})}
+ /* gradient cienia wspólny dla sceny: ciemniejszy przy stopach, zanika na brzegach */
+ cien(){if(!this.cid){this.cid='lud-c'+(Stage.nr=(Stage.nr||0)+1);const q=el('radialGradient',{id:this.cid},el('defs',{},this.svg));[[0,.36],[.55,.18],[1,0]].forEach(([o,a])=>el('stop',{offset:o,'stop-color':'#00154e','stop-opacity':a},q))}return this.cid}
+ /* cień pod przedmiotem */
+ cp(p,x=0,y=0,w=20,h=2.6){const e=el('ellipse',{fill:`url(#${this.cien()})`,cx:x,cy:y,rx:w,ry:h},p||this.svg);return e}
+ out(){const b=this.box.getBoundingClientRect();return max(this.box.clientWidth,innerWidth-b.left)+40}
+ man(o){return new Man(this,o)}
+ el(n,a,p){return el(n,a,p||this.svg)}
+ fade(nodes,s=.5){return this.anim(s,u=>nodes.forEach(n=>{n.op!==undefined&&n.g?n.op=1-u:n.style.opacity=1-u}))}
+ end(){this.on=false;live.delete(this);this.svg.remove()}
+}
+return {Stage,OBR,obrot,sa,Man,stand,el,mix,cl,sm,rad,Z}})();
+/* PASEK W KALKULATORZE – we dwóch mierzą taśmą: długość po podłodze, potem wysokość; uścisk dłoni, „a je to”, rozchodzą się */
+{const bar=document.querySelector('.babar,.sbar'),pv=document.getElementById('projView')||(bar&&bar.matches('.sbar')?Object.assign(document.createElement('i'),{hidden:true}):null)/* przykładowy projekt 2D: pasek .sbar, bez widoku projektów */;
+if(bar&&pv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const {Stage,stand,mix,cl,sm}=LUD,{sin,cos,abs,min,max,PI}=Math,GOLD='#b08a57',NAVY='#00154e',H=48;
+if(getComputedStyle(bar).position=='static')bar.style.position='relative';let busy=false;
+const run=async()=>{const S=new Stage(bar),br=bar.getBoundingClientRect(),l=bar.querySelector('.pvbl,.sbl').getBoundingClientRect().right-br.left,r=(bar.querySelector('#projBtn')||[...bar.children].filter(e=>!e.matches('.sbl,.lud')&&e.offsetWidth).pop()||{getBoundingClientRect:()=>({left:br.right-14})}).getBoundingClientRect().left-br.left;
+ const c=(l+r)/2,fl=bar.offsetHeight-1.5,half=cl((r-l)/2-.2*H,1.05*H,2.7*H);
+ try{
+ const a=S.man({x:S.out(),y:fl,h:H,phi:180}),b=S.man({x:S.out()+1.1*H,y:fl,h:H*.9,phi:180,broda:true});
+ /* taśma: C – kaseta, E – koniec z zaczepem */
+ const tp=S.el('g',{fill:'none'}),t1=S.el('path',{stroke:'#d9b36c','stroke-width':3.2},tp),t2=S.el('path',{stroke:NAVY,'stroke-width':3.2,'stroke-dasharray':'.7 3.3',opacity:.75},tp),hk=S.el('path',{stroke:NAVY,'stroke-width':1.6,'stroke-linecap':'round'},tp);
+ const cs=S.el('g');S.el('rect',{x:-4.6,y:-4.2,width:9.2,height:8.4,rx:2.4,fill:GOLD,stroke:NAVY,'stroke-width':1.1},cs);S.el('path',{d:'M-3 -2.6H2.4',stroke:'#f0dcb0','stroke-width':1,'stroke-linecap':'round'},cs);S.el('circle',{r:2.1,fill:'#f2eee7',stroke:NAVY,'stroke-width':.9},cs);S.el('circle',{r:.7,fill:NAVY},cs);
+ let C=[0,0],E=null,sag=0,wob=0,rot=0;const tape=()=>{cs.setAttribute('transform',`translate(${C[0]} ${C[1]}) rotate(${rot})`);tp.style.display=E?'':'none';if(!E)return;
+  const dx=E[0]-C[0],dy=E[1]-C[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,w=wob*sin(S.t*45),q=`M${C[0]} ${C[1]}Q${(C[0]+E[0])/2+nx*w} ${min(fl-1.8,(C[1]+E[1])/2+sag+ny*w)} ${E[0]} ${E[1]}`;t1.setAttribute('d',q);t2.setAttribute('d',q);hk.setAttribute('d',`M${E[0]-nx*2.6} ${E[1]-ny*2.6}L${E[0]+nx*2.6} ${E[1]+ny*2.6}`)};
+ let mode='carry',ex=0;const hip=()=>[b.x-cos(b.phi*PI/180)*.02*H+.085*H*sin(b.phi*PI/180),b.hp?fl-.5*H*(b.cur.hy/.498):0];
+ S.fx.add(()=>{const h=b.hL;if(mode=='carry')C=[h[0],h[1]+1];else if(mode=='held'){C=[h[0]-1,h[1]];E=[a.hR[0]+1,a.hR[1]]}else if(mode=='zip'){C=[h[0]-1,h[1]]}else if(mode=='hip')C=hip();tape()});
+ /* wchodzą razem, drugi niesie miarkę */
+ const xa=c-.36*H,xb=c+.36*H,v=cl((a.x-xa)/3.1/H,1.6,3.8);
+ await Promise.all([a.walk(xa,{v}),b.walk(xb,{v,arms:()=>({aL:26,eL:58,bL:6})})]);
+ b.set(t=>({...stand(t),aL:34,eL:52,bL:4,hd:6}),.25);a.turn(0);await S.wait(.45);
+ /* pierwszy łapie koniec taśmy i cofa się, drugi rozwija w swoją stronę */
+ a.tgR=()=>[C[0]-5,C[1]];await a.to(t=>({...stand(t),gR:1,le:8,hd:8}),.35,.12);
+ a.tgR=()=>[a.x+.25*H,fl-.5*H];b.tgL=()=>[b.x-.25*H,fl-.5*H];mode='held';sag=2;b.set(t=>({...stand(t),gL:1}),.2);await S.wait(.15);
+ const pull=k=>()=>({['g'+k]:1,le:-5});
+ S.anim(1.1,u=>sag=2+5*sin(u*PI));
+ await Promise.all([a.walk(c-half,{v:1.35,back:true,arms:pull('R')}),b.walk(c+half,{v:1.35,back:true,arms:pull('L')})]);
+ /* przykucają i mierzą po podłodze */
+ let dn=0;a.tgR=()=>[a.x+.27*H,mix(fl-.5*H,fl-4,dn)];b.tgL=()=>[b.x-.27*H,mix(fl-.5*H,fl-5,dn)];
+ const low=(k,o={})=>t=>({hy:.215,le:43,hd:4,hx:-.09,rx:k=='R'?.1:-.12,lx:k=='R'?-.12:.1,rl:.07,ll:.07,[k=='R'?'lp':'rp']:-46,[k=='R'?'ly':'ry']:.03,['g'+k]:1,['a'+(k=='R'?'L':'R')]:52,['e'+(k=='R'?'L':'R')]:14,...o});
+ a.set(low('R'),.5);b.set(low('L'),.5);await S.anim(.5,u=>{dn=sm(u);sag=2*(1-u)});
+ b.set(t=>({...low('L')(),hd:14+3*sin(t*3),ht:-5*sin(t*2)}),.3);a.set(t=>({...low('R')(),hd:-16}),.3);
+ S.anim(.35,u=>wob=2.4*(1-u));await S.wait(1.3);
+ /* drugi: „jest!” – kciuk/kiwnięcie, pierwszy odkiwuje */
+ b.set(t=>({...low('L')(),hd:-14+13*max(0,sin(t*9))}),.2);await S.wait(.45);a.set(t=>({...low('R')(),hd:-14+13*max(0,sin(t*9))}),.2);await S.wait(.7);
+ a.set(t=>({...stand(t),gR:1}),.45);b.set(t=>({...stand(t),gL:1}),.45);await S.anim(.45,u=>{dn=1-sm(u);sag=2*u});
+ /* puszcza koniec – taśma zwija się z trzaskiem */
+ const zip=async(T=.34)=>{const e0=[...E];mode='zip';b.set(t=>({...stand(t),gL:1,le:-7*max(0,1-t*2.2),hd:-8*max(0,1-t*2.2)}),.1);wob=7;await S.anim(T,u=>{const k=u*u;E=[mix(e0[0],C[0],k),mix(e0[1],C[1],k)];wob=7*(1-u*.7)});wob=0;E=null;mode='carry';S.anim(.3,u=>rot=16*sin(u*PI*4)*(1-u))};
+ a.set(t=>({...stand(t),aR:38,eR:30,bR:12}),.12);await zip();await S.wait(.25);
+ /* wysokość: pierwszy przykuca i trzyma koniec przy podłodze, drugi ciągnie kasetę do góry */
+ b.tgL=()=>[b.x-.25*H,fl-.5*H];await Promise.all([a.walk(c-.3*H,{v:1.7}),b.walk(c+.21*H,{v:1.7,arms:()=>({gL:1})})]);
+ let up=0;const cx=c-.01*H;a.tgR=()=>[cx-1,fl-3];b.tgL=()=>[cx,mix(fl-.42*H,fl-1.03*H,up)];
+ a.set(low('R',{le:38}),.45);b.set(t=>({hy:.4,le:20,hd:12,gL:1,rx:-.08,lx:.08}),.45);await S.wait(.5);
+ mode='zip';const e2=()=>{E=[cx,fl-1.5]};E=[...C];const e0=[...E];await S.anim(.25,u=>E=[mix(e0[0],cx,u),mix(e0[1],fl-1.5,u)]);S.fx.add(e2);
+ const tall=t=>({hy:.515,le:1,hd:-20,gL:1,ry:.035,ly:.035,rp:-30,lp:-30,rx:.03,lx:-.03,bR:16});
+ b.set(tall,.75);a.set(low('R',{le:36,hd:-34}),.6);await S.anim(.85,u=>up=sm(u));
+ S.anim(.35,u=>wob=2*(1-u));b.set(t=>({...tall(t),ht:5*sin(t*4),hy:.515+.004*sin(t*11)}),.2);await S.wait(1.25);
+ a.set(t=>({...low('R',{le:36})(),hd:-30+15*max(0,sin(t*9))}),.2);await S.wait(.6);
+ b.set(t=>({...stand(t),gL:1}),.4);await S.anim(.4,u=>up=1-sm(u));S.fx.delete(e2);a.set(stand,.4);await zip(.2);
+ /* miarka do pasa, uścisk dłoni */
+ b.set(t=>({...stand(t),aL:-8,eL:34,bL:16}),.3);{const p=[...C];mode='';await S.anim(.3,u=>{const h=hip();C=[mix(p[0],h[0],sm(u)),mix(p[1],h[1],sm(u))]});mode='hip'}
+ a.walk(c-.215*H,{v:1.1});await b.walk(c+.215*H,{v:1.1});a.turn(0);b.turn(180);await S.wait(.2);let sh=0;const gr=()=>[c,fl-.56*H+sh];a.tgR=gr;b.tgL=gr;
+ a.set(t=>({...stand(t),gR:1,le:5,hd:5*max(0,sin(t*13))}),.3);b.set(t=>({...stand(t),gL:1,le:5,hd:5*max(0,sin(t*13))}),.3);await S.wait(.3);await S.anim(1.15,u=>sh=3.4*sin(u*PI*6)*(1-u*.3));sh=0;
+ /* gest: ręka zgięta w łokciu pod kątem prostym, zaciśnięta pięść, mocno w dół – razem, w tym samym rytmie */
+ a.set(stand,.25);b.set(stand,.25);const gp=min(.62*H,half);await Promise.all([a.walk(c-gp,{v:1.5,back:true}),b.walk(c+gp,{v:1.5,back:true})]);a.turn(82);b.turn(98);await S.wait(.2);
+ const fs=[a,b].map(()=>S.el('circle',{r:.05*H,fill:'#f2eee7',stroke:NAVY,'stroke-width':1,opacity:0}));a.hold=()=>{fs[0].setAttribute('cx',a.hR[0]);fs[0].setAttribute('cy',a.hR[1])};b.hold=()=>{fs[1].setAttribute('cx',b.hL[0]);fs[1].setAttribute('cy',b.hL[1])};
+ const t0=S.t,T=.78,je=(K,s)=>()=>{const u=((S.t-t0)%T)/T,q=u<.3?1-sm(u/.3):u<.48?sm((u-.3)/.18):1,O=K=='R'?'L':'R',z={hy:.497-.035*q,le:3*q,ls:s*mix(-4,3,q),ht:s*mix(-5,6,q),hd:mix(-5,9,q),rl:.08,ll:.08};
+  z['a'+K]=0;z['e'+K]=0;z['b'+K]=mix(104,52,q);z['c'+K]=mix(76,113,q);z['a'+O]=0;z['e'+O]=0;z['b'+O]=40;z['c'+O]=-76;return z};
+ a.set(je('R',1),.3);b.set(je('L',-1),.3);S.anim(.25,u=>fs.forEach(f=>f.setAttribute('opacity',u)));await S.wait(T*4-.02);
+ S.anim(.2,u=>fs.forEach(f=>f.setAttribute('opacity',1-u)));a.set(stand,.3);b.set(stand,.3);await S.wait(.3);a.hold=b.hold=null;
+ /* rozchodzą się: jeden w lewo, drugi w prawo */
+ await Promise.all([a.walk(-60,{v:cl((a.x+60)/2.6/H,1.8,4),acc:.5}),b.walk(S.out()+20,{v:cl((S.out()-b.x)/2.6/H,1.8,4),acc:.5})])
+ }finally{S.end()}};
+let done=false;/* cała, z wyjściem na boki, raz na wejście na stronę */const go=()=>{if(!pv.hidden||busy||done)return;busy=true;setTimeout(async()=>{try{if(pv.hidden){done=true;await run()}}catch(e){console.error(e)}busy=false},900)};
+new MutationObserver(go).observe(pv,{attributes:true,attributeFilter:['hidden']});setTimeout(go,600)}}
+</script><!--/LUDZIKI-->
+</body>
+</html>
